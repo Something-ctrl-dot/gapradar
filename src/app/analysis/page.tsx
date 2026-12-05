@@ -11,8 +11,6 @@ export default function AnalysisPage() {
   const [error, setError] = useState<string | null>(null);
   const [provider, setProvider] = useState<"gemini" | "groq">("gemini");
   const [progress, setProgress] = useState({ completed: 0, total: 0 });
-  
-  // FIXED: Type is now ProcessedRecord[][]
   const [failedBatches, setFailedBatches] = useState<ProcessedRecord[][]>([]);
   const cancelRef = useRef(false);
 
@@ -57,14 +55,13 @@ export default function AnalysisPage() {
     setProgress({ completed: 0, total });
     
     const BATCH_SIZE = 5;
-    // FIXED: Ensure batches is strictly ProcessedRecord[][]
     const batches: ProcessedRecord[][] = batchesToRetry || Array.from(
       { length: Math.ceil(total / BATCH_SIZE) }, 
       (_, i) => cleanedData.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE)
     );
     
     let newResults = [...results];
-    let newFailedBatches: ProcessedRecord[][] = [];
+    const newFailedBatches: ProcessedRecord[][] = []; // FIXED: Changed from let to const
     let processedCount = 0;
 
     for (let i = 0; i < batches.length; i++) {

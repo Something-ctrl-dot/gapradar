@@ -26,8 +26,8 @@ describe("Day 3 Remaining Verification", () => {
     vi.stubEnv("GEMINI_MODEL", "gemini-mock");
     vi.stubEnv("GROQ_MODEL", "groq-mock");
     
-    // Reset FS mock to default valid ledger state
-    (fs.readFileSync as any).mockReturnValue(JSON.stringify({ minuteTimestamps: [], dayTimestamps: [] }));
+    // Reset FS mock to default valid ledger state (FIXED: replaced `as any` with `vi.mocked`)
+    vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify({ minuteTimestamps: [], dayTimestamps: [] }));
     
     vi.stubGlobal("fetch", vi.fn());
   });
