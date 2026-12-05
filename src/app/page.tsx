@@ -1,69 +1,316 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import sampleReviews from "@/data/sample-reviews.json";
+
+type Language = "en" | "hi" | "hinglish";
+
+type Review = {
+  review_id: string;
+  brand: string;
+  product: string;
+  review_text: string;
+  rating: number;
+  date: string;
+  source: string;
+  language: Language;
+};
+
+const reviews = sampleReviews as unknown as Review[];
+
+const languageOrder: Language[] = ["en", "hi", "hinglish"];
+
+const languageLabels: Record<Language, string> = {
+  en: "English",
+  hi: "Hindi",
+  hinglish: "Hinglish",
+};
+
+const brands = Array.from(new Set(reviews.map((review) => review.brand))).sort();
+const totalReviews = reviews.length;
+const totalBrands = brands.length;
+const totalLanguages = new Set(reviews.map((review) => review.language)).size;
+
+const brandDistribution = brands.map((brand) => ({
+  brand,
+  count: reviews.filter((review) => review.brand === brand).length,
+}));
+
+const languageDistribution = languageOrder.map((language) => ({
+  language,
+  label: languageLabels[language],
+  count: reviews.filter((review) => review.language === language).length,
+}));
+
+const coverage = brands.map((brand) => ({
+  brand,
+  counts: languageOrder.map((language) => ({
+    language,
+    count: reviews.filter(
+      (review) => review.brand === brand && review.language === language,
+    ).length,
+  })),
+}));
+
+const previewReviews = languageOrder
+  .map((language) => reviews.find((review) => review.language === language))
+  .filter((review): review is Review => Boolean(review));
+
+export const metadata: Metadata = {
+  title: "GapRadar | Marketing Intelligence",
+  description:
+    "Synthetic review intelligence for finding unmet customer needs in Indian healthy snacks.",
+};
+
+function StatCard({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string | number;
+  detail: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <p className="text-sm font-medium text-slate-500">{label}</p>
+      <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-950 tabular-nums">
+        {value}
+      </p>
+      <p className="mt-2 text-sm text-slate-500">{detail}</p>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen bg-slate-50 text-slate-950">
+      <div className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:px-10">
+        <header className="flex flex-col gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-lg font-bold text-white">
+                GR
+              </div>
+              <p className="text-lg font-semibold tracking-tight">GapRadar</p>
+              <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold tracking-wide text-teal-700">
+                SYNTHETIC SAMPLE
+              </span>
+            </div>
+
+            <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+              Find what customers are missing.
+            </h1>
+
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+              GapRadar turns synthetic customer reviews into a clear view of
+              unmet needs, so marketing teams can shape campaigns, offers and
+              sales strategies for Indian healthy snacks.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="/data/sample-reviews.csv"
+              download
+              className="inline-flex items-center justify-center rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Download CSV
+            </a>
+            <p className="text-xs text-slate-500">
+              {totalReviews} synthetic reviews · No real customer data
+            </p>
+          </div>
+        </header>
+
+        <section className="mt-8 grid gap-4 sm:grid-cols-3">
+          <StatCard
+            label="Total reviews"
+            value={totalReviews}
+            detail="Saved synthetic dataset"
+          />
+          <StatCard
+            label="Brands"
+            value={totalBrands}
+            detail="Fictional healthy snack brands"
+          />
+          <StatCard
+            label="Languages"
+            value={totalLanguages}
+            detail="English, Hindi and Hinglish"
+          />
+        </section>
+
+        <section className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-950">
+              Brand-wise review distribution
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Every brand has an equal synthetic sample.
+            </p>
+
+            <div className="mt-5 space-y-4">
+              {brandDistribution.map(({ brand, count }) => {
+                const width =
+                  totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
+
+                return (
+                  <div key={brand}>
+                    <div className="flex items-center justify-between gap-4 text-sm">
+                      <span className="font-medium text-slate-800">{brand}</span>
+                      <span className="font-semibold text-slate-950 tabular-nums">
+                        {count}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 rounded-full bg-slate-100">
+                      <div
+                        className="h-2 rounded-full bg-teal-500"
+                        style={{ width: `${width}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-950">
+              Language-wise review distribution
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              The sample is balanced across all three review languages.
+            </p>
+
+            <div className="mt-5 space-y-4">
+              {languageDistribution.map(({ language, label, count }) => {
+                const width =
+                  totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
+
+                return (
+                  <div key={language}>
+                    <div className="flex items-center justify-between gap-4 text-sm">
+                      <span className="font-medium text-slate-800">{label}</span>
+                      <span className="font-semibold text-slate-950 tabular-nums">
+                        {count}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 rounded-full bg-slate-100">
+                      <div
+                        className="h-2 rounded-full bg-teal-500"
+                        style={{ width: `${width}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 p-6">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-950">
+              Brand-language coverage
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Every brand-language combination is present in the saved sample.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-6 py-4 font-semibold">Brand</th>
+                  {languageOrder.map((language) => (
+                    <th key={language} className="px-6 py-4 font-semibold">
+                      {languageLabels[language]}
+                    </th>
+                  ))}
+                  <th className="px-6 py-4 font-semibold">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {coverage.map(({ brand, counts }) => {
+                  const rowTotal = counts.reduce((sum, item) => sum + item.count, 0);
+
+                  return (
+                    <tr key={brand}>
+                      <td className="px-6 py-4 font-medium text-slate-950">
+                        {brand}
+                      </td>
+                      {counts.map(({ language, count }) => (
+                        <td
+                          key={language}
+                          className="px-6 py-4 text-slate-600 tabular-nums"
+                        >
+                          {count}
+                        </td>
+                      ))}
+                      <td className="px-6 py-4 font-semibold text-slate-950 tabular-nums">
+                        {rowTotal}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight text-slate-950">
+                Review preview
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                One synthetic review from each language.
+              </p>
+            </div>
+            <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              Saved sample
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {previewReviews.map((review) => (
+              <article
+                key={review.review_id}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {languageLabels[review.language]}
+                  </span>
+                  <span className="text-xs text-slate-500">{review.date}</span>
+                </div>
+
+                <p className="mt-4 text-sm leading-6 text-slate-700">
+                  {review.review_text}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span className="font-semibold text-slate-700">
+                    {review.brand}
+                  </span>
+                  <span>·</span>
+                  <span>{review.product}</span>
+                  <span>·</span>
+                  <span>{review.rating}/5</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="mt-12 border-t border-slate-200 pt-6 text-sm text-slate-500">
+          <p>
+            GapRadar is a Day 1 prototype. This page reads from a saved synthetic
+            sample and does not call an AI model.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </footer>
+      </div>
+    </main>
   );
 }

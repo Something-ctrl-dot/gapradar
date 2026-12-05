@@ -1,0 +1,1802 @@
+[
+  {
+    "review_id": "GR-001",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Everything in the pack was crisp, with no stale pieces. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-01-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-002",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "The zip lock failed after the first opening. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-01-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-003",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Please make the variety pack available online more often. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-01-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-004",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Which stores in Pune usually stock this? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-01-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-005",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "The price is too high for such a small pack. The protein and fibre numbers make it a useful snack. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-01-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-006",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "I like that it is baked and not deep fried. This has become a repeat snack for me.",
+    "rating": 5,
+    "date": "2025-01-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-007",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "For the price, the portion is not enough for a family. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-01-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-008",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Which stores in Pune usually stock this? This information would help.",
+    "rating": 3,
+    "date": "2025-01-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-009",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "I wish the multipack had a better per-pack price. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-01-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-010",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "The pack was crushed and several pieces were broken. The ingredient list is short and easy to understand. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-01-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-011",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "I appreciate that the flavour comes without too many additives. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-01-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-012",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "It is often out of stock at my nearby store. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-01-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-013",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "I wish the multipack had a better per-pack price. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-01-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-014",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "How much added salt is in one serving? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-01-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-015",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "The pack is mostly air and the actual quantity feels low. The roasted chana is crunchy and well seasoned without being harsh. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-01-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-016",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "The roasted chana is crunchy and well seasoned without being harsh. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-01-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-017",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "I feel the pack is overpriced for an everyday snack. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-01-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-018",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "How much added salt is in one serving? This information would help.",
+    "rating": 3,
+    "date": "2025-01-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-019",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Please make the variety pack available online more often. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-01-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-020",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "I had to check three shops before finding it. The batch tasted fresh and the crunch was still there. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-01-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-021",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "पैक में कोई सॉफ्ट या बासी टुकड़ा नहीं मिला। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-01-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-022",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-01-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-023",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-01-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-024",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-01-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-025",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "इतने छोटे पैक के लिए कीमत ज्यादा है। प्रोटीन और फाइबर की मात्रा इसे अच्छा स्नैक बनाती है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-01-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-026",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "यह बेक किया हुआ है, डीप फ्राई नहीं, यह अच्छी बात है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 5,
+    "date": "2025-01-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-027",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "इस कीमत पर परिवार के लिए मात्रा कम है। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-01-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-028",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-01-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-029",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-01-29",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-030",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-01-30",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-031",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "स्वाद के लिए बहुत ज्यादा एडिटिव्स नहीं डाले गए हैं। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-01-31",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-032",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-02-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-033",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-02-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-034",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "एक सर्विंग में कितना अतिरिक्त नमक है? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-02-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-035",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है। रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-02-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-036",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-02-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-037",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "रोज के स्नैक के हिसाब से यह महंगा लगता है। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-02-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-038",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "एक सर्विंग में कितना अतिरिक्त नमक है? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-02-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-039",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-02-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-040",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। बैच ताजा लगा और कुरकुरापन भी अच्छा था। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-02-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-041",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Pack mein koi soft ya stale piece nahi mila. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-02-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-042",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-02-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-043",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Variety pack online zyada often available ho. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-02-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-044",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Pune mein kaunse stores par usually stock hota hai? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-02-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-045",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Itne chhote pack ke liye price zyada hai. Protein aur fibre ki value isko useful snack banati hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-02-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-046",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Baked hai, deep fried nahi, ye achhi baat hai. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 5,
+    "date": "2025-02-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-047",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Is price par family ke liye portion kam hai. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-02-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-048",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Pune mein kaunse stores par usually stock hota hai? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-02-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-049",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Multipack ka per-pack price thoda kam ho to repeat easy hoga. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-02-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-050",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Ingredient list chhoti aur samajhne mein easy hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-02-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-051",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Flavour ke liye zyada additives nahi lagte. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-02-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-052",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Paas ki dukaan par often out of stock rehta hai. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-02-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-053",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Multipack ka per-pack price thoda kam ho to repeat easy hoga. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-02-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-054",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Ek serving mein added salt kitna hai? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-02-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-055",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Pack mein zyada hawa hai, actual quantity kam lagti hai. Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-02-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-056",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-02-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-057",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Everyday snack ke hisaab se ye mehnga lagta hai. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-02-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-058",
+    "brand": "Sample Brand A",
+    "product": "millet bites",
+    "review_text": "Ek serving mein added salt kitna hai? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-02-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-059",
+    "brand": "Sample Brand A",
+    "product": "roasted chana",
+    "review_text": "Variety pack online zyada often available ho. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-02-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-060",
+    "brand": "Sample Brand A",
+    "product": "roasted makhana",
+    "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Batch fresh laga aur crunch bhi achha tha. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-03-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-061",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "For a healthy snack, the value pack is genuinely reasonable. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-03-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-062",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "A few pieces were soft and clearly not fresh. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-03-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-063",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "I wish the pack had a clear freshness window. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-03-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-064",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Is there a bulk price for offices or small events? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-03-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-065",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "The seasoning was uneven and a few pieces tasted bland. The pack lasted me through several tea breaks. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-03-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-066",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "The quantity is generous enough for sharing. This has become a repeat snack for me.",
+    "rating": 5,
+    "date": "2025-03-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-067",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "I had to check three shops before finding it. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-03-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-068",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Is there a bulk price for offices or small events? This information would help.",
+    "rating": 3,
+    "date": "2025-03-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-069",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "I wish there was a portion-controlled mini pack for travel. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-03-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-070",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "The snack lost its crunch within a day of opening. The roasted makhana tastes light and crisp, not oily. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-03-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-071",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "The roasted makhana tastes light and crisp, not oily. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-03-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-072",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "The zip lock failed after the first opening. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-03-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-073",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "I wish there was a portion-controlled mini pack for travel. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-03-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-074",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Could you share the full ingredient list? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-03-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-075",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "It is often out of stock at my nearby store. The packaging is neat and the portion is easy to store. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-03-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-076",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "The resealable pouch kept the snack crisp after opening. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-03-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-077",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "The batch tasted a little stale around the edges. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-03-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-078",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Could you share the full ingredient list? This information would help.",
+    "rating": 3,
+    "date": "2025-03-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-079",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "I wish the pack had a clear freshness window. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-03-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-080",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "The pack was crushed and several pieces were broken. The price feels fair for the quantity in the pack. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-03-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-081",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "हेल्दी स्नैक के लिए वैल्यू पैक की कीमत वाजिब है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-03-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-082",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "कुछ टुकड़े सॉफ्ट थे और साफ पता चल रहा था कि ताजे नहीं हैं। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-03-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-083",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "पैक पर ताजगी की साफ विंडो होनी चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-03-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-084",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-03-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-085",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "मसाला एक जैसा नहीं था, कुछ टुकड़े बिल्कुल फीके लगे। पैक कई बार चाय के साथ चला। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-03-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-086",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "मात्रा इतनी है कि घर में बांटकर खाई जा सकती है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 5,
+    "date": "2025-03-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-087",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-03-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-088",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-03-29",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-089",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-03-30",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-090",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-03-31",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-091",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-04-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-092",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-04-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-093",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-04-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-094",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-04-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-095",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। पैकेजिंग साफ-सुथरी है और रखना आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-04-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-096",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "रीसील पाउच की वजह से खोलने के बाद भी कुरकुरापन बना रहा। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-04-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-097",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "बैच किनारों से थोड़ा बासी लगा। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-04-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-098",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-04-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-099",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "पैक पर ताजगी की साफ विंडो होनी चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-04-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-100",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। पैक की मात्रा के हिसाब से कीमत ठीक लगती है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-04-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-101",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Healthy snack ke liye value pack genuinely reasonable hai. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-04-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-102",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Kuch pieces soft the aur clearly fresh nahi lag rahe the. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-04-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-103",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Pack par clear freshness window honi chahiye. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-04-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-104",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Office ya small event ke liye bulk price hai kya? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-04-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-105",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Masala even nahi tha, kuch pieces bilkul bland lage. Pack kai baar chai ke saath chala. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-04-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-106",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Quantity itni hai ki ghar mein share kar sakte hain. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 5,
+    "date": "2025-04-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-107",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-04-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-108",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Office ya small event ke liye bulk price hai kya? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-04-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-109",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-04-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-110",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Kholne ke ek din mein hi crunch chala gaya. Roasted makhana light aur crispy hai, oily feeling nahi aati. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-04-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-111",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Roasted makhana light aur crispy hai, oily feeling nahi aati. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-04-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-112",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-04-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-113",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-04-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-114",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Full ingredient list share kar sakte hain? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-04-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-115",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Paas ki dukaan par often out of stock rehta hai. Packaging neat hai aur store karna easy hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-04-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-116",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Reseal pouch ki wajah se kholne ke baad bhi crunch bana raha. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-04-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-117",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Batch edges se thoda stale lag raha tha. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-04-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-118",
+    "brand": "Sample Brand B",
+    "product": "roasted chana",
+    "review_text": "Full ingredient list share kar sakte hain? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-04-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-119",
+    "brand": "Sample Brand B",
+    "product": "roasted makhana",
+    "review_text": "Pack par clear freshness window honi chahiye. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-04-29",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-120",
+    "brand": "Sample Brand B",
+    "product": "millet bites",
+    "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Pack ki quantity ke hisaab se price theek lagti hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-04-30",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-121",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "The roasted chana is crunchy and well seasoned without being harsh. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-05-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-122",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "It is often out of stock at my nearby store. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-05-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-123",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "I wish there was a portion-controlled mini pack for travel. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-05-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-124",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Could you share the full ingredient list? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-05-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-125",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "The pack is mostly air and the actual quantity feels low. Everything in the pack was crisp, with no stale pieces. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-05-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-126",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "The batch tasted fresh and the crunch was still there. This has become a repeat snack for me.",
+    "rating": 5,
+    "date": "2025-05-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-127",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "The pack was crushed and several pieces were broken. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-05-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-128",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Could you share the full ingredient list? This information would help.",
+    "rating": 3,
+    "date": "2025-05-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-129",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Please make the variety pack available online more often. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-05-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-130",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "I had to check three shops before finding it. The ingredient list is short and easy to understand. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-05-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-131",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "I appreciate that the flavour comes without too many additives. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-05-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-132",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "The ingredient list is confusing and needs a simpler explanation. Not worth repeating unless this changes.",
+    "rating": 1,
+    "date": "2025-05-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-133",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Please make the variety pack available online more often. I would switch back for this.",
+    "rating": 3,
+    "date": "2025-05-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-134",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Is there a bulk price for offices or small events? Please clarify for regular customers.",
+    "rating": 3,
+    "date": "2025-05-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-135",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "The zip lock failed after the first opening. For a healthy snack, the value pack is genuinely reasonable. Good potential, but not reliable yet.",
+    "rating": 4,
+    "date": "2025-05-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-136",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "The price feels fair for the quantity in the pack. This has become a repeat snack for me.",
+    "rating": 4,
+    "date": "2025-05-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-137",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "For the price, the portion is not enough for a family. Not worth repeating unless this changes.",
+    "rating": 2,
+    "date": "2025-05-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-138",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Is there a bulk price for offices or small events? This information would help.",
+    "rating": 3,
+    "date": "2025-05-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-139",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "I wish there was a portion-controlled mini pack for travel. Worth testing with regular buyers.",
+    "rating": 3,
+    "date": "2025-05-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-140",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "I could not tell whether the flavouring is natural. The millet bites have a clean, nutty finish that I enjoyed. Good potential, but not reliable yet.",
+    "rating": 3,
+    "date": "2025-05-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "en"
+  },
+  {
+    "review_id": "GR-141",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-05-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-142",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-05-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-143",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-05-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-144",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-05-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-145",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है। पैक में कोई सॉफ्ट या बासी टुकड़ा नहीं मिला। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-05-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-146",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "बैच ताजा लगा और कुरकुरापन भी अच्छा था। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 5,
+    "date": "2025-05-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-147",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-05-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-148",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-05-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-149",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-05-29",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-150",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-05-30",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-151",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "स्वाद के लिए बहुत ज्यादा एडिटिव्स नहीं डाले गए हैं। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-05-31",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-152",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "सामग्री की सूची उलझी हुई है, आसान भाषा में बतानी चाहिए। उम्मीद से कम अच्छा रहा।",
+    "rating": 1,
+    "date": "2025-06-01",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-153",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। नियमित ग्राहक इसकी कदर करेंगे।",
+    "rating": 3,
+    "date": "2025-06-02",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-154",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+    "rating": 3,
+    "date": "2025-06-03",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-155",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। हेल्दी स्नैक के लिए वैल्यू पैक की कीमत वाजिब है। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 4,
+    "date": "2025-06-04",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-156",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "पैक की मात्रा के हिसाब से कीमत ठीक लगती है। घर पर पैक जल्दी खत्म हो गया।",
+    "rating": 4,
+    "date": "2025-06-05",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-157",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "इस कीमत पर परिवार के लिए मात्रा कम है। उम्मीद से कम अच्छा रहा।",
+    "rating": 2,
+    "date": "2025-06-06",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-158",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+    "rating": 3,
+    "date": "2025-06-07",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-159",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+    "rating": 3,
+    "date": "2025-06-08",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-160",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "समझ नहीं आया कि फ्लेवर नेचुरल है या नहीं। मिलेट बाइट्स का स्वाद साफ और हल्का मीठा-सा है, मुझे अच्छा लगा। संभावना अच्छी है, भरोसा अभी नहीं।",
+    "rating": 3,
+    "date": "2025-06-09",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hi"
+  },
+  {
+    "review_id": "GR-161",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-06-10",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-162",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Paas ki dukaan par often out of stock rehta hai. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-06-11",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-163",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-06-12",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-164",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Full ingredient list share kar sakte hain? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-06-13",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-165",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Pack mein zyada hawa hai, actual quantity kam lagti hai. Pack mein koi soft ya stale piece nahi mila. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-06-14",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-166",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Batch fresh laga aur crunch bhi achha tha. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 5,
+    "date": "2025-06-15",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-167",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-06-16",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-168",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Full ingredient list share kar sakte hain? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-06-17",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-169",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Variety pack online zyada often available ho. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-06-18",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-170",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Ingredient list chhoti aur samajhne mein easy hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-06-19",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-171",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Flavour ke liye zyada additives nahi lagte. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-06-20",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-172",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Ingredient list confusing hai, simple explanation chahiye. Expectation se kam raha.",
+    "rating": 1,
+    "date": "2025-06-21",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-173",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Variety pack online zyada often available ho. Regular buyers isko pasand karenge.",
+    "rating": 3,
+    "date": "2025-06-22",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-174",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Office ya small event ke liye bulk price hai kya? Regular customers ke liye clear hona chahiye.",
+    "rating": 3,
+    "date": "2025-06-23",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-175",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Healthy snack ke liye value pack genuinely reasonable hai. Potential achha hai, bharosa abhi nahi.",
+    "rating": 4,
+    "date": "2025-06-24",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-176",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Pack ki quantity ke hisaab se price theek lagti hai. Ghar par pack jaldi khatam ho gaya.",
+    "rating": 4,
+    "date": "2025-06-25",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-177",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Is price par family ke liye portion kam hai. Expectation se kam raha.",
+    "rating": 2,
+    "date": "2025-06-26",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-178",
+    "brand": "Sample Brand C",
+    "product": "roasted makhana",
+    "review_text": "Office ya small event ke liye bulk price hai kya? Confirm ho jaye to better rahega.",
+    "rating": 3,
+    "date": "2025-06-27",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-179",
+    "brand": "Sample Brand C",
+    "product": "millet bites",
+    "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Trial pack mein try karna chahiye.",
+    "rating": 3,
+    "date": "2025-06-28",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  },
+  {
+    "review_id": "GR-180",
+    "brand": "Sample Brand C",
+    "product": "roasted chana",
+    "review_text": "Samajh nahi aaya flavouring natural hai ya nahi. Millet bites ka taste clean aur halka nutty hai, mujhe accha laga. Potential achha hai, bharosa abhi nahi.",
+    "rating": 3,
+    "date": "2025-06-29",
+    "source": "SYNTHETIC_SAMPLE",
+    "language": "hinglish"
+  }
+]
