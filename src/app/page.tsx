@@ -110,6 +110,12 @@ export default function Home() {
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">
             <div className="flex gap-2">
               <a
+                href="/analysis"
+                className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+              >
+                AI Analysis
+              </a>
+              <a
                 href="/upload"
                 className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800"
               >
