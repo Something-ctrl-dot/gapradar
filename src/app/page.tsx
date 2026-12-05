@@ -108,13 +108,21 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">
-            <a
-              href="/data/sample-reviews.csv"
-              download
-              className="inline-flex items-center justify-center rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
-            >
-              Download CSV
-            </a>
+            <div className="flex gap-2">
+              <a
+                href="/upload"
+                className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800"
+              >
+                Upload CSV
+              </a>
+              <a
+                href="/data/sample-reviews.csv"
+                download
+                className="inline-flex items-center justify-center rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
+              >
+                Download CSV
+              </a>
+            </div>
             <p className="text-xs text-slate-500">
               {totalReviews} synthetic reviews · No real customer data
             </p>
