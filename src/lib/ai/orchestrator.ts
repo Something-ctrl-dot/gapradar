@@ -23,7 +23,7 @@ export class Orchestrator {
     for (const r of reviews) {
       const { redactedText } = redactPII(r.text);
       const key = this.cache.getKey(preferredProvider, process.env[`${preferredProvider.toUpperCase()}_MODEL`] || "", PROMPT_VERSION, SCHEMA_VERSION, redactedText);
-      const cached = await this.cache.get(key);
+      const cached = await this.cache.get(key) as ClassificationResult | null;
       
       if (cached) {
         results.push(cached);
