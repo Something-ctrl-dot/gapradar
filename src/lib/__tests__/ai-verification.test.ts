@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+vi.mock("server-only", () => ({}));
 import { Orchestrator } from "../ai/orchestrator";
 import { POST } from "@/app/api/analyze/route";
 import * as fs from "node:fs";
@@ -18,7 +19,6 @@ describe("Day 3 Remaining Verification", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     
-    // Stub Environment
     vi.stubEnv("ENABLE_LIVE_AI", "true");
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("GEMINI_API_KEY", "mock_gemini_key");
@@ -26,7 +26,6 @@ describe("Day 3 Remaining Verification", () => {
     vi.stubEnv("GEMINI_MODEL", "gemini-mock");
     vi.stubEnv("GROQ_MODEL", "groq-mock");
     
-    // Reset FS mock to default valid ledger state (FIXED: replaced `as any` with `vi.mocked`)
     vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify({ minuteTimestamps: [], dayTimestamps: [] }));
     
     vi.stubGlobal("fetch", vi.fn());
@@ -49,7 +48,7 @@ describe("Day 3 Remaining Verification", () => {
   it("rejects invalid origins", async () => {
     const req = new Request("http://localhost:3000/api/analyze", {
       method: "POST",
-      headers: { "origin": "https://evil.com" },
+      headers: { origin: "https://evil.com" },
       body: JSON.stringify({ reviews: [], preferredProvider: "gemini" })
     });
     const res = await POST(req);
@@ -58,8 +57,8 @@ describe("Day 3 Remaining Verification", () => {
 
   it("falls back to Groq if Gemini fails", async () => {
     const fetchMock = vi.fn()
-      .mockRejectedValueOnce(new Error("Gemini timeout")) // Gemini fails
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify([{ review_id: "1", sentiment: "positive", type: "praise", theme: "taste", severity: null, confidence: 0.9, evidence_quote: "good", rationale: "ok" }]) } }] }) }); // Groq succeeds
+      .mockRejectedValueOnce(new Error("Gemini timeout")) 
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify([{ review_id: "1", sentiment: "positive", type: "praise", theme: "taste", severity: null, confidence: 0.9, evidence_quote: "good", rationale: "ok" }]) } }] }) }); 
     vi.stubGlobal("fetch", fetchMock);
 
     const orch = new Orchestrator();
@@ -75,7 +74,6 @@ describe("Day 3 Remaining Verification", () => {
     const orch = new Orchestrator();
     await expect(orch.analyzeBatch([{ review_id: "1", text: "test", language: "en" }], "gemini")).rejects.toThrow();
     
-    // Since fetch fails twice (Gemini + Groq fallback), 2 requests should be recorded
     expect(fs.writeFileSync).toHaveBeenCalled(); 
   });
 
@@ -89,7 +87,6 @@ describe("Day 3 Remaining Verification", () => {
     const orch = new Orchestrator();
     await orch.analyzeBatch([{ review_id: "1", text: "Contact me at test@test.com", language: "en" }], "gemini");
     
-    // Inspect what was actually sent in the fetch body
     const requestBody = JSON.parse(fetchMock.mock.calls[0][1].body);
     const sentText = requestBody.contents[0].parts[0].text;
     expect(sentText).not.toContain("test@test.com");

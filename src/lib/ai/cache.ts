@@ -1,7 +1,8 @@
 import * as fs from "node:fs";
-import path from "path";
+import path from "node:path";
 import crypto from "crypto";
 import { ClassificationResult } from "./schema";
+import { supabase } from "../supabase";
 
 const RUNTIME_DIR = path.join(process.cwd(), ".gapradar_runtime");
 const CACHE_FILE = path.join(RUNTIME_DIR, "cache.json");
@@ -14,6 +15,7 @@ export class AICache {
   }
 
   private load(): Record<string, ClassificationResult> {
+    if (process.env.ENABLE_DATABASE === "true") return {};
     if (!fs.existsSync(RUNTIME_DIR)) fs.mkdirSync(RUNTIME_DIR, { recursive: true });
     if (!fs.existsSync(CACHE_FILE)) return {};
     try {
@@ -24,6 +26,7 @@ export class AICache {
   }
 
   private save() {
+    if (process.env.ENABLE_DATABASE === "true") return;
     fs.writeFileSync(CACHE_FILE, JSON.stringify(this.data, null, 2), "utf8");
   }
 
@@ -31,11 +34,25 @@ export class AICache {
     return crypto.createHash("sha256").update(`${provider}|${model}|${promptVersion}|${schemaVersion}|${reviewText}`).digest("hex");
   }
 
-  public get(key: string): ClassificationResult | null {
+  public async get(key: string): Promise<ClassificationResult | null> {
+    if (process.env.ENABLE_DATABASE === "true" && supabase) {
+      const { data, error } = await supabase.from('analysis_cache').select('result').eq('cache_key', key).single();
+      if (error || !data) return null;
+      return data.result as ClassificationResult;
+    }
     return this.data[key] || null;
   }
 
-  public set(key: string, result: ClassificationResult) {
+  public async set(key: string, result: ClassificationResult) {
+    if (process.env.ENABLE_DATABASE === "true" && supabase) {
+      await supabase.from('analysis_cache').upsert({ 
+        cache_key: key, 
+        result, 
+        provider: result.provider || 'unknown', 
+        model: result.model || 'unknown' 
+      });
+      return;
+    }
     this.data[key] = result;
     this.save();
   }

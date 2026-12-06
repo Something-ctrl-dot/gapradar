@@ -1,8 +1,19 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { processCSV, ProcessedRecord } from "@/lib/csv-processor";
 import { ClassificationResult } from "@/lib/ai/schema";
+
+type SavedRun = {
+  id: string;
+  provider: string;
+  model: string;
+  status: string;
+  total_reviews: number;
+  completed_reviews: number;
+  created_at: string;
+  classifications?: ClassificationResult[];
+};
 
 export default function AnalysisPage() {
   const [cleanedData, setCleanedData] = useState<ProcessedRecord[]>([]);
@@ -13,6 +24,22 @@ export default function AnalysisPage() {
   const [progress, setProgress] = useState({ completed: 0, total: 0 });
   const [failedBatches, setFailedBatches] = useState<ProcessedRecord[][]>([]);
   const cancelRef = useRef(false);
+  
+  const [savedRuns, setSavedRuns] = useState<SavedRun[]>([]);
+  const [selectedRunId, setSelectedRunId] = useState<string>("");
+
+  useEffect(() => {
+    fetch("/api/runs").then(res => res.json()).then(data => setSavedRuns(Array.isArray(data) ? data : []));
+  }, []);
+
+  const loadRun = (runId: string) => {
+    setSelectedRunId(runId);
+    const run = savedRuns.find(r => r.id === runId);
+    if (run && run.classifications) {
+      setResults(run.classifications);
+      setProgress({ completed: run.completed_reviews, total: run.total_reviews });
+    }
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -27,6 +54,7 @@ export default function AnalysisPage() {
         setResults([]);
         setFailedBatches([]);
         setError(null);
+        setSelectedRunId("");
       } catch (err: unknown) { 
         setError(err instanceof Error ? err.message : "Failed to process file"); 
       }
@@ -61,7 +89,7 @@ export default function AnalysisPage() {
     );
     
     let newResults = [...results];
-    const newFailedBatches: ProcessedRecord[][] = []; // FIXED: Changed from let to const
+    const newFailedBatches: ProcessedRecord[][] = [];
     let processedCount = 0;
 
     for (let i = 0; i < batches.length; i++) {
@@ -80,6 +108,7 @@ export default function AnalysisPage() {
     
     setFailedBatches(newFailedBatches);
     setLoading(false);
+    fetch("/api/runs").then(res => res.json()).then(data => setSavedRuns(Array.isArray(data) ? data : []));
   };
 
   const handleDownload = () => {
@@ -104,6 +133,20 @@ export default function AnalysisPage() {
             </select>
           </div>
         </header>
+
+        {savedRuns.length > 0 && (
+          <div className="bg-white p-6 rounded-xl shadow-sm border space-y-4">
+            <h2 className="font-semibold">Saved Database Runs</h2>
+            <select value={selectedRunId} onChange={e => loadRun(e.target.value)} className="w-full border rounded p-2 bg-white text-slate-950">
+              <option value="">Select a saved run...</option>
+              {savedRuns.map(run => (
+                <option key={run.id} value={run.id}>
+                  {new Date(run.created_at).toLocaleString()} - {run.provider} ({run.status}) - {run.completed_reviews}/{run.total_reviews} reviews
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {error && <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">{error}</div>}
 

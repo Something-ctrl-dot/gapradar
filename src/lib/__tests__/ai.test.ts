@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+vi.mock("server-only", () => ({}));
 import { Orchestrator } from "../ai/orchestrator";
 import { CLASSIFICATION_SCHEMA } from "../ai/schema";
 
