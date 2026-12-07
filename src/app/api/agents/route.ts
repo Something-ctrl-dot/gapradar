@@ -1,3 +1,4 @@
+import { isLocalRequest } from "@/lib/local-access";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { runAgentWorkflow } from "@/lib/agents/workflow";
@@ -6,6 +7,13 @@ import { supabase } from "@/lib/supabase";
 const schema = z.object({ gapReportId: z.string(), theme: z.string() });
 
 export async function POST(req: Request) {
+  if (!isLocalRequest(req)) {
+    return NextResponse.json(
+      { error: "Local access only" },
+      { status: 403 }
+    );
+  }
+
   if (process.env.ENABLE_LIVE_AI !== "true") return NextResponse.json({ error: "AI disabled" }, { status: 403 });
   if (process.env.NODE_ENV === "production") return NextResponse.json({ error: "Blocked in production" }, { status: 403 });
 
@@ -19,7 +27,14 @@ export async function POST(req: Request) {
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (!isLocalRequest(req)) {
+    return NextResponse.json(
+      { error: "Local access only" },
+      { status: 403 }
+    );
+  }
+
   if (!supabase) return NextResponse.json({ error: "DB missing" }, { status: 500 });
   const { data, error } = await supabase.from('agent_runs').select('*').order('updated_at', { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

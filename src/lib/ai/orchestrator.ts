@@ -1,3 +1,4 @@
+import { withProviderAttempt } from "./request-lock";
 import { Ledger } from "./ledger";
 import { AICache } from "./cache";
 import { GeminiProvider, GroqProvider } from "./provider";
@@ -55,8 +56,10 @@ export class Orchestrator {
 
     for (const p of providers) {
       try {
-        this.ledger.recordRequest();
-        const rawResults = await p.generate(uncachedReviews);
+        const rawResults = await withProviderAttempt(
+          this.ledger,
+          () => p.generate(uncachedReviews)
+        );
         const validated = classifyBatchSchema.parse(rawResults);
         
         for (const res of validated) {

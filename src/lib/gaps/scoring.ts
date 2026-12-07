@@ -1,58 +1,60 @@
 import { JoinedReview } from "../dashboard/types";
 import { Weights, BrandFit, ThemeGap } from "./types";
+import { CLASSIFICATION_SCHEMA } from "../ai/schema";
 
 export const THEMES = ["taste", "price", "quantity", "packaging", "freshness", "nutrition", "ingredients", "availability", "texture", "convenience", "other"];
 
+function isValid(c: unknown): boolean {
+  if (!c) return false;
+  return CLASSIFICATION_SCHEMA.safeParse(c).success;
+}
+
+export function getValidData(reviews: JoinedReview[]): JoinedReview[] {
+  return reviews.filter(r => isValid(r.classification));
+}
+
 export function calculateFrequency(theme: string, reviews: JoinedReview[], brands: string[]) {
+  const valid = getValidData(reviews);
   let sum = 0;
   const brandDetails = brands.map(b => {
-    const classified = reviews.filter(r => r.brand === b && r.classification);
+    const classified = valid.filter(r => r.brand === b);
     const unmet = classified.filter(r => r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish'));
     if (classified.length === 0) return { brand: b, unmet: 0, classified: 0, freq: null };
     const freq = (unmet.length / classified.length) * 100;
     sum += freq;
     return { brand: b, unmet: unmet.length, classified: classified.length, freq };
   });
-
   if (brandDetails.some(d => d.freq === null)) return { score: null, details: brandDetails };
   return { score: sum / brands.length, details: brandDetails };
 }
 
 export function calculateFrustration(theme: string, reviews: JoinedReview[]) {
-  const unmet = reviews.filter(r => r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish'));
+  const valid = getValidData(reviews);
+  const unmet = valid.filter(r => r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish'));
   const sevMap = { mild: 33, moderate: 67, severe: 100 };
   let sum = 0;
   let validCount = 0;
   const counts = { mild: 0, moderate: 0, severe: 0, missing: 0 };
-
   for (const r of unmet) {
     const sev = r.classification?.severity;
-    if (sev && sev in sevMap) {
-      sum += sevMap[sev as keyof typeof sevMap];
-      validCount++;
-      counts[sev as keyof typeof sevMap]++;
-    } else {
-      counts.missing++;
-    }
+    if (sev && sev in sevMap) { sum += sevMap[sev as keyof typeof sevMap]; validCount++; counts[sev as keyof typeof sevMap]++; }
+    else counts.missing++;
   }
-
-  // If any required severity values are missing, return insufficient evidence
   if (validCount === 0 || counts.missing > 0) return { score: null, details: { counts, validCount } };
   return { score: sum / validCount, details: { counts, validCount } };
 }
 
 export function calculateCompetitorWeakness(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[]) {
+  const valid = getValidData(reviews);
   const comps = brands.filter(b => b !== targetBrand);
-  
   const details = comps.map(c => {
-    const compReviews = reviews.filter(r => r.brand === c && r.classification?.theme === theme);
+    const compReviews = valid.filter(r => r.brand === c && r.classification?.theme === theme);
     const u = compReviews.filter(r => r.classification?.type === 'complaint' || r.classification?.type === 'wish').length;
     const p = compReviews.filter(r => r.classification?.type === 'praise').length;
     const total = u + p;
     if (total < 3) return { brand: c, u, p, weakness: null, reason: "Insufficient evidence" };
     return { brand: c, u, p, weakness: (u / total) * 100 };
   });
-
   if (details.some(d => d.weakness === null)) return { score: null, details };
   return { score: details.reduce((s, d) => s + (d.weakness || 0), 0) / comps.length, details };
 }
@@ -68,25 +70,21 @@ export function calculateBrandFitScore(fit: BrandFit): number | null {
 }
 
 export function checkSufficiency(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[]): { valid: boolean; reasons: string[] } {
+  const valid = getValidData(reviews);
   const reasons: string[] = [];
-  
   for (const b of brands) {
-    const classified = reviews.filter(r => r.brand === b && r.classification).length;
-    if (classified < 10) reasons.push(`${b} has only ${classified} classified reviews (needs >=10)`);
+    const classified = valid.filter(r => r.brand === b).length;
+    if (classified < 10) reasons.push(`${b} has only ${classified} valid classified reviews (needs >=10)`);
   }
-
-  const unmet = reviews.filter(r => r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish'));
-  if (unmet.length < 3) reasons.push(`Theme "${theme}" has only ${unmet.length} unmet reviews across all brands (needs >=3)`);
-
+  const unmet = valid.filter(r => r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish'));
+  if (unmet.length < 3) reasons.push(`Theme "${theme}" has only ${unmet.length} valid unmet reviews (needs >=3)`);
   const missingSev = unmet.filter(r => !r.classification?.severity).length;
-  if (missingSev > 0) reasons.push(`Theme "${theme}" has ${missingSev} unmet reviews missing severity`);
-
+  if (missingSev > 0) reasons.push(`${missingSev} reviews missing severity`);
   const comps = brands.filter(b => b !== targetBrand);
   for (const c of comps) {
-    const compRelevant = reviews.filter(r => r.brand === c && r.classification?.theme === theme && (r.classification?.type === 'complaint' || r.classification?.type === 'wish' || r.classification?.type === 'praise')).length;
-    if (compRelevant < 3) reasons.push(`${c} has only ${compRelevant} relevant reviews for this theme (needs >=3)`);
+    const compRelevant = valid.filter(r => r.brand === c && r.classification?.theme === theme && ['complaint', 'wish', 'praise'].includes(r.classification?.type || '')).length;
+    if (compRelevant < 3) reasons.push(`${c} has only ${compRelevant} relevant reviews (needs >=3)`);
   }
-
   return { valid: reasons.length === 0, reasons };
 }
 
@@ -103,13 +101,10 @@ export function calculateGapScores(theme: string, reviews: JoinedReview[], targe
   const comp = calculateCompetitorWeakness(theme, reviews, targetBrand, brands);
   const fitScore = calculateBrandFitScore(fit);
   const suff = checkSufficiency(theme, reviews, targetBrand, brands);
-
-  let finalScore = null;
   const weightSum = weights.frequency + weights.frustration + weights.competitor + weights.brandFit;
-  
+  let finalScore = null;
   if (suff.valid && freq.score !== null && frust.score !== null && comp.score !== null && fitScore !== null && weightSum === 100) {
     finalScore = (freq.score * weights.frequency + frust.score * weights.frustration + comp.score * weights.competitor + fitScore * weights.brandFit) / 100;
   }
-
   return { theme, freq, frust, comp, fitScore, suff, finalScore, priority: getPriority(finalScore) };
 }

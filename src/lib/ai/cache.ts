@@ -42,13 +42,21 @@ export class AICache {
     return this.data[key] || null;
   }
 
-  public async set(key: string, result: unknown) {
+  public async set(
+    key: string,
+    result: unknown,
+    metadata?: { provider: string; model: string }
+  ) {
     if (process.env.ENABLE_DATABASE === "true" && supabase) {
       await supabase.from('analysis_cache').upsert({ 
         cache_key: key, 
         result, 
-        provider: 'gemini', 
-        model: 'gemini-3.5-flash-lite' 
+        provider: metadata?.provider ||
+          (result as { provider?: string } | null)?.provider ||
+          "unknown",
+        model: metadata?.model ||
+          (result as { model?: string } | null)?.model ||
+          "unknown" 
       });
       return;
     }
