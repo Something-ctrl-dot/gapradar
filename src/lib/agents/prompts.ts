@@ -108,5 +108,10 @@ Return ONLY this JSON object (no markdown, no explanation):
 
 Category must be one of: evidence, numerical, marketing, operational, claims, experimental
 Severity must be one of: minor, major, critical
-If no issues, return: "issues": [], "required_revisions": [], "overall_verdict": "pass"`;
+Always return the COMPLETE JSON object shown above.
+Every top-level field is required, including recommended_next_steps.
+If there are no issues, set issues and required_revisions to empty arrays.
+Do not omit any other fields when returning a pass verdict.
+recommended_next_steps must be an array of strings.
+Never return only a subset of the required fields.`;
 }

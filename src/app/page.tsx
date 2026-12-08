@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import sampleReviews from "@/data/sample-reviews.json";
 
@@ -140,6 +141,19 @@ export default function Home() {
             </p>
           </div>
         </header>
+
+        <section className="mt-8 rounded-2xl border border-teal-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-semibold">
+            Review Evidence Explorer
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Search synthetic customer reviews in English, Hindi and Hinglish.
+          </p>
+          <Link href="/rag"
+            className="mt-4 inline-flex rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white">
+            Explore review evidence
+          </Link>
+        </section>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-3">
           <StatCard
@@ -326,8 +340,8 @@ export default function Home() {
 
         <footer className="mt-12 border-t border-slate-200 pt-6 text-sm text-slate-500">
           <p>
-            GapRadar is a Day 1 prototype. This page reads from a saved synthetic
-            sample and does not call an AI model.
+            This homepage uses saved synthetic reviews. The Evidence Explorer
+            uses a local multilingual embedding model.
           </p>
         </footer>
       </div>

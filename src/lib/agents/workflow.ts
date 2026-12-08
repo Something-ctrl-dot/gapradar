@@ -1,3 +1,10 @@
+import {
+  RELEASED_LOCK,
+  canReclaimLease,
+  providerCooldownMs,
+  runWithProviderRetry
+} from "./recovery";
+import { generateValidatedCritic } from "./critic-retry";
 import { withProviderAttempt } from "../ai/request-lock";
 import {
   AGENT_PROMPT_VERSION,
@@ -14,6 +21,8 @@ import { supabase } from "../supabase";
 import { getAnalystPrompt, getStrategistPrompt, getCriticPrompt } from "./prompts";
 
 const PROMPT_VERSION = AGENT_PROMPT_VERSION;
+
+let lastGroqFinishedAt: number | null = null;
 
 const StateAnnotation = Annotation.Root({
   runId: Annotation<string>(),
@@ -36,15 +45,27 @@ async function callAIOnce(prompt: string): Promise<unknown> {
   const systemPrefix = "Return ONLY valid JSON. No markdown fences, no explanation, no commentary. Start your response with { and end with }.";
 
   if (provider === "groq") {
+    const model =
+      process.env.GROQ_MODEL || "openai/gpt-oss-20b";
+
+    const isCritic = prompt.includes(
+      "You are an AI Critic for GapRadar."
+    );
+
+    const isGPTOSS =
+      model.startsWith("openai/gpt-oss-");
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       signal: AbortSignal.timeout(30000),
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+        model,
         messages: [{ role: "system", content: systemPrefix }, { role: "user", content: prompt }],
         temperature: 0.1,
-        max_tokens: 4000,
+        max_completion_tokens: isCritic ? 2400 : 4000,
+          ...(isCritic && isGPTOSS
+            ? { reasoning_effort: "low" }
+            : {}),
       }),
     });
     if (!res.ok) throw new Error(`Groq Error: ${await res.text()}`);
@@ -76,28 +97,44 @@ function cleanJson(raw: string): unknown {
   return JSON.parse(text.substring(firstBrace, lastBrace + 1));
 }
 
-async function callAI(prompt: string): Promise<unknown> {
-  let lastErr: Error | null = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      return await callAIOnce(prompt);
-    } catch (err) {
-      lastErr = err instanceof Error ? err : new Error(String(err));
-      const msg = lastErr.message;
-      if (msg.includes("json_validate_failed") || msg.includes("truncated_output") || msg.includes("Expected ',' or ']'") || msg.includes("Unexpected end of JSON")) {
-        await new Promise(r => setTimeout(r, 3000));
-        continue;
+async function callAI(
+  prompt: string,
+  ledger: Ledger,
+  renewLease: () => Promise<void>
+): Promise<unknown> {
+  return runWithProviderRetry(async () => {
+    await renewLease();
+
+    const isGroq =
+      (process.env.AI_PROVIDER || "groq") === "groq";
+
+    return withProviderAttempt(
+      ledger,
+      async () => {
+        if (isGroq) {
+          const delay = providerCooldownMs(
+            lastGroqFinishedAt
+          );
+
+          if (delay > 0) {
+            await new Promise(
+              resolve => setTimeout(resolve, delay)
+            );
+          }
+        }
+
+        await renewLease();
+
+        try {
+          return await callAIOnce(prompt);
+        } finally {
+          if (isGroq) {
+            lastGroqFinishedAt = Date.now();
+          }
+        }
       }
-      if (msg.includes("rate_limit_exceeded")) {
-        const match = msg.match(/try again in ([0-9.]+)s/);
-        const waitMs = match ? Math.ceil(parseFloat(match[1]) * 1000) + 500 : 5000;
-        await new Promise(r => setTimeout(r, waitMs));
-        continue;
-      }
-      throw lastErr;
-    }
-  }
-  throw lastErr!;
+    );
+  });
 }
 
 export async function runAgentWorkflow(gapReportId: string, theme: string) {
@@ -123,13 +160,17 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
     if (!existing) throw new Error("Concurrent insert failed but row not found.");
     existingRun = existing as Record<string, unknown>;
 
-    if (existingRun.status === 'done' || existingRun.approval_status === 'approved' || existingRun.approval_status === 'rejected') {
+    if (existingRun.status === 'done' || existingRun.status === 'blocked' || existingRun.approval_status === 'approved' || existingRun.approval_status === 'rejected') {
       return existingRun;
     }
 
     if (existingRun.status === 'running') {
-      const ageMs = Date.now() - new Date(String(existingRun.updated_at)).getTime();
-      if (ageMs < 5 * 60 * 1000) throw new Error("Workflow already running. Please wait.");
+      if (!canReclaimLease(
+        String(existingRun.lock_token),
+        String(existingRun.updated_at)
+      )) {
+        throw new Error("Workflow already running. Please wait.");
+      }
       
       // Atomic Compare-and-Set for stale lock
       const staleToken = existingRun.lock_token as string;
@@ -138,6 +179,8 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
         .update({ lock_token: newToken, updated_at: new Date().toISOString() })
         .eq('id', existingRun.id as string)
         .eq('lock_token', staleToken)
+        .eq('status', 'running')
+        .eq('updated_at', String(existingRun.updated_at))
         .select();
 
       if (reclaimErr) throw reclaimErr;
@@ -146,11 +189,27 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
       runId = existingRun.id as string;
       lockToken = newToken;
     } else {
-      runId = existingRun.id as string;
-      lockToken = existingRun.lock_token as string;
+      throw new Error("Unexpected workflow status");
     }
   }
 
+  const renewLease = async () => {
+    if (!supabase) throw new Error("Database missing");
+
+    const { data, error } = await supabase
+      .from("agent_runs")
+      .update({ updated_at: new Date().toISOString() })
+      .eq("id", runId)
+      .eq("lock_token", lockToken)
+      .eq("status", "running")
+      .select("id");
+
+    if (error || !data?.length) {
+      throw new Error("Workflow lease lost");
+    }
+  };
+
+  try {
   const ledger = new Ledger();
   const cache = new AICache();
   const providerName = process.env.AI_PROVIDER || "groq";
@@ -169,9 +228,7 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
         output = cached as AnalystOutput;
         currentProvider = "cache";
       } else {
-        const result = await withProviderAttempt(
-          ledger, () => callAI(prompt)
-        );
+        const result = await callAI(prompt, ledger, renewLease);
         output = validateAnalystOutput(result, input.evidenceIds);
         await cache.set(key, output, {
           provider: providerName,
@@ -199,9 +256,7 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
         output = cached as StrategistOutput;
         currentProvider = "cache";
       } else {
-        const result = await withProviderAttempt(
-          ledger, () => callAI(prompt)
-        );
+        const result = await callAI(prompt, ledger, renewLease);
         output = validateStrategistOutput(result, input.evidenceIds);
         await cache.set(key, output, {
           provider: providerName,
@@ -218,19 +273,42 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
       return { originalStrategistOutput: output, stage: "critic1" };
     })
     .addNode("critic1", async (state) => {
-      if (state.critic1Output) return { stage: state.critic1Output.overall_verdict === 'pass' ? 'awaiting_approval' : 'strategist_revision' };
+      if (state.critic1Output) {
+        const output = validateCriticOutput(
+          state.critic1Output, input.evidenceIds
+        );
+
+        const strategy = validateStrategistOutput(
+          state.originalStrategistOutput, input.evidenceIds
+        );
+
+        const blocked = hasBlockingIssues(
+          checkStrategist(strategy, input.evidenceIds)
+        );
+
+        return {
+          stage: blocked || output.overall_verdict === "reject"
+            ? "blocked"
+            : output.overall_verdict === "pass"
+              ? "awaiting_approval"
+              : "strategist_revision"
+        };
+      }
       const prompt = groundPrompt(getCriticPrompt({ theme, targetBrand: input.targetBrand, finalScore: input.finalScore, priority: input.priority, evidenceIds: input.evidenceIds }, JSON.stringify(state.analystOutput), JSON.stringify(state.originalStrategistOutput)), input);
       const key = cache.getKey(providerName, modelName, PROMPT_VERSION, "v3.2", prompt);
       const cached = await cache.get(key);
       
       let output: CriticOutput;
       if (cached) {
-        output = cached as CriticOutput;
+        output = validateCriticOutput(cached, input.evidenceIds);
       } else {
-        const result = await withProviderAttempt(
-          ledger, () => callAI(prompt)
+        output = await generateValidatedCritic(
+          prompt,
+          text => callAI(text, ledger, renewLease),
+          raw => validateCriticOutput(
+            raw, input.evidenceIds
+          )
         );
-        output = validateCriticOutput(result, input.evidenceIds);
         await cache.set(key, output, {
           provider: providerName,
           model: modelName
@@ -244,7 +322,8 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
       const { data: updated, error: upErr } = await supabase.from('agent_runs').update({ stage: nextStage, critic1_output: output,
       critic1_provider: providerName,
       critic1_model: modelName,
-      critic1_cached: Boolean(cached), status: nextStage === 'blocked' ? 'blocked' : 'running', updated_at: new Date().toISOString() }).eq('id', state.runId).eq('lock_token', state.lockToken).select();
+      critic1_cached: Boolean(cached), status: nextStage === 'blocked' ? 'blocked' : 'running',
+      approval_status: nextStage === 'blocked' ? 'blocked' : 'pending', updated_at: new Date().toISOString() }).eq('id', state.runId).eq('lock_token', state.lockToken).select();
       if (upErr || !updated || updated.length === 0) throw new Error("Fencing check failed: lock lost.");
       
       return { critic1Output: output, stage: nextStage };
@@ -254,9 +333,7 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
       const feedback = state.critic1Output?.required_revisions.join("\n") || "Revise to address issues.";
       const prompt = groundPrompt(getStrategistPrompt({ theme, targetBrand: input.targetBrand, priority: input.priority, evidenceIds: input.evidenceIds }, JSON.stringify(state.analystOutput), feedback), input);
       
-      const result = await withProviderAttempt(
-          ledger, () => callAI(prompt)
-        );
+      const result = await callAI(prompt, ledger, renewLease);
       const output = validateStrategistOutput(result, input.evidenceIds);
       
       if (!supabase) throw new Error("Database missing");
@@ -268,13 +345,34 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
       return { revisedStrategistOutput: output, revisionCount: 1, stage: "critic2" };
     })
     .addNode("critic2", async (state) => {
-      if (state.critic2Output) return { stage: state.critic2Output.overall_verdict === 'pass' ? 'awaiting_approval' : 'blocked' };
+      if (state.critic2Output) {
+        const output = validateCriticOutput(
+          state.critic2Output, input.evidenceIds
+        );
+
+        const strategy = validateStrategistOutput(
+          state.revisedStrategistOutput, input.evidenceIds
+        );
+
+        const blocked = hasBlockingIssues(
+          checkStrategist(strategy, input.evidenceIds)
+        );
+
+        return {
+          stage: !blocked && output.overall_verdict === "pass"
+            ? "awaiting_approval"
+            : "blocked"
+        };
+      }
       const prompt = groundPrompt(getCriticPrompt({ theme, targetBrand: input.targetBrand, finalScore: input.finalScore, priority: input.priority, evidenceIds: input.evidenceIds }, JSON.stringify(state.analystOutput), JSON.stringify(state.revisedStrategistOutput)), input);
       
-      const result = await withProviderAttempt(
-          ledger, () => callAI(prompt)
-        );
-      const output = validateCriticOutput(result, input.evidenceIds);
+      const output = await generateValidatedCritic(
+        prompt,
+        text => callAI(text, ledger, renewLease),
+        raw => validateCriticOutput(
+          raw, input.evidenceIds
+        )
+      );
       
       const deterministic = checkStrategist(state.revisedStrategistOutput!, input.evidenceIds);
       const nextStage = (hasBlockingIssues(deterministic) || output.overall_verdict !== 'pass') ? 'blocked' : 'awaiting_approval';
@@ -333,5 +431,26 @@ export async function runAgentWorkflow(gapReportId: string, theme: string) {
     inputFingerprint: fingerprint,
   };
 
-  return app.invoke(initialState);
+  return await app.invoke(initialState);
+  } catch (error) {
+    try {
+      const { error: releaseError } = await supabase
+        .from("agent_runs")
+        .update({
+          lock_token: RELEASED_LOCK,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", runId)
+        .eq("lock_token", lockToken)
+        .eq("status", "running");
+
+      if (releaseError) {
+        console.error("Workflow lease release failed");
+      }
+    } catch {
+      console.error("Workflow lease release failed");
+    }
+
+    throw error;
+  }
 }
