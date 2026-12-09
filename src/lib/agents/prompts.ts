@@ -4,11 +4,13 @@ Theme: "${input.theme}" | Target Brand: "${input.targetBrand}" | Priority: "${in
 Actual competitor unmet counts: ${JSON.stringify(input.competitorCounts)}
 
 RULES:
-- State the priority explicitly in problem_summary.
+- State the exact supplied priority and gap score; do not call Low moderate. Counts are unmet records (complaints plus wishes), not necessarily complaints.
 - Use the exact brand name "${input.targetBrand}".
 - Do NOT mention purchase intent, demographics, or causal claims.
 - Evidence IDs must be from: ${input.evidenceIds.join(', ')}
-- Acknowledge synthetic data in data_limitations.
+- Acknowledge synthetic data in data_limitations. Use coverage.supplied for the number of supplied records, not the number of vector hits.
+- Inspect every supplied review, including praise and mixed sentiment. Counter_evidence must cite actual contrary review IDs and explain limitations; say none supplied only if no such evidence is in context. Translated or paraphrased records may be related.
+- Differentiate absence of complaints from proof of quality. Do not generalize to the market.
 
 Return ONLY this JSON object (no markdown, no explanation):
 
@@ -50,7 +52,11 @@ ${revisionFeedback ? `FIX THESE: ${revisionFeedback}` : ""}
 RULES:
 - Exactly 3 actions, each action_type is one of: Marketing, Sales, Offer (all three used once).
 - All durations/numbers must be text like "Assumption: 4 weeks".
-- Low priority = low cost only.
+- Low priority = small, reversible pilots only. No nationwide or permanent rollout decision.
+- Never promise freshness, health, crispness duration or refunds based on reviews. Avoid any guarantee language in campaign messages or value propositions; propose packaging or quality-control tests instead.
+- Do not invent commercial terms, discounts, margin increases or operational resources. If a financial term is unknown, say it requires unit economics and approval before the pilot.
+- Each numeric target must be explicitly marked Assumption in the field where it occurs. Include a rationale and define relative versus percentage-point change in assumptions. Prefer qualitative rules when no baseline exists. Every decision_rule must require cost or margin assessment and approval before any scaling. In assumptions explicitly state unknown costs must be estimated; never equate unknown cost with low cost.
+- Competitor reviews indicate hypotheses, not evidence that the target brand delivers better products. Include both supporting and contrary evidence.
 - NO TikTok, NO Clubhouse (India).
 - evidence_review_ids must come from EVIDENCE IDS above.
 
@@ -71,11 +77,13 @@ Strategist Output: ${strategistOutput}
 
 EVALUATION RULES (be strict):
 1. Evidence: claims must match reviews. Invented evidence = critical.
-2. Numbers: any unlabeled number, %, budget, or duration = major. Invented ROI/uplift = critical.
+2. Numbers: unlabeled proposed numbers = major. Do not flag an explicitly labeled assumption merely because no observed data exists; assess its rationale separately. Invented measured ROI/uplift = critical.
 3. Marketing: TikTok or Clubhouse for India = critical. Low-priority + expensive campaigns = major.
 4. Operations: don't assume fictional brands have capabilities = major.
 5. Claims: unverified freshness/health guarantees = critical.
-6. Experiments: engagement-only KPIs for national rollout = major.
+6. Experiments: engagement-only KPIs for national rollout = major. Reject unsupported guarantees, invented commercial terms and premature rollouts even if another issue was corrected.
+7. Check actual text, not just IDs. Flag omitted counter-evidence, mismatched priority, and conflation of complaints and wishes. Related translations are not independent observations.
+8. Missing cost estimates are unknown, not low cost. Require cost/margin validation before any rollout. Flag unjustified numeric assumptions or ambiguous relative vs percentage-point thresholds. Flag freshness-window copy until validated.
 
 VERDICT:
 - "pass" if 0 critical AND 0 major issues.

@@ -1,50 +1,37 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { isLocalRequest } from "@/lib/local-access";
 
 export async function GET(req: Request) {
-  if (process.env.ENABLE_DATABASE !== "true") {
-    return NextResponse.json({ error: "Database disabled" }, { status: 403 });
+  if (!isLocalRequest(req) || process.env.ENABLE_DATABASE !== "true") {
+    return NextResponse.json({ error: "Local database access only" }, { status: 403 });
   }
-  if (process.env.NODE_ENV === "production" || process.env.VERCEL) {
-    return NextResponse.json({ error: "Execution blocked in production" }, { status: 403 });
-  }
-
-  const origin = req.headers.get("origin") || req.headers.get("referer") || "";
-  if (!origin.includes("localhost") && !origin.includes("127.0.0.1")) {
-    return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
-  }
-
-  if (!supabase) return NextResponse.json({ error: "Supabase missing" }, { status: 500 });
-
+  if (!supabase) return NextResponse.json({ error: "Database missing" }, { status: 500 });
   try {
-    const url = new URL(req.url);
-    const runId = url.searchParams.get("runId");
-
-    const { data: runs, error: runsError } = await supabase.from('analysis_runs').select('*').order('created_at', { ascending: false });
+    const runId = new URL(req.url).searchParams.get("runId");
+    const { data: runs, error: runsError } = await supabase.from("analysis_runs")
+      .select("id,provider,model,status,total_reviews,completed_reviews,created_at").order("created_at", { ascending: false });
     if (runsError) throw runsError;
-
-    if (!runs || runs.length === 0) return NextResponse.json({ runs: [], data: [] });
-    const activeRunId = runId || runs[0].id;
-
-    const { data: classifications, error: classError } = await supabase.from('classifications').select('*').eq('run_id', activeRunId);
-    if (classError) throw classError;
-
-    const { data: reviews, error: revError } = await supabase.from('reviews').select('*').limit(180);
-    if (revError) throw revError;
-
-    const classMap = new Map(classifications.map(c => [c.review_id, c]));
-    const joinedData = reviews.map(r => ({
-      review_id: r.review_id,
-      brand: r.brand,
-      product: r.product,
-      review_text: r.review_text,
-      rating: r.rating,
-      language: r.language,
-      classification: classMap.get(r.review_id) || null
-    }));
-
-    return NextResponse.json({ runs, data: joinedData });
-  } catch (err: unknown) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Error" }, { status: 500 });
+    if (!runs?.length) return NextResponse.json({ runs: [], data: [] });
+    const run = runs.find(r => r.id === (runId ?? runs[0].id));
+    if (!run) return NextResponse.json({ error: "Analysis run not found" }, { status: 404 });
+    const { data: classes, error: classError } = await supabase.from("classifications")
+      .select("*").eq("run_id", run.id).limit(301);
+    if (classError || !classes) throw new Error("Classification retrieval failed");
+    const ids = classes.map(c => c.review_id);
+    if (ids.length > 300 || new Set(ids).size !== ids.length) throw new Error("Unsupported or duplicate run records");
+    const classMap = new Map(classes.map(c => [c.review_id, c]));
+    const joined = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const { data: reviews, error } = await supabase.from("reviews")
+        .select("review_id,brand,product,review_text,rating,language").in("review_id", ids.slice(i,i+50));
+      if (error || !reviews) throw new Error("Review retrieval failed");
+      joined.push(...reviews.map(r => ({ ...r, classification: classMap.get(r.review_id) ?? null })));
+    }
+    if (joined.length !== ids.length) throw new Error("Run has missing linked reviews");
+    joined.sort((a,b) => a.review_id.localeCompare(b.review_id));
+    return NextResponse.json({ runs, data: joined });
+  } catch {
+    return NextResponse.json({ error: "Unable to load linked analysis records" }, { status: 500 });
   }
 }

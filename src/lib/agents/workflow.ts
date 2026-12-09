@@ -2,6 +2,7 @@ import {
   RELEASED_LOCK,
   canReclaimLease,
   providerCooldownMs,
+  compactAgentPrompt,
   runWithProviderRetry
 } from "./recovery";
 import { generateValidatedCritic } from "./critic-retry";
@@ -63,7 +64,7 @@ async function callAIOnce(prompt: string): Promise<unknown> {
         messages: [{ role: "system", content: systemPrefix }, { role: "user", content: prompt }],
         temperature: 0.1,
         max_completion_tokens: isCritic ? 2400 : 4000,
-          ...(isCritic && isGPTOSS
+          ...(isGPTOSS
             ? { reasoning_effort: "low" }
             : {}),
       }),
@@ -102,6 +103,8 @@ async function callAI(
   ledger: Ledger,
   renewLease: () => Promise<void>
 ): Promise<unknown> {
+  let truncated = false;
+
   return runWithProviderRetry(async () => {
     await renewLease();
 
@@ -126,7 +129,17 @@ async function callAI(
         await renewLease();
 
         try {
-          return await callAIOnce(prompt);
+          return await callAIOnce(
+            compactAgentPrompt(prompt, truncated)
+          );
+        } catch (error) {
+          if (
+            error instanceof Error &&
+            error.message.includes("truncated_output")
+          ) {
+            truncated = true;
+          }
+          throw error;
         } finally {
           if (isGroq) {
             lastGroqFinishedAt = Date.now();

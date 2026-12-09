@@ -65,11 +65,11 @@ export default function RagPage() {
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">
       <div className="mx-auto max-w-5xl px-6 py-10">
-        <Link href="/" className="text-sm text-blue-700">
+        <Link href="/" className="text-sm text-teal-700">
           Back to GapRadar
         </Link>
 
-        <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-blue-700">
+        <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-teal-700">
           Evidence Intelligence
         </p>
 
@@ -173,7 +173,7 @@ export default function RagPage() {
           <button
             type="submit"
             disabled={loading || query.trim().length < 3}
-            className="mt-5 rounded-lg bg-blue-700 px-5 py-3 font-medium text-white disabled:opacity-50"
+            className="mt-5 rounded-lg bg-teal-700 px-5 py-3 font-medium text-white disabled:opacity-50"
           >
             {loading ? "Retrieving evidence..." : "Search reviews"}
           </button>
@@ -192,7 +192,7 @@ export default function RagPage() {
             </h2>
 
             <p className="mt-2 text-sm text-gray-600">
-              Similarity measures semantic closeness,
+              Translations or paraphrases may describe the same experience; do not count them as independent evidence. Similarity measures semantic closeness,
               not factual accuracy.
             </p>
 
@@ -209,7 +209,7 @@ export default function RagPage() {
                 className="mt-4 rounded-xl border bg-white p-5"
               >
                 <div className="flex flex-wrap justify-between gap-2">
-                  <span className="font-semibold text-blue-700">
+                  <span className="font-semibold text-teal-700">
                     [{r.review_id}]
                   </span>
                   <span className="font-mono text-sm">
@@ -218,7 +218,7 @@ export default function RagPage() {
                 </div>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  {r.brand} · {r.language}
+                  {r.brand} · {({en:"English",hi:"Hindi",hinglish:"Hinglish"} as const)[r.language]}
                 </p>
 
                 <p className="mt-4 leading-relaxed">

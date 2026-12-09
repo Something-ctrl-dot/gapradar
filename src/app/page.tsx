@@ -27,6 +27,19 @@ const languageLabels: Record<Language, string> = {
 
 const brands = Array.from(new Set(reviews.map((review) => review.brand))).sort();
 const totalReviews = reviews.length;
+
+const uniqueReviewTexts = new Set(
+  reviews.map(review =>
+    review.review_text
+      .normalize("NFKC")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+  )
+).size;
+
+const repeatedTexts = totalReviews - uniqueReviewTexts;
+
 const totalBrands = brands.length;
 const totalLanguages = new Set(reviews.map((review) => review.language)).size;
 
@@ -141,6 +154,20 @@ export default function Home() {
             </p>
           </div>
         </header>
+
+        <section className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h2 className="font-semibold text-amber-900">
+            Dataset quality and limitations
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-amber-900">
+            This synthetic dataset contains {totalReviews} review records,
+            {uniqueReviewTexts} unique normalized texts and
+            {repeatedTexts} excess repeated texts.
+            Repeated texts must not be treated as independent
+            customer evidence.
+          </p>
+        </section>
+
 
         <section className="mt-8 rounded-2xl border border-teal-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-semibold">

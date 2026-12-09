@@ -1,6 +1,7 @@
 import Papa from "papaparse";
 import { z } from "zod";
-import { redactPII, normalizeText } from "./redact";
+import { redactPII } from "./redact";
+import { canonicalReviewText, textQuality } from "./text-quality";
 
 export const REQUIRED_HEADERS = [
   "review_id", "brand", "product", "review_text", "rating", "date", "source", "language"
@@ -20,6 +21,8 @@ export type ProcessResult = {
     duplicates: number;
     redactedRecords: number;
     totalReplacements: number;
+    uniqueTexts: number;
+    excessRepeatedTexts: number;
   };
   warnings: string[];
 };
@@ -113,7 +116,7 @@ export function processCSV(file: File, fileContent: string): ProcessResult {
       totalReplacements += replacements;
     }
 
-    const normal = normalizeText(redactedText);
+    const normal = canonicalReviewText(redactedText);
     const fingerprint = `${data.brand}::${normal}`;
     if (seenText.has(fingerprint)) {
       duplicates.push({ rowNumber: rowNum, message: "Duplicate text for this brand" });
@@ -123,6 +126,9 @@ export function processCSV(file: File, fileContent: string): ProcessResult {
 
     accepted.push({ ...data, review_text: redactedText });
   });
+
+  const quality = textQuality(accepted);
+  if (quality.excessRepeatedTexts) warnings.push("Identical review text across brands is retained and flagged; it is not independent evidence.");
 
   return {
     accepted,
@@ -136,6 +142,8 @@ export function processCSV(file: File, fileContent: string): ProcessResult {
       duplicates: duplicates.length,
       redactedRecords,
       totalReplacements,
+      uniqueTexts: quality.uniqueTexts,
+      excessRepeatedTexts: quality.excessRepeatedTexts,
     },
   };
 }

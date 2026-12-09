@@ -18,16 +18,16 @@ vi.mock("node:fs", async (importOriginal) => {
 describe("Day 3 Remaining Verification", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    
+
     vi.stubEnv("ENABLE_LIVE_AI", "true");
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("GEMINI_API_KEY", "mock_gemini_key");
     vi.stubEnv("GROQ_API_KEY", "mock_groq_key");
     vi.stubEnv("GEMINI_MODEL", "gemini-mock");
     vi.stubEnv("GROQ_MODEL", "groq-mock");
-    
+
     vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify({ minuteTimestamps: [], dayTimestamps: [] }));
-    
+
     vi.stubGlobal("fetch", vi.fn());
   });
 
@@ -57,8 +57,8 @@ describe("Day 3 Remaining Verification", () => {
 
   it("falls back to Groq if Gemini fails", async () => {
     const fetchMock = vi.fn()
-      .mockRejectedValueOnce(new Error("Gemini timeout")) 
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify([{ review_id: "1", sentiment: "positive", type: "praise", theme: "taste", severity: null, confidence: 0.9, evidence_quote: "good", rationale: "ok" }]) } }] }) }); 
+      .mockRejectedValueOnce(new Error("Gemini timeout"))
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify([{ review_id: "1", sentiment: "positive", type: "praise", theme: "taste", severity: null, confidence: 0.9, evidence_quote: "good", rationale: "ok" }]) } }] }) });
     vi.stubGlobal("fetch", fetchMock);
 
     const orch = new Orchestrator();
@@ -70,23 +70,23 @@ describe("Day 3 Remaining Verification", () => {
   it("counts retries against the ledger", async () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error("Timeout"));
     vi.stubGlobal("fetch", fetchMock);
-    
+
     const orch = new Orchestrator();
     await expect(orch.analyzeBatch([{ review_id: "1", text: "test", language: "en" }], "gemini")).rejects.toThrow();
-    
-    expect(fs.writeFileSync).toHaveBeenCalled(); 
+
+    expect(fs.writeFileSync).toHaveBeenCalled();
   });
 
   it("redacts PII before sending to provider", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ 
-      ok: true, 
-      json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify([{ review_id: "1", sentiment: "neutral", type: "question", theme: "other", severity: null, confidence: 0.9, evidence_quote: "[EMAIL]", rationale: "ok" }]) }] } }] }) 
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify([{ review_id: "1", sentiment: "neutral", type: "question", theme: "other", severity: null, confidence: 0.9, evidence_quote: "Contact me at [EMAIL]", rationale: "ok" }]) }] } }] })
     });
     vi.stubGlobal("fetch", fetchMock);
-    
+
     const orch = new Orchestrator();
     await orch.analyzeBatch([{ review_id: "1", text: "Contact me at test@test.com", language: "en" }], "gemini");
-    
+
     const requestBody = JSON.parse(fetchMock.mock.calls[0][1].body);
     const sentText = requestBody.contents[0].parts[0].text;
     expect(sentText).not.toContain("test@test.com");

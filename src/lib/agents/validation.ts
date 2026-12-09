@@ -27,7 +27,7 @@ import {
   getValidData
 } from "../gaps/scoring";
 
-export const AGENT_PROMPT_VERSION = "v3.5";
+export const AGENT_PROMPT_VERSION = "v3.7";
 
 function stableHash(value: unknown) {
   const json = JSON.stringify(value, (_, v) => {
@@ -257,7 +257,7 @@ RULES:
 - IDs alone do not establish factual claims.
 - Cite only supplied review IDs and actual text.
 - Similarity measures relevance, not truth.
-- Repeated review text is not independent evidence.
+- Repeated review text and potentially translated/paraphrased reviews are not independent evidence. Do not infer sample independence.
 - Competitor complaints identify opportunities, not target brand performance.
 - Customer reviews cannot substantiate product guarantees.
 - Proposed discounts, budgets and uplift targets are assumptions.
@@ -289,6 +289,7 @@ export function validateStrategistOutput(raw: unknown, allowed: string[]) {
 }
 export function validateCriticOutput(raw: unknown, allowed: string[]) {
   const parsed = CriticSchema.parse(raw);
+  if (parsed.overall_verdict === "pass" && parsed.issues.some(i => i.severity === "major" || i.severity === "critical")) throw new Error("Critic pass contradicts reported issues");
   for (const i of parsed.issues) for (const id of i.relevant_evidence_ids) if (!allowed.includes(id)) throw new Error(`Critic invented evidence ID: ${id}`);
   return parsed;
 }

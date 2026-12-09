@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { dashboardQuality, prepareDashboardData, evidenceText } from "@/lib/dashboard/quality";
 import { JoinedReview, DashboardRun, Filters } from "@/lib/dashboard/types";
 import { filterData, calculateKPIs, getBrandComparison, getSentimentDistribution, getThemeDistribution, getSeverityDistribution, getMarketingInsights } from "@/lib/dashboard/metrics";
 
@@ -38,14 +39,15 @@ export default function DashboardPage() {
 
   const handleRunChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
     const val = e.target.value;
-    setActiveRunId(val);
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch(`/api/dashboard?runId=${val}`);
       const json = await res.json();
       if (json.error) throw new Error(json.error);
       setRuns(json.runs || []);
       setData(json.data || []);
+      setActiveRunId(val);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -53,7 +55,12 @@ export default function DashboardPage() {
     }
   };
 
-  const filteredData = useMemo(() => filterData(data, filters), [data, filters]);
+  const prepared = useMemo(() => prepareDashboardData(data), [data]);
+  const scope = useMemo(() => filterData(data, {brand: filters.brand, language: filters.language}), [data, filters.brand, filters.language]);
+  const quality = useMemo(() => dashboardQuality(scope), [scope]);
+  const fullQuality = useMemo(() => dashboardQuality(data), [data]);
+  const run = runs.find(r => r.id === activeRunId);
+  const filteredData = useMemo(() => filterData(prepared, filters), [prepared, filters]);
   const kpis = useMemo(() => calculateKPIs(filteredData), [filteredData]);
   const brandComparison = useMemo(() => getBrandComparison(filteredData), [filteredData]);
   const sentimentDist = useMemo(() => getSentimentDistribution(filteredData), [filteredData]);
@@ -67,6 +74,11 @@ export default function DashboardPage() {
     return filteredData.filter(r => r.review_text.toLowerCase().includes(lower) || r.review_id.toLowerCase().includes(lower));
   }, [filteredData, search]);
 
+  const exportEvidence = () => {
+    const blob = new Blob([JSON.stringify({runId: activeRunId, filters, search, rows: searchedData}, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "gapradar-dashboard-evidence.json"; a.click(); URL.revokeObjectURL(url);
+  };
   if (loading && runs.length === 0) return <div className="p-12 text-center text-slate-500">Loading dashboard...</div>;
   if (error) return <div className="p-12 text-center text-red-500">Error: {error}</div>;
   if (runs.length === 0) return (
@@ -89,7 +101,7 @@ export default function DashboardPage() {
           </div>
           <div className="flex flex-col gap-2 w-full md:w-auto">
             <label className="text-xs font-semibold uppercase text-slate-500">Select Analysis Run</label>
-            <select value={activeRunId} onChange={handleRunChange} className="border rounded-lg p-2 text-sm bg-white min-w-[300px]">
+            <select value={activeRunId} onChange={handleRunChange} disabled={loading} className="border rounded-lg p-2 text-sm bg-white min-w-[300px]">
               {runs.map(r => (
                 <option key={r.id} value={r.id}>
                   {new Date(r.created_at).toLocaleDateString()} | {r.provider} | {r.completed_reviews}/{r.total_reviews} reviews ({r.status})
@@ -111,7 +123,7 @@ export default function DashboardPage() {
               >
                 <option value="All">All</option>
                 {key === "brand" && Array.from(new Set(data.map(d => d.brand))).map(b => <option key={b} value={b}>{b}</option>)}
-                {key === "language" && ["en", "hi", "hinglish"].map(l => <option key={l} value={l}>{l}</option>)}
+                {key === "language" && ["en", "hi", "hinglish"].map(l => <option key={l} value={l}>{({en:"English",hi:"Hindi",hinglish:"Hinglish"} as Record<string,string>)[l] ?? l}</option>)}
                 {key === "sentiment" && ["positive", "neutral", "negative", "mixed"].map(s => <option key={s} value={s}>{s}</option>)}
                 {key === "type" && ["complaint", "praise", "wish", "question"].map(t => <option key={t} value={t}>{t}</option>)}
                 {key === "theme" && ["taste", "price", "quantity", "packaging", "freshness", "nutrition", "ingredients", "availability", "texture", "convenience", "other"].map(t => <option key={t} value={t}>{t}</option>)}
@@ -122,12 +134,19 @@ export default function DashboardPage() {
           <button onClick={() => setFilters({ brand: "All", language: "All", sentiment: "All", type: "All", theme: "All", severity: "All" })} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-sm font-medium rounded transition">Reset</button>
         </section>
 
+        <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-2 text-sm">
+          <h2 className="font-semibold text-base">Data quality & coverage</h2>
+          <p>Saved run progress: {run?.completed_reviews ?? 0} / {run?.total_reviews ?? 0} processed (run metadata). Linked records loaded: {data.length}.</p>
+          <p>Brand/language scope: {quality.processed} processed · {quality.valid} schema-valid · {quality.invalid} invalid (excluded from AI metrics).</p>
+          <p>{quality.uniqueTexts} unique normalized texts · {quality.excessRepeatedTexts} excess repeated texts in this scope.</p>
+          <p className="text-amber-800">Schema validity is not semantic accuracy. Metrics are record-based on synthetic data; repeated texts are not independent customers. For incomplete runs, unprocessed review membership is not available.</p>
+        </section>
         {/* KPIs */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white p-4 rounded-xl shadow-sm border">
-            <p className="text-xs font-medium text-slate-500">Coverage</p>
+            <p className="text-xs font-medium text-slate-500">Valid label coverage</p>
             <p className="text-2xl font-bold">{kpis.coverage !== null ? `${kpis.coverage.toFixed(1)}%` : "N/A"}</p>
-            <p className="text-xs text-slate-400">{kpis.classified} / {kpis.total} classified</p>
+            <p className="text-xs text-slate-400">{kpis.classified} / {kpis.total} displayed records</p>
           </div>
           <div className="bg-white p-4 rounded-xl shadow-sm border">
             <p className="text-xs font-medium text-slate-500">Avg Rating (All)</p>
@@ -140,7 +159,7 @@ export default function DashboardPage() {
             <p className="text-xs text-slate-400">N={kpis.classified} classified</p>
           </div>
           <div className="bg-white p-4 rounded-xl shadow-sm border">
-            <p className="text-xs font-medium text-slate-500">Unmet Needs</p>
+            <p className="text-xs font-medium text-slate-500">Unmet-need records</p>
             <p className="text-2xl font-bold text-amber-600">{kpis.unmetSignals}</p>
             <p className="text-xs text-slate-400">Complaints + Wishes</p>
           </div>
@@ -150,7 +169,7 @@ export default function DashboardPage() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white p-4 rounded-xl shadow-sm border">
             <h3 className="font-semibold mb-4">Brand-wise Average Rating</h3>
-            <div className="h-64">
+            <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={brandComparison.filter(b => b.avgRating !== null)}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -165,7 +184,7 @@ export default function DashboardPage() {
 
           <div className="bg-white p-4 rounded-xl shadow-sm border">
             <h3 className="font-semibold mb-4">Sentiment Distribution by Brand (%)</h3>
-            <div className="h-64">
+            <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={sentimentDist}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -184,7 +203,7 @@ export default function DashboardPage() {
 
           <div className="bg-white p-4 rounded-xl shadow-sm border">
             <h3 className="font-semibold mb-4">Unmet Need Themes</h3>
-            <div className="h-64">
+            <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={themeDist} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -198,8 +217,9 @@ export default function DashboardPage() {
           </div>
 
           <div className="bg-white p-4 rounded-xl shadow-sm border">
-            <h3 className="font-semibold mb-4">Complaint Severity</h3>
-            <div className="h-64">
+            <h3 className="font-semibold mb-4">Unmet-need Severity</h3>
+            <p className="text-xs text-slate-500 mb-2">Valid complaints and wishes with severity; N={sevDist.reduce((s,r) => s+r.count,0)}</p>
+            <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={sevDist}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -222,7 +242,7 @@ export default function DashboardPage() {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b">
                 <tr>
-                  <th className="p-3">Brand</th><th className="p-3">Coverage</th><th className="p-3">Avg Rating</th>
+                  <th className="p-3">Brand</th><th className="p-3">Valid coverage</th><th className="p-3">Avg Rating</th>
                   <th className="p-3">Positive %</th><th className="p-3">Complaint %</th><th className="p-3">Top Unmet Theme</th>
                 </tr>
               </thead>
@@ -261,28 +281,29 @@ export default function DashboardPage() {
         {/* Evidence Table */}
         <section className="bg-white rounded-xl shadow-sm border overflow-hidden">
           <div className="p-4 border-b flex justify-between items-center bg-slate-50">
-            <h3 className="font-semibold">Evidence Explorer</h3>
+            <h3 className="font-semibold">Evidence Explorer ({searchedData.length})</h3><button onClick={exportEvidence} disabled={!searchedData.length} className="rounded-lg bg-slate-900 text-white px-3 py-2 text-sm">Export filtered JSON</button>
             <input type="text" placeholder="Search reviews..." value={search} onChange={e => setSearch(e.target.value)} className="border rounded-lg px-3 py-1.5 text-sm w-64" />
           </div>
           <div className="overflow-x-auto max-h-[500px]">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b sticky top-0 z-10">
                 <tr>
-                  <th className="p-3">Brand</th><th className="p-3">Lang</th><th className="p-3">Review Text</th>
+                  <th className="p-3">Review ID</th><th className="p-3">Brand</th><th className="p-3">Lang</th><th className="p-3">Review Text</th>
                   <th className="p-3">Sentiment</th><th className="p-3">Type</th><th className="p-3">Theme</th><th className="p-3">Evidence</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {searchedData.map((r, i) => (
                   <tr key={i} className="hover:bg-slate-50">
+                    <td className="p-3 text-xs font-mono">{r.review_id}</td>
                     <td className="p-3 font-medium">{r.brand}</td>
                     <td className="p-3 uppercase text-xs">{r.language}</td>
-                    <td className="p-3 max-w-xs text-slate-600">{r.review_text}</td>
+                    <td className="p-3 min-w-[220px] max-w-sm text-slate-600 whitespace-pre-wrap">{r.review_text}{fullQuality.repeatedIds.has(r.review_id) && <span className="block text-xs text-amber-700">Repeated text in run</span>}{!r.classification && <span className="block text-xs text-amber-700">No valid AI label</span>}</td>
                     <td className="p-3 capitalize">{r.classification?.sentiment || "N/A"}</td>
                     <td className="p-3 capitalize">{r.classification?.type || "N/A"}</td>
                     <td className="p-3 capitalize">{r.classification?.theme || "N/A"}</td>
-                    <td className="p-3 text-slate-500 italic max-w-xs truncate" title={r.classification?.evidence_quote}>
-                      {r.classification?.evidence_quote ? `"${r.classification.evidence_quote}"` : "N/A"}
+                    <td className="p-3 text-slate-600 italic min-w-[140px] max-w-xs whitespace-pre-wrap">
+                      {evidenceText(r)}
                     </td>
                   </tr>
                 ))}

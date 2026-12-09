@@ -3,7 +3,8 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { JoinedReview } from "@/lib/dashboard/types";
-import { THEMES, calculateGapScores } from "@/lib/gaps/scoring";
+import { textQuality } from "@/lib/text-quality";
+import { THEMES, calculateGapScores, getValidData } from "@/lib/gaps/scoring";
 import { Weights, BrandFit, FrequencyDetail, CompetitorDetail } from "@/lib/gaps/types";
 
 export default function GapsPage() {
@@ -15,15 +16,17 @@ export default function GapsPage() {
   const [brandFitMap, setBrandFitMap] = useState<Record<string, BrandFit>>({});
   const [exporting, setExporting] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [savedId, setSavedId] = useState("");
 
   useEffect(() => {
     fetch("/api/dashboard")
       .then(res => res.json())
       .then(json => {
+        if (json.error) throw new Error(json.error);
         setData(json.data || []);
         if (json.runs?.length > 0) setActiveRunId(json.runs[0].id);
-        setLoading(false);
-      });
+      }).catch(e => setError(e instanceof Error ? e.message : "Failed to load gaps")).finally(() => setLoading(false));
   }, []);
 
   const activeData = useMemo(() => data.filter(r => language === "All" || r.language === language), [data, language]);
@@ -31,7 +34,7 @@ export default function GapsPage() {
 
   const themesWithUnmet = useMemo(() => {
     const set = new Set<string>();
-    activeData.forEach(r => {
+    getValidData(activeData).forEach(r => {
       if (r.classification && (r.classification.type === "complaint" || r.classification.type === "wish")) {
         set.add(r.classification.theme);
       }
@@ -41,7 +44,10 @@ export default function GapsPage() {
 
   const weightSum = weights.frequency + weights.frustration + weights.competitor + weights.brandFit;
 
+  const weightsValid = weightSum === 100 && Object.values(weights).every(w => Number.isInteger(w) && w >= 0 && w <= 100);
+  const quality = textQuality(activeData);
   const gaps = useMemo(() => {
+    if (!weightsValid || brands.length !== 3) return [];
     return themesWithUnmet.map(theme => {
       const fit = brandFitMap[theme] || { needs: null, positioning: null, operations: null, commercial: null, rationale: "" };
       return calculateGapScores(theme, activeData, targetBrand, brands, weights, fit);
@@ -51,9 +57,13 @@ export default function GapsPage() {
       if (b.finalScore === null) return -1;
       return b.finalScore - a.finalScore;
     });
-  }, [themesWithUnmet, activeData, targetBrand, brands, weights, brandFitMap]);
+  }, [themesWithUnmet, activeData, targetBrand, brands, weights, brandFitMap, weightsValid]);
 
+  const ranked = gaps.filter(g => g.finalScore !== null);
+  const canSave = weightsValid && language === "All" && ranked.length > 0 && Boolean(activeRunId) && brands.length === 3 && brands.includes(targetBrand);
   const handleExport = async () => {
+    if (!canSave) return;
+    setSavedId("");
     setExporting(true);
     try {
       const res = await fetch("/api/gaps", {
@@ -61,18 +71,20 @@ export default function GapsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ run_id: activeRunId, target_brand: targetBrand, weights, brand_fit: brandFitMap })
       });
-      if (!res.ok) throw new Error("Export failed");
       const json = await res.json();
-      const blob = new Blob([JSON.stringify({ run_id: activeRunId, target_brand: targetBrand, weights, results: json.results }, null, 2)], { type: "application/json" });
+      if (!res.ok) throw new Error(json.error || "Export failed");
+      setSavedId(json.reportId);
+      const blob = new Blob([JSON.stringify({ report_id: json.reportId, run_id: activeRunId, target_brand: targetBrand, weights, brand_fit: brandFitMap, results: json.results }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "gap-report.json"; a.click();
-    } catch {
-      alert("Failed to save/export report.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to save/export report.");
     } finally {
       setExporting(false);
     }
   };
 
+  if (error && !data.length) return <div role="alert" className="p-8 text-red-700">{error}</div>;
   if (loading) return <div className="p-12 text-center text-slate-500">Loading...</div>;
 
   return (
@@ -84,19 +96,19 @@ export default function GapsPage() {
             <h1 className="text-3xl font-bold mt-2">Gap Finder</h1>
             <p className="text-sm text-slate-500">Identify high-priority marketing opportunities based on genuine AI classifications.</p>
           </div>
-          <button onClick={handleExport} disabled={exporting} className="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm disabled:opacity-50">Save & Export Report</button>
+          <button onClick={handleExport} disabled={exporting || !canSave} className="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm disabled:opacity-50">Save & Export Report</button>
         </header>
 
         <section className="bg-white p-4 rounded-xl shadow-sm border flex flex-wrap gap-6 items-end">
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase text-slate-500">Target Brand</label>
-            <select value={targetBrand} onChange={e => setTargetBrand(e.target.value)} className="border rounded p-2 text-sm min-w-[150px]">
+            <select value={targetBrand} onChange={e => {setTargetBrand(e.target.value); setBrandFitMap({}); setSavedId("");}} className="border rounded p-2 text-sm min-w-[150px]">
               {brands.map(b => <option key={b} value={b}>{b}</option>)}
             </select>
           </div>
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase text-slate-500">Language</label>
-            <select value={language} onChange={e => setLanguage(e.target.value)} className="border rounded p-2 text-sm min-w-[150px]">
+            <select value={language} onChange={e => {setLanguage(e.target.value); setBrandFitMap({}); setSavedId("");}} className="border rounded p-2 text-sm min-w-[150px]">
               <option value="All">All Languages</option>
               <option value="en">English</option>
               <option value="hi">Hindi</option>
@@ -105,21 +117,26 @@ export default function GapsPage() {
           </div>
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase text-slate-500">Weights (Must sum to 100)</label>
-            <div className="flex gap-2 items-center">
-              <input type="number" min="0" max="100" value={weights.frequency} onChange={e => setWeights({...weights, frequency: parseInt(e.target.value) || 0})} className="border rounded p-2 text-sm w-16" placeholder="Freq" />
-              <input type="number" min="0" max="100" value={weights.frustration} onChange={e => setWeights({...weights, frustration: parseInt(e.target.value) || 0})} className="border rounded p-2 text-sm w-16" placeholder="Frust" />
-              <input type="number" min="0" max="100" value={weights.competitor} onChange={e => setWeights({...weights, competitor: parseInt(e.target.value) || 0})} className="border rounded p-2 text-sm w-16" placeholder="Comp" />
-              <input type="number" min="0" max="100" value={weights.brandFit} onChange={e => setWeights({...weights, brandFit: parseInt(e.target.value) || 0})} className="border rounded p-2 text-sm w-16" placeholder="Fit" />
-              <button onClick={() => setWeights({ frequency: 30, frustration: 25, competitor: 25, brandFit: 20 })} className="text-xs text-teal-600 hover:underline">Reset</button>
+            <div className="flex flex-wrap gap-3 items-end">
+              {([ ["frequency", "Frequency"], ["frustration", "Frustration"], ["competitor", "Competitor weakness"], ["brandFit", "Brand fit"] ] as const).map(([key,label]) => <label key={key} className="text-xs text-slate-600 flex flex-col gap-1">{label}<input type="number" min="0" max="100" step="1" value={weights[key]} onChange={e => {setWeights(w => ({...w, [key]: Number(e.target.value)})); setSavedId("");}} className="border rounded p-2 w-24" /></label>)}
+              <button onClick={() => {setWeights({ frequency: 30, frustration: 25, competitor: 25, brandFit: 20 }); setSavedId("");}} className="text-sm text-teal-700">Reset</button>
             </div>
-            {weightSum !== 100 && <p className="text-xs text-red-500 font-medium mt-1">Current sum: {weightSum}. Must equal 100 to calculate.</p>}
+            {!weightsValid && <p className="text-xs text-red-500 font-medium mt-1">Current sum: {weightSum}. Use whole numbers 0–100 totaling 100.</p>}
           </div>
         </section>
 
-        {gaps.length > 0 && (
-          <div className="bg-white p-4 rounded-xl shadow-sm border h-64">
+        <section className="rounded-xl bg-white border p-4 text-sm space-y-2">
+          <p>{activeData.length} linked records · {getValidData(activeData).length} valid labels · {quality.excessRepeatedTexts} excess repeated texts in this scope.</p>
+          <p className="text-amber-800">Record-based synthetic scores; repeated texts are not independent evidence. Brand fit is a human assumption, not proof of feasibility.</p>
+          {language !== "All" && <p>Language filters are preview-only. Select All Languages to save a report and use it in the agents.</p>}
+          {error && <p role="alert" className="text-red-700">{error}</p>}
+          {savedId && <p className="break-all">Saved report: {savedId} · <Link href={`/agents?report=${encodeURIComponent(savedId)}`} className="text-teal-700 underline">Open agents</Link></p>}
+        </section>
+        {ranked.length === 0 && <section className="rounded-xl border bg-white p-8"><h3 className="font-semibold">Gap Ranking</h3><p className="mt-2 text-slate-600">{!weightsValid ? "Correct the weights to calculate scores." : "Complete all four Yes/No brand-fit answers for an eligible theme. Insufficient evidence cannot be overridden."}</p></section>}
+        {ranked.length > 0 && (
+          <div className="bg-white p-4 rounded-xl shadow-sm border">
             <h3 className="font-semibold mb-4">Gap Ranking</h3>
-            <ResponsiveContainer width="100%" height="100%">
+            <div className="h-72"><ResponsiveContainer width="100%" height="100%">
               <BarChart data={gaps.filter(g => g.finalScore !== null)}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="theme" fontSize={12} />
@@ -127,21 +144,21 @@ export default function GapsPage() {
                 <Tooltip />
                 <Bar dataKey="finalScore" fill="#0d9488" radius={[4,4,0,0]} />
               </BarChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer></div>
           </div>
         )}
 
         <div className="grid gap-6">
           {gaps.map((g) => {
             const fit = brandFitMap[g.theme] || { needs: null, positioning: null, operations: null, commercial: null, rationale: "" };
-            const setFit = (k: keyof BrandFit, v: boolean) => setBrandFitMap({ ...brandFitMap, [g.theme]: { ...fit, [k]: v } });
+            const setFit = (k: keyof BrandFit, v: boolean | null | string) => { if (g.suff.valid) {setBrandFitMap(old => ({ ...old, [g.theme]: { ...fit, [k]: v } })); setSavedId("");} };
 
             return (
               <div key={g.theme} className="bg-white rounded-xl shadow-sm border overflow-hidden">
                 <div className="p-4 bg-slate-50 border-b flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-lg capitalize">{g.theme}</h3>
-                    <p className="text-xs text-slate-500">{g.suff.valid ? "Eligible for ranking" : "Unranked (Insufficient evidence)"}</p>
+                    <p className="text-xs text-slate-500">{!g.suff.valid ? "Unranked (Insufficient evidence)" : g.fitScore === null ? "Eligible — awaiting assessment" : "Assessment complete"}</p>
                   </div>
                   <div className="text-right">
                     <p className={`text-2xl font-bold ${g.priority === 'High' ? 'text-teal-600' : g.priority === 'Moderate' ? 'text-amber-500' : 'text-slate-500'}`}>
@@ -179,20 +196,13 @@ export default function GapsPage() {
 
                   <div className="bg-slate-50 p-4 rounded-lg border text-sm">
                     <h4 className="font-semibold mb-2">Brand Fit Assessment ({weights.brandFit}%)</h4>
-                    <div className="space-y-2">
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={fit.needs === true} onChange={e => setFit('needs', e.target.checked)} /> Matches target needs
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={fit.positioning === true} onChange={e => setFit('positioning', e.target.checked)} /> Matches brand positioning
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={fit.operations === true} onChange={e => setFit('operations', e.target.checked)} /> Operationally feasible
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={fit.commercial === true} onChange={e => setFit('commercial', e.target.checked)} /> Commercially feasible
-                      </label>
-                    </div>
+                    <fieldset disabled={!g.suff.valid} className="space-y-3 disabled:opacity-50">
+                      <legend className="sr-only">Brand fit assessment</legend>
+                      {!g.suff.valid && <p className="text-slate-600">Unavailable until evidence is sufficient.</p>}
+                      {([ ["needs", "Matches target needs", "Does this address a genuine customer need?"], ["positioning", "Matches brand positioning", "Is it consistent with the brand promise?"], ["operations", "Operationally feasible", "Can the brand deliver it?"], ["commercial", "Commercially feasible", "Can the economics work?"] ] as const).map(([key,label,help]) => <label key={key} className="block"><span className="font-medium">{label}</span><span className="block text-xs text-slate-600">{help}</span><select className="mt-1 w-full border rounded-lg" value={fit[key] === null ? "" : String(fit[key])} onChange={e => setFit(key, e.target.value === "" ? null : e.target.value === "true")}><option value="">Not assessed</option><option value="true">Yes</option><option value="false">No</option></select></label>)}
+                      <label className="block">Assumption rationale<textarea className="mt-1 w-full border rounded-lg p-2" rows={2} maxLength={2000} value={fit.rationale} onChange={e => setFit("rationale",e.target.value)} placeholder="Explain what must be verified in a real business." /></label>
+                    </fieldset>
+                    {g.finalScore !== null && <p className="mt-3 text-xs text-slate-600">Weighted points: frequency {((g.freq.score ?? 0)*weights.frequency/100).toFixed(2)} + frustration {((g.frust.score ?? 0)*weights.frustration/100).toFixed(2)} + competitor {((g.comp.score ?? 0)*weights.competitor/100).toFixed(2)} + fit {((g.fitScore ?? 0)*weights.brandFit/100).toFixed(2)} = {g.finalScore.toFixed(2)}</p>}
                   </div>
                 </div>
               </div>

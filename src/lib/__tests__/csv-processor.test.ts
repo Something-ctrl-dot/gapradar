@@ -15,6 +15,8 @@ describe("CSV Processor", () => {
     expect(res.metrics.totalInput).toBe(180);
     expect(res.metrics.accepted).toBe(180);
     expect(res.metrics.invalid).toBe(0);
+    expect(res.metrics.uniqueTexts).toBe(141);
+    expect(res.metrics.excessRepeatedTexts).toBe(39);
   });
 
   it("rejects invalid ratings", () => {
@@ -56,6 +58,8 @@ describe("CSV Processor", () => {
     const csv = header + `r1,Sample Brand A,roasted makhana,Same text here,4,2025-01-01,SYNTHETIC_SAMPLE,en\nr2,Sample Brand B,roasted makhana,Same text here,5,2025-01-02,SYNTHETIC_SAMPLE,en`;
     const res = processCSV(makeFile(csv), csv);
     expect(res.metrics.accepted).toBe(2);
+    expect(res.metrics.uniqueTexts).toBe(1);
+    expect(res.metrics.excessRepeatedTexts).toBe(1);
   });
 
   it("rejects duplicate review IDs", () => {

@@ -82,3 +82,23 @@ export async function runWithProviderRetry<T>(
 
   throw new Error("Provider retry exhausted");
 }
+
+
+export function compactAgentPrompt(
+  prompt: string,
+  truncated = false
+) {
+  return `${prompt}
+
+OUTPUT LENGTH CONTROL:
+- Return complete valid JSON with every required field.
+- Use short, direct sentences.
+- Keep individual explanations concise.
+- Avoid repeating the same recommendation across fields.
+- Prefer qualitative pilot criteria over invented numbers.
+- Preserve all material risks and evidence limitations.
+${truncated
+  ? "Previous output was truncated. Be substantially more concise while retaining every required field."
+  : ""}
+`;
+}

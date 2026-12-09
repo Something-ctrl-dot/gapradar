@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { processCSV, ProcessResult } from "@/lib/csv-processor";
 import { exportCleanCSV } from "@/lib/csv-export";
+import { textQuality } from "@/lib/text-quality";
 
 export default function UploadPage() {
   const [result, setResult] = useState<ProcessResult | null>(null);
@@ -45,6 +46,7 @@ export default function UploadPage() {
     a.href = URL.createObjectURL(blob); a.download = "cleaned-reviews.csv"; a.click();
   };
 
+  const quality = textQuality(result?.accepted ?? []);
   const filtered = result?.accepted.filter(r => 
     (filterBrand === "All" || r.brand === filterBrand) && 
     (filterLang === "All" || r.language === filterLang)
@@ -75,9 +77,16 @@ export default function UploadPage() {
               <div className="bg-white p-4 rounded-xl shadow-sm border"><p className="text-sm text-slate-500">Total Input</p><p className="text-2xl font-bold">{result.metrics.totalInput}</p></div>
               <div className="bg-white p-4 rounded-xl shadow-sm border"><p className="text-sm text-slate-500">Accepted Clean</p><p className="text-2xl font-bold text-teal-600">{result.metrics.accepted}</p></div>
               <div className="bg-white p-4 rounded-xl shadow-sm border"><p className="text-sm text-slate-500">Invalid</p><p className="text-2xl font-bold text-red-500">{result.metrics.invalid}</p></div>
-              <div className="bg-white p-4 rounded-xl shadow-sm border"><p className="text-sm text-slate-500">Duplicates</p><p className="text-2xl font-bold text-amber-500">{result.metrics.duplicates}</p></div>
+              <div className="bg-white p-4 rounded-xl shadow-sm border"><p className="text-sm text-slate-500">Same-brand duplicates removed</p><p className="text-2xl font-bold text-amber-500">{result.metrics.duplicates}</p></div>
             </div>
             
+            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm space-y-2">
+              <h2 className="font-semibold">Text quality of accepted records</h2>
+              <p>{result.metrics.uniqueTexts} unique normalized texts · {result.metrics.excessRepeatedTexts} excess repeated texts · {quality.repeatedIds.size} records in repeated-text groups.</p>
+              <p className="text-slate-600">Cross-brand matches are retained to preserve brand attribution. Do not treat repeated texts as independent customer evidence.</p>
+              {result.warnings.map(w => <p key={w} className="text-amber-800">{w}</p>)}
+              {(result.errors.length > 0 || result.duplicates.length > 0) && <details><summary className="cursor-pointer font-medium">Review rejected rows</summary><ul className="mt-2 list-disc pl-5">{[...result.errors, ...result.duplicates].map((r,i) => <li key={i}>Row {r.rowNumber}: {r.message}</li>)}</ul></details>}
+            </div>
             <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
               <p><strong>Redactions:</strong> {result.metrics.redactedRecords} records contained PII. Total replacements: {result.metrics.totalReplacements}.</p>
             </div>
@@ -93,7 +102,8 @@ export default function UploadPage() {
                   </select>
                   <button onClick={() => { setFilterBrand("All"); setFilterLang("All"); }} className="text-sm text-slate-500 hover:underline">Reset</button>
                 </div>
-                <button onClick={handleDownload} disabled={result.accepted.length === 0} className="px-4 py-2 bg-slate-900 text-white rounded-lg disabled:opacity-50 text-sm">Download Cleaned CSV</button>
+                <span className="text-sm text-slate-600">Showing {filtered.length} of {result.accepted.length}</span>
+                <button onClick={handleDownload} disabled={result.accepted.length === 0} className="px-4 py-2 bg-slate-900 text-white rounded-lg disabled:opacity-50 text-sm">Download all cleaned CSV</button>
               </div>
 
               {filtered.length === 0 ? (
@@ -104,7 +114,7 @@ export default function UploadPage() {
                     <thead className="bg-slate-50 border-b sticky top-0"><tr><th className="p-3">ID</th><th className="p-3">Brand</th><th className="p-3">Review</th><th className="p-3">Lang</th></tr></thead>
                     <tbody className="divide-y">
                       {filtered.map(r => (
-                        <tr key={r.review_id} className="hover:bg-slate-50"><td className="p-3 text-xs text-slate-500">{r.review_id}</td><td className="p-3">{r.brand}</td><td className="p-3 max-w-md truncate">{r.review_text}</td><td className="p-3 uppercase">{r.language}</td></tr>
+                        <tr key={r.review_id} className="hover:bg-slate-50"><td className="p-3 text-xs text-slate-500">{r.review_id}</td><td className="p-3">{r.brand}</td><td className="p-3 max-w-md whitespace-pre-wrap break-words">{r.review_text}{quality.repeatedIds.has(r.review_id) && <span className="block text-xs text-amber-700 mt-1">Repeated text across brands</span>}</td><td className="p-3 uppercase">{r.language}</td></tr>
                       ))}
                     </tbody>
                   </table>

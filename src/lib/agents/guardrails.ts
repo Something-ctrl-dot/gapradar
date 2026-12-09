@@ -42,6 +42,33 @@ export function checkStrategist(output: StrategistOutput, allowedEvidence: strin
     }
   }
 
+  // Conservative text checks on customer-facing copy, not proof of semantic safety.
+  for (const action of output.actions) {
+    const copy = `${action.campaign_message} ${action.value_proposition}`;
+    if (/100\s*%\s*(?:fresh|crisp)|(?:freshness|crispness|health)\s+guarantee|guarantee(?:d|s)?\s+(?:fresh|crisp)|\bwe\s+promise\b/i.test(copy)) {
+      issues.push({severity:"critical",category:"claims",message:"Unsupported guarantee or absolute freshness claim in customer-facing copy"});
+    }
+  }
+
+  for (const action of output.actions) {
+    const exp = action.experiment_design;
+    for (const value of [exp.hypothesis, exp.decision_rule]) {
+      if (/\d/.test(value) && !/assumption/i.test(value)) {
+        issues.push({severity:"major",category:"numerical",message:"Numeric experiment target must be labelled as an assumption in its own field"});
+      }
+    }
+    if (/%/.test(exp.hypothesis + exp.decision_rule) && !/relative|percentage.point/i.test(action.assumptions.join(" "))) {
+      issues.push({severity:"major",category:"numerical",message:"Percentage targets need a defined relative or percentage-point basis"});
+    }
+    if (/%/.test(exp.hypothesis + exp.decision_rule) && !/rationale|because|baseline/i.test(action.assumptions.join(" "))) {
+      issues.push({severity:"major",category:"numerical",message:"Percentage target requires rationale or baseline"});
+    }
+    if (!/cost|margin|budget|economics/i.test(exp.decision_rule) || !/approv|review|validat/i.test(exp.decision_rule)) {
+      issues.push({severity:"major",category:"commercial",message:"Decision rule must require cost or margin review before rollout"});
+    }
+    if (!action.evidence_review_ids.length) issues.push({severity:"major",category:"evidence",message:"Action needs supporting evidence IDs"});
+  }
+
   // 5. Target brand identifier must not be competitor-misattributed
   if (!output.actions.every(a => a.customer_problem_addressed.toLowerCase().length > 5)) {
     issues.push({ severity: "major", category: "clarity", message: "Customer problem addressed is too vague" });

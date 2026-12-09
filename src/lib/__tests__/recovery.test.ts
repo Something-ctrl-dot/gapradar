@@ -4,6 +4,7 @@ import {
   RELEASED_LOCK,
   canReclaimLease,
   providerCooldownMs,
+  compactAgentPrompt,
   runWithProviderRetry
 } from "../agents/recovery";
 
@@ -138,5 +139,23 @@ describe("Preventive Groq cooldown", () => {
 
     expect(attempt)
       .toHaveBeenCalledTimes(2);
+  });
+});
+
+
+describe("Agent output length control", () => {
+  it("preserves the original prompt", () => {
+    expect(compactAgentPrompt("Original rules"))
+      .toContain("Original rules");
+  });
+
+  it("requires complete JSON", () => {
+    expect(compactAgentPrompt("Strategy"))
+      .toContain("every required field");
+  });
+
+  it("changes instructions after truncation", () => {
+    expect(compactAgentPrompt("Strategy", true))
+      .toContain("Previous output was truncated");
   });
 });

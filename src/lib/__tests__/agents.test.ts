@@ -101,7 +101,7 @@ vi.mock("@/lib/supabase", () => ({
 vi.mock("../ai/ledger", () => ({ Ledger: vi.fn() }));
 vi.mock("../ai/cache", () => ({ AICache: vi.fn() }));
 
-const validAction = { action_title: "A", action_type: "Marketing" as const, objective: "O", target_audience_hypothesis: "A", customer_problem_addressed: "Freshness uncertainty", value_proposition: "V", recommended_channel: "Email", campaign_message: "M", execution_steps: ["S"], suggested_kpis: ["K"], experiment_design: { hypothesis: "H", test_group: "T", comparison_group: "C", measurement_period: "Assumption: 4 weeks", primary_success_metric: "M", decision_rule: "D" }, assumptions: ["A"], operational_dependencies: ["O"], risks: ["R"], evidence_review_ids: ["GR-060"] };
+const validAction = { action_title: "A", action_type: "Marketing" as const, objective: "O", target_audience_hypothesis: "A", customer_problem_addressed: "Freshness uncertainty", value_proposition: "V", recommended_channel: "Email", campaign_message: "M", execution_steps: ["S"], suggested_kpis: ["K"], experiment_design: { hypothesis: "H", test_group: "T", comparison_group: "C", measurement_period: "Assumption: 4 weeks", primary_success_metric: "M", decision_rule: "Review costs and obtain approval before rollout" }, assumptions: ["A"], operational_dependencies: ["O"], risks: ["R"], evidence_review_ids: ["GR-060"] };
 const validStrategist: StrategistOutput = { actions: [ { ...validAction, action_type: "Marketing" }, { ...validAction, action_type: "Sales" }, { ...validAction, action_type: "Offer" } ] };
 const validCritic = { overall_verdict: "pass", executive_summary: "OK", evidence_assessment: "OK", commercial_feasibility_assessment: "OK", risk_assessment: "OK", issues: [], required_revisions: [], recommended_next_steps: [] };
 

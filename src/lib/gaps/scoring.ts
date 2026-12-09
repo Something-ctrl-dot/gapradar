@@ -103,7 +103,7 @@ export function calculateGapScores(theme: string, reviews: JoinedReview[], targe
   const suff = checkSufficiency(theme, reviews, targetBrand, brands);
   const weightSum = weights.frequency + weights.frustration + weights.competitor + weights.brandFit;
   let finalScore = null;
-  if (suff.valid && freq.score !== null && frust.score !== null && comp.score !== null && fitScore !== null && weightSum === 100) {
+  if (suff.valid && freq.score !== null && frust.score !== null && comp.score !== null && fitScore !== null && weightSum === 100 && Object.values(weights).every(w => Number.isInteger(w) && w >= 0 && w <= 100)) {
     finalScore = (freq.score * weights.frequency + frust.score * weights.frustration + comp.score * weights.competitor + fitScore * weights.brandFit) / 100;
   }
   return { theme, freq, frust, comp, fitScore, suff, finalScore, priority: getPriority(finalScore) };
