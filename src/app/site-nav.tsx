@@ -11,6 +11,8 @@ const links = [
   ["AI Agents", "/agents"],
   ["Evidence Search", "/rag"],
   ["Manual Labels", "/labelling"],
+  ["AI Accuracy", "/accuracy"],
+  ["GEO Analyser", "/geo"],
 ];
 
 export default function SiteNav() {
