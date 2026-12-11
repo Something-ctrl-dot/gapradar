@@ -13,6 +13,10 @@ const links = [
   ["Manual Labels", "/labelling"],
   ["AI Accuracy", "/accuracy"],
   ["GEO Analyser", "/geo"],
+  ["Marketing ROI", "/roi"],
+  ["Alternative Data", "/scout"],
+  ["Search Trends", "/trends"],
+  ["Customer Personas", "/personas"],
 ];
 
 export default function SiteNav() {
