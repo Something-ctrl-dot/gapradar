@@ -1,0 +1,464 @@
+{
+  "mode": "recorded-agent-demo-candidate",
+  "syntheticData": true,
+  "sourceRun": "ad944430-722d-48ec-8868-c57e9b4e58ac",
+  "agentRun": "705513b7-9bd6-4691-8268-b6154e8547db",
+  "theme": "freshness",
+  "targetBrand": "Sample Brand A",
+  "status": "blocked",
+  "stage": "blocked",
+  "approvalStatus": "blocked",
+  "revisionCount": 1,
+  "analyst": {
+    "opportunity_title": "Improve Freshness Retention",
+    "problem_summary": "Freshness and crunch are lost quickly after opening.",
+    "customer_need": "Consistent crunch and freshness throughout the product life.",
+    "affected_customer_context": "Customers expect a crunchy snack that stays fresh after opening.",
+    "evidence_findings": [
+      {
+        "claim": "Freshness is not retained after opening",
+        "supporting_review_ids": [
+          "GR-062",
+          "GR-090",
+          "GR-070",
+          "GR-097",
+          "GR-082",
+          "GR-102",
+          "GR-117",
+          "GR-110"
+        ]
+      }
+    ],
+    "competitor_comparison": "Competitors have unmet complaints about freshness, indicating a market gap.",
+    "target_brand_relevance": "Sample Brand A has no unmet complaints but some praise for freshness; opportunity to match or exceed competitors.",
+    "counter_evidence": "None supplied that contradicts the freshness issue.",
+    "data_limitations": "Data is synthetic; coverage.supplied is 13 records; only 10 were retrieved.",
+    "hypotheses_to_test": [
+      "Improve packaging to extend crunch",
+      "Add moisture barrier to reduce staleness",
+      "Adjust roasting time to enhance shelf‑life"
+    ],
+    "evidence_review_ids": [
+      "GR-062",
+      "GR-090",
+      "GR-070",
+      "GR-097",
+      "GR-082",
+      "GR-102",
+      "GR-117",
+      "GR-110"
+    ]
+  },
+  "strategist": {
+    "actions": [
+      {
+        "action_title": "Micro‑Packaging Freshness Test",
+        "action_type": "Marketing",
+        "objective": "Validate packaging impact on perceived freshness",
+        "target_audience_hypothesis": "Urban millennials who value snack crunch",
+        "customer_problem_addressed": "Loss of crunch after opening",
+        "value_proposition": "Packaging that signals freshness without guarantees",
+        "recommended_channel": "In‑store shelf displays",
+        "campaign_message": "See how our new pouch keeps your snack crisp longer",
+        "execution_steps": [
+          "Design pouch with moisture‑barrier film",
+          "Place 50 units in 5 pilot stores",
+          "Collect shopper feedback via QR code"
+        ],
+        "suggested_kpis": [
+          "% of shoppers noting improved crunch",
+          "Average feedback score"
+        ],
+        "experiment_design": {
+          "hypothesis": "Moisture‑barrier pouch increases perceived crunch retention",
+          "test_group": "Pouch units",
+          "comparison_group": "Standard cardboard packs",
+          "measurement_period": "Assumption: 4 weeks",
+          "primary_success_metric": "Increase in perceived crunch score by 10% relative to baseline",
+          "decision_rule": "If perceived crunch score rises by ≥10% and cost per unit < 5% of margin, approve broader pilot"
+        },
+        "assumptions": [
+          "Assumption: Moisture‑barrier film cost 3% of unit cost",
+          "Assumption: 50 units sufficient for qualitative insight"
+        ],
+        "operational_dependencies": [
+          "Packaging supplier approval",
+          "Store display coordination"
+        ],
+        "risks": [
+          "Packaging may not be accepted by retailers",
+          "Consumer perception may not change"
+        ],
+        "evidence_review_ids": [
+          "GR-060",
+          "GR-110"
+        ]
+      },
+      {
+        "action_title": "Shelf‑Life Quality Test",
+        "action_type": "Sales",
+        "objective": "Assess shelf‑life consistency in pilot stores",
+        "target_audience_hypothesis": "Retail buyers concerned with product quality",
+        "customer_problem_addressed": "Soft pieces reported post‑opening",
+        "value_proposition": "Quality‑control testing before shelf placement",
+        "recommended_channel": "Retailer meetings",
+        "campaign_message": "Let’s ensure every pack meets our freshness standards",
+        "execution_steps": [
+          "Select 10 pilot stores",
+          "Run 2‑week quality audit on 20 packs per store"
+        ],
+        "suggested_kpis": [
+          "% of packs passing freshness test",
+          "Retailer satisfaction score"
+        ],
+        "experiment_design": {
+          "hypothesis": "Regular quality audits reduce soft‑piece complaints",
+          "test_group": "Stores with audit",
+          "comparison_group": "Stores without audit",
+          "measurement_period": "Assumption: 2 weeks",
+          "primary_success_metric": "Reduction in soft‑piece complaints by 15% relative to baseline",
+          "decision_rule": "If complaint reduction ≥15% and audit cost < 2% of sales, approve audit rollout"
+        },
+        "assumptions": [
+          "Assumption: Audit cost 2% of sales",
+          "Assumption: 20 packs per store sufficient"
+        ],
+        "operational_dependencies": [
+          "Audit team availability",
+          "Retailer cooperation"
+        ],
+        "risks": [
+          "Audit may delay stock",
+          "Retailers may resist additional checks"
+        ],
+        "evidence_review_ids": [
+          "GR-062",
+          "GR-070"
+        ]
+      },
+      {
+        "action_title": "Limited‑Edition Freshness Pack",
+        "action_type": "Offer",
+        "objective": "Test consumer response to a freshness‑focused variant",
+        "target_audience_hypothesis": "Price‑sensitive consumers looking for better crunch",
+        "customer_problem_addressed": "Uncertainty about crunch longevity",
+        "value_proposition": "A small, premium pack that highlights freshness cues",
+        "recommended_channel": "Online e‑commerce launch",
+        "campaign_message": "Try our new 50g pack – fresh crunch in every bite",
+        "execution_steps": [
+          "Create 50g variant with enhanced sealing",
+          "Launch 200 units on e‑commerce platform",
+          "Track purchase and feedback"
+        ],
+        "suggested_kpis": [
+          "Units sold",
+          "Customer feedback on crunch"
+        ],
+        "experiment_design": {
+          "hypothesis": "Smaller, sealed pack improves perceived freshness",
+          "test_group": "50g variant",
+          "comparison_group": "Standard 100g pack",
+          "measurement_period": "Assumption: 3 weeks",
+          "primary_success_metric": "Increase in positive crunch feedback by 12% relative to baseline",
+          "decision_rule": "If positive feedback ≥12% and unit economics acceptable, consider scaling"
+        },
+        "assumptions": [
+          "Assumption: Unit economics need approval before scaling",
+          "Assumption: 200 units sufficient for pilot"
+        ],
+        "operational_dependencies": [
+          "Product development approval",
+          "E‑commerce logistics"
+        ],
+        "risks": [
+          "Consumer may not see value in smaller size",
+          "Potential cannibalization of standard pack"
+        ],
+        "evidence_review_ids": [
+          "GR-126",
+          "GR-146"
+        ]
+      }
+    ]
+  },
+  "critic1": {
+    "overall_verdict": "revise",
+    "executive_summary": "The strategy proposes packaging and pilot tests to address freshness loss, but contains unsupported numerical assumptions and lacks cost validation.",
+    "evidence_assessment": "Claims about freshness loss are supported by multiple reviews (e.g., GR-062, GR-070, GR-090, GR-110). However, the strategy does not cite these reviews directly in the action descriptions.",
+    "commercial_feasibility_assessment": "Cost assumptions (e.g., 3% unit cost for moisture‑barrier film, 5% margin threshold) are stated without evidence. No budget or margin data are provided, making feasibility unclear.",
+    "risk_assessment": "Potential retailer resistance to new packaging, consumer perception risk, and cannibalization of standard packs are noted, but quantitative risk thresholds are unsubstantiated.",
+    "issues": [
+      {
+        "issue_id": "ISS-001",
+        "action_id": "Marketing",
+        "category": "numerical",
+        "severity": "major",
+        "problematic_claim": "Increase in perceived crunch score by 10% relative to baseline",
+        "explanation": "The 10% uplift target is an invented metric with no supporting data or historical benchmark.",
+        "relevant_evidence_ids": [],
+        "required_correction": "Replace the 10% uplift target with a qualitative benchmark (e.g., “noticeable improvement in crunch”) and provide a realistic, data‑driven estimate or pilot measurement plan."
+      }
+    ],
+    "required_revisions": [
+      "Replace the 10% uplift target with a qualitative benchmark and provide a realistic, data‑driven estimate or pilot measurement plan."
+    ],
+    "recommended_next_steps": [
+      "Conduct a small‑scale pilot to collect perceived crunch scores and compare against baseline; document cost per unit and margin impact; adjust targets based on pilot data before scaling."
+    ]
+  },
+  "revision": {
+    "actions": [
+      {
+        "action_title": "Micro‑Influencer Freshness Story",
+        "action_type": "Marketing",
+        "objective": "Show real‑time freshness perception",
+        "target_audience_hypothesis": "Urban millennials who value snack crunch",
+        "customer_problem_addressed": "Uncertainty about crunch after opening",
+        "value_proposition": "Transparent, short‑term freshness showcase",
+        "recommended_channel": "Instagram Reels",
+        "campaign_message": "Watch how long the crunch stays in a real opening test",
+        "execution_steps": [
+          "Identify 3 local food bloggers",
+          "Provide sample packs with time‑stamped videos",
+          "Collect viewer comments"
+        ],
+        "suggested_kpis": [
+          "Engagement rate",
+          "Sentiment shift"
+        ],
+        "experiment_design": {
+          "hypothesis": "Real‑time freshness videos increase perceived reliability",
+          "test_group": "Reels with time‑stamped video",
+          "comparison_group": "Standard product image",
+          "measurement_period": "Assumption: 4 weeks",
+          "primary_success_metric": "Positive sentiment increase",
+          "decision_rule": "If positive sentiment rises >10% and engagement >5% then request cost review before scaling"
+        },
+        "assumptions": [
+          "Assumption: 3 influencers, 30 videos each"
+        ],
+        "operational_dependencies": [
+          "Content creation team",
+          "Legal review of claims"
+        ],
+        "risks": [
+          "Misinterpretation of video as guarantee",
+          "Potential negative reviews if crunch still drops"
+        ],
+        "evidence_review_ids": [
+          "GR-060",
+          "GR-110"
+        ]
+      },
+      {
+        "action_title": "Shelf‑Life Test Pack Pilot",
+        "action_type": "Sales",
+        "objective": "Validate packaging integrity",
+        "target_audience_hypothesis": "Retail buyers in pilot stores",
+        "customer_problem_addressed": "Loss of crunch within a day",
+        "value_proposition": "Packaging that preserves crunch for 48 hrs",
+        "recommended_channel": "In‑store sampling",
+        "campaign_message": "Try our new seal – crunch stays longer",
+        "execution_steps": [
+          "Distribute 200 test packs to 5 stores",
+          "Track return rates and feedback"
+        ],
+        "suggested_kpis": [
+          "Return rate",
+          "Customer feedback score"
+        ],
+        "experiment_design": {
+          "hypothesis": "Improved seal reduces early crunch loss",
+          "test_group": "New seal packs",
+          "comparison_group": "Standard seal packs",
+          "measurement_period": "Assumption: 6 weeks",
+          "primary_success_metric": "Return rate <5%",
+          "decision_rule": "If return rate <5% and feedback >4/5 then seek cost approval for broader rollout"
+        },
+        "assumptions": [
+          "Assumption: 200 packs, 5 stores"
+        ],
+        "operational_dependencies": [
+          "Packaging team",
+          "Retail partner coordination"
+        ],
+        "risks": [
+          "Higher material cost",
+          "Logistics complexity"
+        ],
+        "evidence_review_ids": [
+          "GR-090",
+          "GR-070"
+        ]
+      },
+      {
+        "action_title": "Limited‑Edition Freshness Seal Offer",
+        "action_type": "Offer",
+        "objective": "Test consumer willingness to pay for freshness claim",
+        "target_audience_hypothesis": "Price‑sensitive snack buyers",
+        "customer_problem_addressed": "Uncertainty about product freshness",
+        "value_proposition": "Special seal that indicates freshness window",
+        "recommended_channel": "Online e‑commerce",
+        "campaign_message": "Freshness sealed – try it risk‑free",
+        "execution_steps": [
+          "Launch 500 units with QR code for freshness test",
+          "Collect purchase and feedback data"
+        ],
+        "suggested_kpis": [
+          "Conversion rate",
+          "Repeat purchase rate"
+        ],
+        "experiment_design": {
+          "hypothesis": "Freshness seal increases trial conversion",
+          "test_group": "Seal with QR code",
+          "comparison_group": "Standard packaging",
+          "measurement_period": "Assumption: 8 weeks",
+          "primary_success_metric": "Conversion rate >2%",
+          "decision_rule": "If conversion >2% and repeat rate >10% then request unit economics review"
+        },
+        "assumptions": [
+          "Assumption: 500 units, 8 weeks"
+        ],
+        "operational_dependencies": [
+          "E‑commerce platform",
+          "QR code generation"
+        ],
+        "risks": [
+          "Consumer confusion about QR code",
+          "Potential cost of seal"
+        ],
+        "evidence_review_ids": [
+          "GR-126",
+          "GR-146"
+        ]
+      }
+    ]
+  },
+  "critic2": {
+    "overall_verdict": "revise",
+    "executive_summary": "The strategy contains valid evidence for freshness concerns but includes unsubstantiated numeric targets and assumptions that require clarification before execution.",
+    "evidence_assessment": "Claims about loss of crunch are supported by reviews GR-062, GR-070, GR-090, and GR-110. Competitor gaps are inferred but not directly evidenced.",
+    "commercial_feasibility_assessment": "Cost and ROI estimates are missing; numeric success metrics are assumptions without data. Packaging and influencer capabilities are not verified.",
+    "risk_assessment": "Potential misinterpretation of freshness claims, higher material costs, and lack of baseline data for success metrics.",
+    "issues": [
+      {
+        "issue_id": "ISS-001",
+        "action_id": "Shelf‑Life Test Pack Pilot",
+        "category": "numerical",
+        "severity": "major",
+        "problematic_claim": "Return rate <5% as primary success metric",
+        "explanation": "No baseline return rate data provided; the threshold is an assumption.",
+        "relevant_evidence_ids": [
+          "GR-070",
+          "GR-090"
+        ],
+        "required_correction": "Provide historical return rate data or justify the <5% target with pilot results."
+      },
+      {
+        "issue_id": "ISS-002",
+        "action_id": "Limited‑Edition Freshness Seal Offer",
+        "category": "numerical",
+        "severity": "major",
+        "problematic_claim": "Conversion rate >2% and repeat rate >10% as success criteria",
+        "explanation": "These thresholds are arbitrary and lack supporting data.",
+        "relevant_evidence_ids": [
+          "GR-126",
+          "GR-146"
+        ],
+        "required_correction": "Establish realistic conversion targets based on market benchmarks or pilot testing."
+      }
+    ],
+    "required_revisions": [
+      "Clarify numeric success metrics with data or justify assumptions. Provide cost estimates for influencer and packaging initiatives. Ensure no unverified guarantees are implied."
+    ],
+    "recommended_next_steps": [
+      "Conduct a small-scale pilot to collect return rate and conversion data. Develop a cost model for influencer and packaging changes. Reassess success metrics based on pilot outcomes."
+    ]
+  },
+  "evidence": [
+    {
+      "review_id": "GR-060",
+      "brand": "Sample Brand A",
+      "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Batch fresh laga aur crunch bhi achha tha. Potential achha hai, bharosa abhi nahi.",
+      "language": "hinglish",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-062",
+      "brand": "Sample Brand B",
+      "review_text": "A few pieces were soft and clearly not fresh. Not worth repeating unless this changes.",
+      "language": "en",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-070",
+      "brand": "Sample Brand B",
+      "review_text": "The snack lost its crunch within a day of opening. The roasted makhana tastes light and crisp, not oily. Good potential, but not reliable yet.",
+      "language": "en",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-082",
+      "brand": "Sample Brand B",
+      "review_text": "कुछ टुकड़े सॉफ्ट थे और साफ पता चल रहा था कि ताजे नहीं हैं। उम्मीद से कम अच्छा रहा।",
+      "language": "hi",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-090",
+      "brand": "Sample Brand B",
+      "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "language": "hi",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-097",
+      "brand": "Sample Brand B",
+      "review_text": "बैच किनारों से थोड़ा बासी लगा। उम्मीद से कम अच्छा रहा।",
+      "language": "hi",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-102",
+      "brand": "Sample Brand B",
+      "review_text": "Kuch pieces soft the aur clearly fresh nahi lag rahe the. Expectation se kam raha.",
+      "language": "hinglish",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-110",
+      "brand": "Sample Brand B",
+      "review_text": "Kholne ke ek din mein hi crunch chala gaya. Roasted makhana light aur crispy hai, oily feeling nahi aati. Potential achha hai, bharosa abhi nahi.",
+      "language": "hinglish",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-117",
+      "brand": "Sample Brand B",
+      "review_text": "Batch edges se thoda stale lag raha tha. Expectation se kam raha.",
+      "language": "hinglish",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-126",
+      "brand": "Sample Brand C",
+      "review_text": "The batch tasted fresh and the crunch was still there. This has become a repeat snack for me.",
+      "language": "en",
+      "validationStatus": "validated"
+    },
+    {
+      "review_id": "GR-146",
+      "brand": "Sample Brand C",
+      "review_text": "बैच ताजा लगा और कुरकुरापन भी अच्छा था। घर पर पैक जल्दी खत्म हो गया।",
+      "language": "hi",
+      "validationStatus": "validated"
+    }
+  ],
+  "limitations": [
+    "Historical AI outputs, not live generation.",
+    "Synthetic customer reviews.",
+    "Recommendations were not approved.",
+    "Original workflow predates stricter public evidence validation.",
+    "Numerical proposals are not verified business outcomes."
+  ]
+}

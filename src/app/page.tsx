@@ -1,3 +1,4 @@
+import PublicHome from "./demo/public-home";
 import Link from "next/link";
 import type { Metadata } from "next";
 import sampleReviews from "@/data/sample-reviews.json";
@@ -95,6 +96,10 @@ function StatCard({
 }
 
 export default function Home() {
+  if (process.env.NODE_ENV === "production") {
+    return <PublicHome/>;
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 text-slate-950">
       <div className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:px-10">

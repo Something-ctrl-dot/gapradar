@@ -95,3 +95,25 @@ export function checkCritic(output: CriticOutput, allowedEvidence: string[]): Gu
 export function hasBlockingIssues(issues: GuardrailIssue[]): boolean {
   return issues.some(i => i.severity === "critical");
 }
+
+
+export function resolveCriticStage(
+  issues: GuardrailIssue[],
+  verdict: CriticOutput["overall_verdict"],
+  round: 1 | 2
+): "blocked" | "strategist_revision" | "awaiting_approval" {
+  if (
+    issues.some(i => i.severity === "critical") ||
+    verdict === "reject"
+  ) {
+    return "blocked";
+  }
+
+  if (issues.length === 0 && verdict === "pass") {
+    return "awaiting_approval";
+  }
+
+  return round === 1
+    ? "strategist_revision"
+    : "blocked";
+}

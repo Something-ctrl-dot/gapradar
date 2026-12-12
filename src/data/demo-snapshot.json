@@ -1,0 +1,3400 @@
+{
+  "version": 1,
+  "mode": "recorded-demonstration-candidate",
+  "exportedAt": "2026-12-12T06:08:28.906Z",
+  "syntheticData": true,
+  "sourceRun": {
+    "id": "ad944430-722d-48ec-8868-c57e9b4e58ac",
+    "createdAt": "2026-12-06T09:56:24.862384+00:00",
+    "totalReviews": 180
+  },
+  "quality": {
+    "records": 180,
+    "uniqueTexts": 141,
+    "excessRepeatedTexts": 39,
+    "schemaValid": 168,
+    "schemaInvalid": 12,
+    "evidenceValid": 156,
+    "evidenceInvalid": 12
+  },
+  "reviews": [
+    {
+      "review_id": "GR-001",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Everything in the pack was crisp, with no stale pieces. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-002",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "The zip lock failed after the first opening. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-003",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Please make the variety pack available online more often. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-004",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Which stores in Pune usually stock this? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-005",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "The price is too high for such a small pack. The protein and fibre numbers make it a useful snack. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-006",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "I like that it is baked and not deep fried. This has become a repeat snack for me.",
+      "rating": 5,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-007",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "For the price, the portion is not enough for a family. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-008",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Which stores in Pune usually stock this? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-009",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "I wish the multipack had a better per-pack price. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-010",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "The pack was crushed and several pieces were broken. The ingredient list is short and easy to understand. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-011",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "I appreciate that the flavour comes without too many additives. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-012",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "It is often out of stock at my nearby store. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-013",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "I wish the multipack had a better per-pack price. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-014",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "How much added salt is in one serving? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-015",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "The pack is mostly air and the actual quantity feels low. The roasted chana is crunchy and well seasoned without being harsh. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-016",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "The roasted chana is crunchy and well seasoned without being harsh. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-016",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "texture",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The roasted chana is crunchy and well seasoned without being harsh.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-017",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "I feel the pack is overpriced for an everyday snack. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-017",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "I feel the pack is overpriced for an everyday snack.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-018",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "How much added salt is in one serving? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-018",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "nutrition",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "How much added salt is in one serving?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-019",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Please make the variety pack available online more often. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-019",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "Please make the variety pack available online more often.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-020",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "I had to check three shops before finding it. The batch tasted fresh and the crunch was still there. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-020",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "I had to check three shops before finding it.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-021",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "पैक में कोई सॉफ्ट या बासी टुकड़ा नहीं मिला। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-021",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "quantity",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "पैक में कोई सॉफ्ट या बासी टुकड़ा नहीं मिला। घर पर पैक जल्दी खत्म हो गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-022",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-022",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-023",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-023",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। नियमित ग्राहक इसकी कदर करेंगे।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-024",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-024",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "availability",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-025",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "इतने छोटे पैक के लिए कीमत ज्यादा है। प्रोटीन और फाइबर की मात्रा इसे अच्छा स्नैक बनाती है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-025",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "इतने छोटे पैक के लिए कीमत ज्यादा है। प्रोटीन और फाइबर की मात्रा इसे अच्छा स्नैक बनाती है। संभावना अच्छी है, भरोसा अभी नहीं।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-026",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "यह बेक किया हुआ है, डीप फ्राई नहीं, यह अच्छी बात है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 5,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-026",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "यह बेक किया हुआ है, डीप फ्राई नहीं, यह अच्छी बात है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-027",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "इस कीमत पर परिवार के लिए मात्रा कम है। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-027",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "इस कीमत पर परिवार के लिए मात्रा कम है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-028",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-028",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "availability",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "पुणे में किन दुकानों पर यह आमतौर पर मिलता है?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-029",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-029",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-030",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-030",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पैक दबा हुआ आया और कई टुकड़े टूट गए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-031",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "स्वाद के लिए बहुत ज्यादा एडिटिव्स नहीं डाले गए हैं। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-031",
+        "sentiment": "neutral",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "घर पर पैक जल्दी खत्म हो गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-032",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-032",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-033",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-033",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "price",
+        "severity": "mild",
+        "confidence": 0.88,
+        "evidence_quote": "मल्टीपैक का पर-पैक दाम थोड़ा कम हो तो रिपीट करना आसान होगा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-034",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "एक सर्विंग में कितना अतिरिक्त नमक है? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-034",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "nutrition",
+        "severity": null,
+        "confidence": 0.92,
+        "evidence_quote": "एक सर्विंग में कितना अतिरिक्त नमक है?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-035",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है। रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-035",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-036",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-036",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "घर पर पैक जल्दी खत्म हो गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-037",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "रोज के स्नैक के हिसाब से यह महंगा लगता है। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-037",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "रोज के स्नैक के हिसाब से यह महंगा लगता है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-038",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "एक सर्विंग में कितना अतिरिक्त नमक है? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-038",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "एक सर्विंग में कितना अतिरिक्त नमक है?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-039",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-039",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-040",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। बैच ताजा लगा और कुरकुरापन भी अच्छा था। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-040",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-041",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Pack mein koi soft ya stale piece nahi mila. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-041",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "texture",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Pack mein koi soft ya stale piece nahi mila.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-042",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-042",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Pehli baar kholne ke baad zip lock fail ho gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-043",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Variety pack online zyada often available ho. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-043",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "Variety pack online zyada often available ho.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-044",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Pune mein kaunse stores par usually stock hota hai? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-044",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "availability",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Pune mein kaunse stores par usually stock hota hai?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-045",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Itne chhote pack ke liye price zyada hai. Protein aur fibre ki value isko useful snack banati hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-045",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.92,
+        "evidence_quote": "price zyada hai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-046",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Baked hai, deep fried nahi, ye achhi baat hai. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 5,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-046",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "texture",
+        "severity": null,
+        "confidence": 0.88,
+        "evidence_quote": "Baked hai, deep fried nahi, ye achhi baat hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-047",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Is price par family ke liye portion kam hai. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-047",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "portion kam hai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-048",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Pune mein kaunse stores par usually stock hota hai? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-048",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "availability",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Pune mein kaunse stores par usually stock hota hai?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-049",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Multipack ka per-pack price thoda kam ho to repeat easy hoga. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-049",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.88,
+        "evidence_quote": "Multipack ka per-pack price thoda kam ho",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-050",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Ingredient list chhoti aur samajhne mein easy hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-050",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.92,
+        "evidence_quote": "Pack dab kar aaya aur kai pieces toot gaye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-051",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Flavour ke liye zyada additives nahi lagte. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-052",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Paas ki dukaan par often out of stock rehta hai. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-052",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.88,
+        "evidence_quote": "Paas ki dukaan par often out of stock rehta hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-053",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Multipack ka per-pack price thoda kam ho to repeat easy hoga. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-053",
+        "sentiment": "positive",
+        "type": "wish",
+        "theme": "price",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "Multipack ka per-pack price thoda kam ho to repeat easy hoga.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-054",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Ek serving mein added salt kitna hai? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-054",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "nutrition",
+        "severity": null,
+        "confidence": 0.75,
+        "evidence_quote": "Ek serving mein added salt kitna hai?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-055",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Pack mein zyada hawa hai, actual quantity kam lagti hai. Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-055",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.92,
+        "evidence_quote": "Pack mein zyada hawa hai, actual quantity kam lagti hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-056",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-056",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.88,
+        "evidence_quote": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-057",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Everyday snack ke hisaab se ye mehnga lagta hai. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-057",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "price",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Everyday snack ke hisaab se ye mehnga lagta hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-058",
+      "brand": "Sample Brand A",
+      "product": "millet bites",
+      "review_text": "Ek serving mein added salt kitna hai? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-058",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Ek serving mein added salt kitna hai?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-059",
+      "brand": "Sample Brand A",
+      "product": "roasted chana",
+      "review_text": "Variety pack online zyada often available ho. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-060",
+      "brand": "Sample Brand A",
+      "product": "roasted makhana",
+      "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Batch fresh laga aur crunch bhi achha tha. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-060",
+        "sentiment": "mixed",
+        "type": "praise",
+        "theme": "freshness",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "Batch fresh laga aur crunch bhi achha tha.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-061",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "For a healthy snack, the value pack is genuinely reasonable. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-061",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "the value pack is genuinely reasonable.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-062",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "A few pieces were soft and clearly not fresh. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-062",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "A few pieces were soft and clearly not fresh.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-063",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "I wish the pack had a clear freshness window. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-063",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "freshness",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "I wish the pack had a clear freshness window.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-064",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Is there a bulk price for offices or small events? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-064",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Is there a bulk price for offices or small events?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-065",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "The seasoning was uneven and a few pieces tasted bland. The pack lasted me through several tea breaks. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-066",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "The quantity is generous enough for sharing. This has become a repeat snack for me.",
+      "rating": 5,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-066",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "quantity",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The quantity is generous enough for sharing.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-067",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "I had to check three shops before finding it. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-067",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "I had to check three shops before finding it.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-068",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Is there a bulk price for offices or small events? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-068",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Is there a bulk price for offices or small events?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-069",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "I wish there was a portion-controlled mini pack for travel. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-069",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "mild",
+        "confidence": 0.9,
+        "evidence_quote": "I wish there was a portion-controlled mini pack for travel.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-070",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "The snack lost its crunch within a day of opening. The roasted makhana tastes light and crisp, not oily. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-070",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The snack lost its crunch within a day of opening.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-071",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "The roasted makhana tastes light and crisp, not oily. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-071",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The roasted makhana tastes light and crisp, not oily.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-072",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "The zip lock failed after the first opening. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-072",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The zip lock failed after the first opening.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-073",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "I wish there was a portion-controlled mini pack for travel. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-073",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "quantity",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "I wish there was a portion-controlled mini pack for travel.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-074",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Could you share the full ingredient list? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-074",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Could you share the full ingredient list?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-075",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "It is often out of stock at my nearby store. The packaging is neat and the portion is easy to store. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-075",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.88,
+        "evidence_quote": "It is often out of stock at my nearby store.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-076",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "The resealable pouch kept the snack crisp after opening. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-076",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "packaging",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The resealable pouch kept the snack crisp after opening.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-077",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "The batch tasted a little stale around the edges. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-077",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "taste",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The batch tasted a little stale around the edges.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-078",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Could you share the full ingredient list? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-078",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Could you share the full ingredient list?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-079",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "I wish the pack had a clear freshness window. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-079",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "I wish the pack had a clear freshness window.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-080",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "The pack was crushed and several pieces were broken. The price feels fair for the quantity in the pack. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-080",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The pack was crushed and several pieces were broken.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-081",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "हेल्दी स्नैक के लिए वैल्यू पैक की कीमत वाजिब है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-082",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "कुछ टुकड़े सॉफ्ट थे और साफ पता चल रहा था कि ताजे नहीं हैं। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-082",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "साफ पता चल रहा था कि ताजे नहीं हैं",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-083",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "पैक पर ताजगी की साफ विंडो होनी चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-084",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-084",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "बल्क प्राइस है क्या",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-085",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "मसाला एक जैसा नहीं था, कुछ टुकड़े बिल्कुल फीके लगे। पैक कई बार चाय के साथ चला। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-085",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "taste",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "मसाला एक जैसा नहीं था",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-086",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "मात्रा इतनी है कि घर में बांटकर खाई जा सकती है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 5,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-086",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "quantity",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "मात्रा इतनी है कि घर में बांटकर खाई जा सकती है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-087",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-087",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-088",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-088",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "बल्क प्राइस है क्या?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-089",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-089",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "convenience",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "छोटा पोर्शन कंट्रोल पैक होना चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-090",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-090",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "खोलने के एक दिन में ही कुरकुरापन चला गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-091",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-091",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। घर पर पैक जल्दी खत्म हो गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-092",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-092",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-093",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-093",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "convenience",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-094",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-094",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "पूरी सामग्री की सूची साझा कर सकते हैं? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-095",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। पैकेजिंग साफ-सुथरी है और रखना आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-095",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। पैकेजिंग साफ-सुथरी है और रखना आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-096",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "रीसील पाउच की वजह से खोलने के बाद भी कुरकुरापन बना रहा। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-096",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "packaging",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "रीसील पाउच की वजह से खोलने के बाद भी कुरकुरापन बना रहा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-097",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "बैच किनारों से थोड़ा बासी लगा। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-097",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "बैच किनारों से थोड़ा बासी लगा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-098",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-098",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "पूरी सामग्री की सूची साझा कर सकते हैं?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-099",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "पैक पर ताजगी की साफ विंडो होनी चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-099",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "mild",
+        "confidence": 0.75,
+        "evidence_quote": "पैक पर ताजगी की साफ विंडो होनी चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-100",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। पैक की मात्रा के हिसाब से कीमत ठीक लगती है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-100",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पैक दबा हुआ आया और कई टुकड़े टूट गए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-101",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Healthy snack ke liye value pack genuinely reasonable hai. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-101",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "value pack genuinely reasonable hai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-102",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Kuch pieces soft the aur clearly fresh nahi lag rahe the. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-102",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Kuch pieces soft the aur clearly fresh nahi lag rahe the",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-103",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Pack par clear freshness window honi chahiye. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-104",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Office ya small event ke liye bulk price hai kya? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-104",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Office ya small event ke liye bulk price hai kya?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-105",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Masala even nahi tha, kuch pieces bilkul bland lage. Pack kai baar chai ke saath chala. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-105",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "ingredients",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Masala even nahi tha, kuch pieces bilkul bland lage",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-106",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Quantity itni hai ki ghar mein share kar sakte hain. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 5,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-106",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "quantity",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Quantity itni hai ki ghar mein share kar sakte hain.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-107",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-107",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Expectation se kam raha.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-108",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Office ya small event ke liye bulk price hai kya? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-108",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Office ya small event ke liye bulk price hai kya?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-109",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-109",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "Travel ke liye portion-controlled mini pack aana chahiye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-110",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Kholne ke ek din mein hi crunch chala gaya. Roasted makhana light aur crispy hai, oily feeling nahi aati. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-110",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Kholne ke ek din mein hi crunch chala gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-111",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Roasted makhana light aur crispy hai, oily feeling nahi aati. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-111",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "texture",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Roasted makhana light aur crispy hai, oily feeling nahi aati.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-112",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-112",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Pehli baar kholne ke baad zip lock fail ho gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-113",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-113",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "convenience",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "Travel ke liye portion-controlled mini pack aana chahiye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-114",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Full ingredient list share kar sakte hain? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-114",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Full ingredient list share kar sakte hain?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-115",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Paas ki dukaan par often out of stock rehta hai. Packaging neat hai aur store karna easy hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-115",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "Paas ki dukaan par often out of stock rehta hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-116",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Reseal pouch ki wajah se kholne ke baad bhi crunch bana raha. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-116",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Ghar par pack jaldi khatam ho gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-117",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Batch edges se thoda stale lag raha tha. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-117",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "freshness",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Batch edges se thoda stale lag raha tha.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-118",
+      "brand": "Sample Brand B",
+      "product": "roasted chana",
+      "review_text": "Full ingredient list share kar sakte hain? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-118",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Full ingredient list share kar sakte hain?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-119",
+      "brand": "Sample Brand B",
+      "product": "roasted makhana",
+      "review_text": "Pack par clear freshness window honi chahiye. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-119",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Pack par clear freshness window honi chahiye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-120",
+      "brand": "Sample Brand B",
+      "product": "millet bites",
+      "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Pack ki quantity ke hisaab se price theek lagti hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-120",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Pack dab kar aaya aur kai pieces toot gaye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-121",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "The roasted chana is crunchy and well seasoned without being harsh. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-121",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The roasted chana is crunchy and well seasoned without being harsh.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-122",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "It is often out of stock at my nearby store. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-122",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "It is often out of stock at my nearby store.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-123",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "I wish there was a portion-controlled mini pack for travel. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-123",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "I wish there was a portion-controlled mini pack for travel.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-124",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Could you share the full ingredient list? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-124",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Could you share the full ingredient list?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-125",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "The pack is mostly air and the actual quantity feels low. Everything in the pack was crisp, with no stale pieces. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-125",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.88,
+        "evidence_quote": "The pack is mostly air and the actual quantity feels low.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-126",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "The batch tasted fresh and the crunch was still there. This has become a repeat snack for me.",
+      "rating": 5,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-126",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "freshness",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The batch tasted fresh and the crunch was still there.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-127",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "The pack was crushed and several pieces were broken. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-127",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The pack was crushed and several pieces were broken.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-128",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Could you share the full ingredient list? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-128",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "Could you share the full ingredient list?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-129",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Please make the variety pack available online more often. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-129",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Please make the variety pack available online more often.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-130",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "I had to check three shops before finding it. The ingredient list is short and easy to understand. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-130",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "I had to check three shops before finding it.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-131",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "I appreciate that the flavour comes without too many additives. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-131",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "I appreciate that the flavour comes without too many additives.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-132",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "The ingredient list is confusing and needs a simpler explanation. Not worth repeating unless this changes.",
+      "rating": 1,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-132",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "ingredients",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The ingredient list is confusing and needs a simpler explanation.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-133",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Please make the variety pack available online more often. I would switch back for this.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-133",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Please make the variety pack available online more often.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-134",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Is there a bulk price for offices or small events? Please clarify for regular customers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-134",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Is there a bulk price for offices or small events?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-135",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "The zip lock failed after the first opening. For a healthy snack, the value pack is genuinely reasonable. Good potential, but not reliable yet.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-135",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "The zip lock failed after the first opening.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-136",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "The price feels fair for the quantity in the pack. This has become a repeat snack for me.",
+      "rating": 4,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-136",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.95,
+        "evidence_quote": "The price feels fair for the quantity in the pack.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-137",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "For the price, the portion is not enough for a family. Not worth repeating unless this changes.",
+      "rating": 2,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-137",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "the portion is not enough for a family.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-138",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Is there a bulk price for offices or small events? This information would help.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-138",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.85,
+        "evidence_quote": "Is there a bulk price for offices or small events?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-139",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "I wish there was a portion-controlled mini pack for travel. Worth testing with regular buyers.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-139",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "I wish there was a portion-controlled mini pack for travel.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-140",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "I could not tell whether the flavouring is natural. The millet bites have a clean, nutty finish that I enjoyed. Good potential, but not reliable yet.",
+      "rating": 3,
+      "language": "en",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-140",
+        "sentiment": "mixed",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "I could not tell whether the flavouring is natural.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-141",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-141",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "रोस्टेड चना अच्छी तरह भुना है और मसाला तेज नहीं है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-142",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-142",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पास की दुकान पर अक्सर स्टॉक खत्म रहता है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-143",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-143",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "convenience",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-144",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-144",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "पूरी सामग्री की सूची साझा कर सकते हैं?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-145",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है। पैक में कोई सॉफ्ट या बासी टुकड़ा नहीं मिला। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-145",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पैक में ज्यादातर हवा है, असली मात्रा कम लगती है।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-146",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "बैच ताजा लगा और कुरकुरापन भी अच्छा था। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 5,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-146",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "freshness",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "बैच ताजा लगा और कुरकुरापन भी अच्छा था।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-147",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-147",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "पैक दबा हुआ आया और कई टुकड़े टूट गए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-148",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "पूरी सामग्री की सूची साझा कर सकते हैं? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-148",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "पूरी सामग्री की सूची साझा कर सकते हैं?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-149",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-149",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-150",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-150",
+        "sentiment": "neutral",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-151",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "स्वाद के लिए बहुत ज्यादा एडिटिव्स नहीं डाले गए हैं। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-151",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "बहुत ज्यादा एडिटिव्स नहीं डाले गए हैं",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-152",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "सामग्री की सूची उलझी हुई है, आसान भाषा में बतानी चाहिए। उम्मीद से कम अच्छा रहा।",
+      "rating": 1,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-152",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "ingredients",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "सामग्री की सूची उलझी हुई है",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-153",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो। नियमित ग्राहक इसकी कदर करेंगे।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-153",
+        "sentiment": "positive",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "वेरायटी पैक ऑनलाइन ज्यादा बार उपलब्ध हो",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-154",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? नियमित ग्राहकों के लिए यह स्पष्ट होना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-154",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "बल्क प्राइस है क्या?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-155",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। हेल्दी स्नैक के लिए वैल्यू पैक की कीमत वाजिब है। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-155",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-156",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "पैक की मात्रा के हिसाब से कीमत ठीक लगती है। घर पर पैक जल्दी खत्म हो गया।",
+      "rating": 4,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-156",
+        "sentiment": "neutral",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "घर पर पैक जल्दी खत्म हो गया।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-157",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "इस कीमत पर परिवार के लिए मात्रा कम है। उम्मीद से कम अच्छा रहा।",
+      "rating": 2,
+      "language": "hi",
+      "validationStatus": "invalid-evidence",
+      "classification": null
+    },
+    {
+      "review_id": "GR-158",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "ऑफिस या छोटे इवेंट के लिए बल्क प्राइस है क्या? इसकी पुष्टि हो जाए तो अच्छा रहेगा।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-158",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "बल्क प्राइस है क्या?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-159",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "ट्रैवल के लिए छोटा पोर्शन कंट्रोल पैक होना चाहिए। एक बार ट्रायल पैक में देखना चाहिए।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-159",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "छोटा पोर्शन कंट्रोल पैक होना चाहिए।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-160",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "समझ नहीं आया कि फ्लेवर नेचुरल है या नहीं। मिलेट बाइट्स का स्वाद साफ और हल्का मीठा-सा है, मुझे अच्छा लगा। संभावना अच्छी है, भरोसा अभी नहीं।",
+      "rating": 3,
+      "language": "hi",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-160",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "समझ नहीं आया कि फ्लेवर नेचुरल है या नहीं।",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-161",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-161",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Roasted chana achha bhuna hai aur masala zyada tez nahi hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-162",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Paas ki dukaan par often out of stock rehta hai. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-162",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Paas ki dukaan par often out of stock rehta hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-163",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-164",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Full ingredient list share kar sakte hain? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-164",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Full ingredient list share kar sakte hain?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-165",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Pack mein zyada hawa hai, actual quantity kam lagti hai. Pack mein koi soft ya stale piece nahi mila. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-165",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Pack mein zyada hawa hai, actual quantity kam lagti hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-166",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Batch fresh laga aur crunch bhi achha tha. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 5,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-166",
+        "sentiment": "positive",
+        "type": "praise",
+        "theme": "freshness",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Batch fresh laga aur crunch bhi achha tha.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-167",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Pack dab kar aaya aur kai pieces toot gaye. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-167",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.85,
+        "evidence_quote": "Pack dab kar aaya aur kai pieces toot gaye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-168",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Full ingredient list share kar sakte hain? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-168",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Full ingredient list share kar sakte hain?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-169",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Variety pack online zyada often available ho. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-169",
+        "sentiment": "neutral",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "Variety pack online zyada often available ho.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-170",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Dhoondhne ke liye teen shops mein jaana pada. Ingredient list chhoti aur samajhne mein easy hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-170",
+        "sentiment": "neutral",
+        "type": "complaint",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.8,
+        "evidence_quote": "Dhoondhne ke liye teen shops mein jaana pada.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-171",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Flavour ke liye zyada additives nahi lagte. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-171",
+        "sentiment": "neutral",
+        "type": "praise",
+        "theme": "taste",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "Flavour ke liye zyada additives nahi lagte.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-172",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Ingredient list confusing hai, simple explanation chahiye. Expectation se kam raha.",
+      "rating": 1,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-172",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "ingredients",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Ingredient list confusing hai, simple explanation chahiye.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-173",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Variety pack online zyada often available ho. Regular buyers isko pasand karenge.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-173",
+        "sentiment": "positive",
+        "type": "wish",
+        "theme": "availability",
+        "severity": "mild",
+        "confidence": 0.85,
+        "evidence_quote": "Variety pack online zyada often available ho.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-174",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Office ya small event ke liye bulk price hai kya? Regular customers ke liye clear hona chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-174",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Office ya small event ke liye bulk price hai kya?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-175",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Pehli baar kholne ke baad zip lock fail ho gaya. Healthy snack ke liye value pack genuinely reasonable hai. Potential achha hai, bharosa abhi nahi.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-175",
+        "sentiment": "mixed",
+        "type": "complaint",
+        "theme": "packaging",
+        "severity": "moderate",
+        "confidence": 0.8,
+        "evidence_quote": "Pehli baar kholne ke baad zip lock fail ho gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-176",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Pack ki quantity ke hisaab se price theek lagti hai. Ghar par pack jaldi khatam ho gaya.",
+      "rating": 4,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-176",
+        "sentiment": "neutral",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "mild",
+        "confidence": 0.9,
+        "evidence_quote": "Ghar par pack jaldi khatam ho gaya.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-177",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Is price par family ke liye portion kam hai. Expectation se kam raha.",
+      "rating": 2,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-177",
+        "sentiment": "negative",
+        "type": "complaint",
+        "theme": "quantity",
+        "severity": "moderate",
+        "confidence": 0.9,
+        "evidence_quote": "Is price par family ke liye portion kam hai.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-178",
+      "brand": "Sample Brand C",
+      "product": "roasted makhana",
+      "review_text": "Office ya small event ke liye bulk price hai kya? Confirm ho jaye to better rahega.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-178",
+        "sentiment": "neutral",
+        "type": "question",
+        "theme": "price",
+        "severity": null,
+        "confidence": 0.9,
+        "evidence_quote": "Office ya small event ke liye bulk price hai kya?",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "review_id": "GR-179",
+      "brand": "Sample Brand C",
+      "product": "millet bites",
+      "review_text": "Travel ke liye portion-controlled mini pack aana chahiye. Trial pack mein try karna chahiye.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "invalid-schema",
+      "classification": null
+    },
+    {
+      "review_id": "GR-180",
+      "brand": "Sample Brand C",
+      "product": "roasted chana",
+      "review_text": "Samajh nahi aaya flavouring natural hai ya nahi. Millet bites ka taste clean aur halka nutty hai, mujhe accha laga. Potential achha hai, bharosa abhi nahi.",
+      "rating": 3,
+      "language": "hinglish",
+      "validationStatus": "validated",
+      "classification": {
+        "review_id": "GR-180",
+        "sentiment": "mixed",
+        "type": "question",
+        "theme": "ingredients",
+        "severity": null,
+        "confidence": 0.8,
+        "evidence_quote": "Samajh nahi aaya flavouring natural hai ya nahi.",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
+    }
+  ],
+  "recordedAgent": {
+    "theme": "freshness",
+    "targetBrand": "Sample Brand A",
+    "status": "blocked",
+    "stage": "blocked",
+    "approvalStatus": "blocked",
+    "revisionCount": 1,
+    "firstCriticVerdict": "revise",
+    "finalCriticVerdict": "revise"
+  },
+  "limitations": [
+    "Historical AI outputs, not live generation.",
+    "Synthetic review dataset, not real customer data.",
+    "Schema and excerpt validation are not semantic accuracy.",
+    "Historical source identity at generation time is not independently established.",
+    "Related translations may represent repeated evidence.",
+    "Agent status is recorded, not a simulated successful approval."
+  ]
+}

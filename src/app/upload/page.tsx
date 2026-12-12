@@ -58,6 +58,13 @@ export default function UploadPage() {
         <header className="border-b pb-4">
           <Link href="/" className="text-sm font-medium text-teal-600 hover:underline">&larr; Back to Home</Link>
           <h1 className="text-3xl font-semibold mt-2">Upload Reviews</h1>
+          <p className="mt-3 text-sm text-slate-600">
+            Use synthetic or non-sensitive CSV files only.
+            Cleaning runs in this browser. Export the cleaned
+            records to retain them. Uploading here does not
+            automatically classify reviews or save them to the database.
+            Automated redaction is not a guarantee of anonymisation.
+          </p>
         </header>
         
         <section onDragOver={(e) => e.preventDefault()} onDrop={handleDrop} className="border-2 border-dashed p-12 text-center bg-white rounded-2xl shadow-sm">

@@ -1,0 +1,396 @@
+{
+  "mode": "recorded-rag-demo-candidate",
+  "syntheticData": true,
+  "sourceRun": "ad944430-722d-48ec-8868-c57e9b4e58ac",
+  "recordedAt": "2026-12-12T10:20:16.046Z",
+  "searches": [
+    {
+      "title": "English freshness search",
+      "request": {
+        "query": "Snacks lose their crunch after opening",
+        "theme": "freshness",
+        "feedback": "unmet",
+        "brand": null,
+        "language": null,
+        "limit": 5
+      },
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b:q8:mean:v1",
+      "dataset": "Synthetic sample reviews",
+      "results": [
+        {
+          "originalRank": 1,
+          "review_id": "GR-070",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "The snack lost its crunch within a day of opening. The roasted makhana tastes light and crisp, not oily. Good potential, but not reliable yet.",
+          "similarity": 0.438689727548909,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "The snack lost its crunch within a day of opening."
+        },
+        {
+          "originalRank": 2,
+          "review_id": "GR-062",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "A few pieces were soft and clearly not fresh. Not worth repeating unless this changes.",
+          "similarity": 0.337350965264613,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "A few pieces were soft and clearly not fresh."
+        },
+        {
+          "originalRank": 3,
+          "review_id": "GR-097",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "बैच किनारों से थोड़ा बासी लगा। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.290510399715663,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "बैच किनारों से थोड़ा बासी लगा।"
+        },
+        {
+          "originalRank": 4,
+          "review_id": "GR-090",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.286451765644971,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "खोलने के एक दिन में ही कुरकुरापन चला गया।"
+        },
+        {
+          "originalRank": 5,
+          "review_id": "GR-082",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "कुछ टुकड़े सॉफ्ट थे और साफ पता चल रहा था कि ताजे नहीं हैं। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.267497674673661,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "साफ पता चल रहा था कि ताजे नहीं हैं"
+        }
+      ]
+    },
+    {
+      "title": "Hindi freshness search",
+      "request": {
+        "query": "पैकेट खोलने के बाद कुरकुरापन चला जाता है",
+        "theme": "freshness",
+        "feedback": "unmet",
+        "brand": null,
+        "language": null,
+        "limit": 5
+      },
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b:q8:mean:v1",
+      "dataset": "Synthetic sample reviews",
+      "results": [
+        {
+          "originalRank": 1,
+          "review_id": "GR-097",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "बैच किनारों से थोड़ा बासी लगा। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.555977215407242,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "बैच किनारों से थोड़ा बासी लगा।"
+        },
+        {
+          "originalRank": 2,
+          "review_id": "GR-090",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.553146759238261,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "खोलने के एक दिन में ही कुरकुरापन चला गया।"
+        },
+        {
+          "originalRank": 3,
+          "review_id": "GR-082",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "कुछ टुकड़े सॉफ्ट थे और साफ पता चल रहा था कि ताजे नहीं हैं। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.447284042835239,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "साफ पता चल रहा था कि ताजे नहीं हैं"
+        },
+        {
+          "originalRank": 4,
+          "review_id": "GR-062",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "A few pieces were soft and clearly not fresh. Not worth repeating unless this changes.",
+          "similarity": 0.426233908681143,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "A few pieces were soft and clearly not fresh."
+        },
+        {
+          "originalRank": 5,
+          "review_id": "GR-117",
+          "brand": "Sample Brand B",
+          "language": "hinglish",
+          "review_text": "Batch edges se thoda stale lag raha tha. Expectation se kam raha.",
+          "similarity": 0.392125295653974,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "Batch edges se thoda stale lag raha tha."
+        }
+      ]
+    },
+    {
+      "title": "Hinglish freshness search",
+      "request": {
+        "query": "Packet kholne ke baad crunch nahi rehta",
+        "theme": "freshness",
+        "feedback": "unmet",
+        "brand": null,
+        "language": null,
+        "limit": 5
+      },
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b:q8:mean:v1",
+      "dataset": "Synthetic sample reviews",
+      "results": [
+        {
+          "originalRank": 1,
+          "review_id": "GR-110",
+          "brand": "Sample Brand B",
+          "language": "hinglish",
+          "review_text": "Kholne ke ek din mein hi crunch chala gaya. Roasted makhana light aur crispy hai, oily feeling nahi aati. Potential achha hai, bharosa abhi nahi.",
+          "similarity": 0.80256378688869,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "Kholne ke ek din mein hi crunch chala gaya."
+        },
+        {
+          "originalRank": 2,
+          "review_id": "GR-102",
+          "brand": "Sample Brand B",
+          "language": "hinglish",
+          "review_text": "Kuch pieces soft the aur clearly fresh nahi lag rahe the. Expectation se kam raha.",
+          "similarity": 0.68682458423889,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "Kuch pieces soft the aur clearly fresh nahi lag rahe the"
+        },
+        {
+          "originalRank": 3,
+          "review_id": "GR-117",
+          "brand": "Sample Brand B",
+          "language": "hinglish",
+          "review_text": "Batch edges se thoda stale lag raha tha. Expectation se kam raha.",
+          "similarity": 0.375193782185397,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "Batch edges se thoda stale lag raha tha."
+        },
+        {
+          "originalRank": 4,
+          "review_id": "GR-070",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "The snack lost its crunch within a day of opening. The roasted makhana tastes light and crisp, not oily. Good potential, but not reliable yet.",
+          "similarity": 0.279614051511417,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "The snack lost its crunch within a day of opening."
+        },
+        {
+          "originalRank": 5,
+          "review_id": "GR-090",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "खोलने के एक दिन में ही कुरकुरापन चला गया। रोस्टेड मखाना हल्का और कुरकुरा है, तेल जैसा भारीपन नहीं लगता। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.20524438148603,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "खोलने के एक दिन में ही कुरकुरापन चला गया।"
+        }
+      ]
+    },
+    {
+      "title": "Packaging problems",
+      "request": {
+        "query": "Packaging seal breaks or fails after opening",
+        "theme": "packaging",
+        "feedback": "unmet",
+        "brand": null,
+        "language": null,
+        "limit": 5
+      },
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b:q8:mean:v1",
+      "dataset": "Synthetic sample reviews",
+      "results": [
+        {
+          "originalRank": 1,
+          "review_id": "GR-147",
+          "brand": "Sample Brand C",
+          "language": "hi",
+          "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.506373212311268,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "पैक दबा हुआ आया और कई टुकड़े टूट गए।"
+        },
+        {
+          "originalRank": 2,
+          "review_id": "GR-072",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "The zip lock failed after the first opening. Not worth repeating unless this changes.",
+          "similarity": 0.484161311684125,
+          "duplicate_review_ids": [
+            "GR-002"
+          ],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "The zip lock failed after the first opening."
+        },
+        {
+          "originalRank": 3,
+          "review_id": "GR-155",
+          "brand": "Sample Brand C",
+          "language": "hi",
+          "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। हेल्दी स्नैक के लिए वैल्यू पैक की कीमत वाजिब है। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.477167560969834,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया"
+        },
+        {
+          "originalRank": 4,
+          "review_id": "GR-030",
+          "brand": "Sample Brand A",
+          "language": "hi",
+          "review_text": "पैक दबा हुआ आया और कई टुकड़े टूट गए। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.473079215448983,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "पैक दबा हुआ आया और कई टुकड़े टूट गए।"
+        },
+        {
+          "originalRank": 5,
+          "review_id": "GR-022",
+          "brand": "Sample Brand A",
+          "language": "hi",
+          "review_text": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.460618277935572,
+          "duplicate_review_ids": [
+            "GR-092"
+          ],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "पहली बार खोलने के बाद जिप लॉक काम नहीं किया। उम्मीद से कम अच्छा रहा।"
+        }
+      ]
+    },
+    {
+      "title": "Product availability",
+      "request": {
+        "query": "Difficulty finding snacks in nearby shops",
+        "theme": "availability",
+        "feedback": "unmet",
+        "brand": null,
+        "language": null,
+        "limit": 5
+      },
+      "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b:q8:mean:v1",
+      "dataset": "Synthetic sample reviews",
+      "results": [
+        {
+          "originalRank": 1,
+          "review_id": "GR-150",
+          "brand": "Sample Brand C",
+          "language": "hi",
+          "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। सामग्री की सूची छोटी और समझने में आसान है। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.56916339029831,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।"
+        },
+        {
+          "originalRank": 2,
+          "review_id": "GR-040",
+          "brand": "Sample Brand A",
+          "language": "hi",
+          "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। बैच ताजा लगा और कुरकुरापन भी अच्छा था। संभावना अच्छी है, भरोसा अभी नहीं।",
+          "similarity": 0.54070115418784,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।"
+        },
+        {
+          "originalRank": 3,
+          "review_id": "GR-087",
+          "brand": "Sample Brand B",
+          "language": "hi",
+          "review_text": "ढूंढने के लिए तीन दुकानों में जाना पड़ा। उम्मीद से कम अच्छा रहा।",
+          "similarity": 0.514246136799247,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "ढूंढने के लिए तीन दुकानों में जाना पड़ा।"
+        },
+        {
+          "originalRank": 4,
+          "review_id": "GR-067",
+          "brand": "Sample Brand B",
+          "language": "en",
+          "review_text": "I had to check three shops before finding it. Not worth repeating unless this changes.",
+          "similarity": 0.497435211829583,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "I had to check three shops before finding it."
+        },
+        {
+          "originalRank": 5,
+          "review_id": "GR-130",
+          "brand": "Sample Brand C",
+          "language": "en",
+          "review_text": "I had to check three shops before finding it. The ingredient list is short and easy to understand. Good potential, but not reliable yet.",
+          "similarity": 0.477998401760777,
+          "duplicate_review_ids": [],
+          "validationStatus": "validated",
+          "publicEligible": true,
+          "evidenceQuote": "I had to check three shops before finding it."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Recorded semantic retrieval, not live public search.",
+    "Similarity measures relevance, not factual accuracy.",
+    "Historical rankings are preserved.",
+    "Stricter validation may exclude some retrieved records.",
+    "No replacement results are invented.",
+    "Repeated or translated reviews may not be independent.",
+    "Selected queries are examples, not a comprehensive retrieval benchmark."
+  ]
+}

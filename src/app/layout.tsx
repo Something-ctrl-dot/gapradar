@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full gr-shell"><SiteNav />
+      <body className="min-h-full gr-shell"><SiteNav production={process.env.NODE_ENV === "production"} />
         {children}</body>
     </html>
   );
