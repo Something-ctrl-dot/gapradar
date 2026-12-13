@@ -27,7 +27,7 @@ export async function GET(req: Request) {
     if (!run) return NextResponse.json({error:"Selected run unavailable"},{status:404});
     const {data:predictions,error:predictionError} = await supabase.from("classifications").select("review_id,sentiment,type,theme,severity,confidence,evidence_quote,rationale,provider,model").eq("run_id",runId).limit(301);
     if (predictionError || !predictions || predictions.length>300) throw new Error("Classification retrieval failed or exceeds supported limit");
-    return NextResponse.json({progress,runs,run,evaluation:evaluate(cohort,labels,predictions)});
+    return NextResponse.json({progress,runs,run,evaluation:evaluate(cohort,labels,predictions),strictEvaluation:evaluate(cohort,labels,predictions,"evidence")});
   } catch {
     return NextResponse.json({error:"Evaluation unavailable. Check cohort integrity, saved labels and database connection."},{status:500});
   }

@@ -5,25 +5,13 @@ import { GeminiProvider, GroqProvider } from "./provider";
 import { classifyBatchSchema, CLASSIFICATION_SCHEMA, ClassificationResult, ReviewInput } from "./schema";
 import { redactPII } from "../redact";
 import { persistAnalysisBatch } from "./persistence";
+import { validExcerpt } from "./evidence";
 
 const PROMPT_VERSION = "v1.2";
 const SCHEMA_VERSION = "v1.0";
 const BATCH_SIZE = 5;
 
-export function validExcerpt(text: string, quote: string) {
-  const q = quote.trim();
-  if (!q || !text.includes(q)) return false;
-  if (q === text.trim()) return true;
-  if (q.length < Math.min(15, text.trim().length)) return false;
-  let start = text.indexOf(q);
-  while (start >= 0) {
-    const before = text[start - 1] || " ";
-    const after = text[start + q.length] || " ";
-    if (!/[\p{L}\p{N}\p{M}]/u.test(before) && !/[\p{L}\p{N}\p{M}]/u.test(after)) return true;
-    start = text.indexOf(q, start + 1);
-  }
-  return false;
-}
+export { validExcerpt } from "./evidence";
 
 export function validateCompleteBatch(raw: unknown, reviews: ReviewInput[]) {
   const validated = classifyBatchSchema.parse(raw);
