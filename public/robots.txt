@@ -1,0 +1,14 @@
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/

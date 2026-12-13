@@ -1,0 +1,72 @@
+# GapRadar
+
+> AI-assisted marketing intelligence platform for identifying
+> unmet customer needs and evidence-linked market opportunities.
+
+Website: https://gapradar-neon.vercel.app
+GitHub: https://github.com/Something-ctrl-dot/gapradar
+
+## Project overview
+
+GapRadar combines multilingual customer feedback analysis,
+competitor benchmarking, opportunity scoring, semantic
+evidence retrieval and AI-assisted marketing strategy.
+
+The public demonstration uses synthetic customer reviews
+and genuine recorded AI outputs.
+
+## Verified project results
+
+- 180 synthetic review records
+- 3 fictional healthy snack brands
+- English, Hindi and Hinglish support
+- 156 accepted historical AI classifications
+- 86.7% validation coverage, not AI accuracy
+- 93 unmet-need records
+- 275 passing automated tests
+- 33 successful cloud HTTP verification checks
+
+## Public modules
+
+- CSV preparation: https://gapradar-neon.vercel.app/upload
+- Dashboard: https://gapradar-neon.vercel.app/dashboard
+- Gap Finder: https://gapradar-neon.vercel.app/gaps
+- AI Agents: https://gapradar-neon.vercel.app/agents
+- Evidence Explorer: https://gapradar-neon.vercel.app/rag
+- Customer Personas: https://gapradar-neon.vercel.app/personas
+- Marketing ROI: https://gapradar-neon.vercel.app/roi
+- GEO Analyser: https://gapradar-neon.vercel.app/geo
+- Search Trends: https://gapradar-neon.vercel.app/trends
+- Alternative Data: https://gapradar-neon.vercel.app/scout
+
+## Methodology
+
+Gap scoring uses four configurable factors:
+
+- Frequency: 30%
+- Frustration: 25%
+- Competitor weakness: 25%
+- Brand fit: 20%
+
+The AI workflow contains Analyst, Strategist and Critic roles,
+with revision and human approval safeguards.
+
+## Technology
+
+Next.js, TypeScript, Tailwind CSS, Recharts, Supabase,
+pgvector, LangGraph.js, Gemini, Groq, Zod and Vercel.
+
+## Documentation
+
+README:
+https://github.com/Something-ctrl-dot/gapradar
+
+Portfolio case study:
+https://github.com/Something-ctrl-dot/gapradar/blob/main/docs/PORTFOLIO_CASE_STUDY.md
+
+## Limitations
+
+Live AI execution and database operations are local only.
+Public semantic retrieval and AI agent outputs are recorded.
+Independent AI accuracy evaluation and formal beta testing
+remain outstanding. No measured commercial impact is claimed.
