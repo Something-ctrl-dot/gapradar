@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 import Link from "next/link";
 import {
   getDemoDashboard,
@@ -12,9 +12,11 @@ import { JoinedReview, DashboardRun, Filters } from "@/lib/dashboard/types";
 import { filterData, calculateKPIs, getBrandComparison, getSentimentDistribution, getThemeDistribution, getSeverityDistribution, getMarketingInsights } from "@/lib/dashboard/metrics";
 
 export default function DashboardClient({
-  recorded = false
+  recorded = false,
+  recordedSummary
 }: {
-  recorded?: boolean
+  recorded?: boolean;
+  recordedSummary?: ReactNode;
 }) {
   const [runs, setRuns] = useState<DashboardRun[]>([]);
   const [data, setData] = useState<JoinedReview[]>([]);
@@ -109,6 +111,15 @@ export default function DashboardClient({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = "gapradar-dashboard-evidence.json"; a.click(); URL.revokeObjectURL(url);
   };
+  if (recorded && loading && recordedSummary) return (
+    <main className="min-h-screen bg-slate-50 p-4 sm:p-8 text-slate-950">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <header><Link href="/" className="text-sm text-teal-700 underline">&larr; Back to Home</Link><h1 className="mt-2 text-3xl font-bold">Marketing Intelligence</h1></header>
+        {recordedSummary}
+        <p className="text-sm text-slate-600">Interactive charts, filters and exports require JavaScript.</p>
+      </div>
+    </main>
+  );
   if (loading && runs.length === 0) return <div className="p-12 text-center text-slate-500">Loading dashboard...</div>;
   if (error) return <div className="p-12 text-center text-red-500">Error: {error}</div>;
   if (runs.length === 0) return (
@@ -155,6 +166,8 @@ export default function DashboardClient({
             </select>
           </div>
         </header>
+
+        {recorded && recordedSummary}
 
         {/* Filters */}
         <section className="bg-white p-4 rounded-xl shadow-sm border flex flex-wrap gap-4 items-end">

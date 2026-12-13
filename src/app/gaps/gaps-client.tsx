@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 import Link from "next/link";
 
 import { getDemoDashboard, demoCoverage } from "@/lib/demo/dashboard";
@@ -11,9 +11,11 @@ import { THEMES, calculateGapAssessment, getValidData, DEFAULT_COMPETITOR_MINIMU
 import { Weights, BrandFit, FrequencyDetail, CompetitorDetail } from "@/lib/gaps/types";
 
 export default function GapsClient({
-  recorded = false
+  recorded = false,
+  recordedSummary
 }: {
-  recorded?: boolean
+  recorded?: boolean;
+  recordedSummary?: ReactNode;
 }) {
   const [data, setData] = useState<JoinedReview[]>([]);
   const [activeRunId, setActiveRunId] = useState<string>("");
@@ -139,6 +141,15 @@ export default function GapsClient({
   };
 
   if (error && !data.length) return <div role="alert" className="p-8 text-red-700">{error}</div>;
+  if (recorded && loading && recordedSummary) return (
+    <main className="min-h-screen bg-slate-50 p-4 sm:p-8 text-slate-950">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <header><Link href="/" className="text-sm text-teal-700 underline">&larr; Back to Home</Link><h1 className="mt-2 text-3xl font-bold">Gap Finder</h1></header>
+        {recordedSummary}
+        <p className="text-sm text-slate-600">Interactive scoring controls and exports require JavaScript.</p>
+      </div>
+    </main>
+  );
   if (loading) return <div className="p-12 text-center text-slate-500">Loading...</div>;
 
   return (
@@ -152,6 +163,8 @@ export default function GapsClient({
           </div>
           <button onClick={handleExport} disabled={exporting || !canSave} className="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm disabled:opacity-50">{recorded ? "Export Demo Report" : "Save & Export Report"}</button>
         </header>
+
+        {recorded && recordedSummary}
 
         {recorded ? (
           <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
