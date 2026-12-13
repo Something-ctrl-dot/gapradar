@@ -72,7 +72,12 @@ const previewReviews = languageOrder
 export const metadata: Metadata = {
   title: "GapRadar | Marketing Intelligence",
   description:
-    "Synthetic review intelligence for finding unmet customer needs in Indian healthy snacks.",
+    "Explore unmet customer needs, compare fictional competitors and develop evidence-linked marketing hypotheses using a synthetic Indian healthy-snacks dataset.",
+  openGraph: {
+    title: "GapRadar | Marketing Intelligence",
+    description: "Explore customer feedback, compare opportunities and review proposed marketing strategies in a recorded synthetic-data demonstration.",
+    type: "website",
+  },
 };
 
 function StatCard({
@@ -120,9 +125,10 @@ export default function Home() {
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-              GapRadar turns synthetic customer reviews into a clear view of
-              unmet needs, so marketing teams can shape campaigns, offers and
-              sales strategies for Indian healthy snacks.
+              Customer feedback is scattered across reviews, languages and brands.
+              GapRadar connects this evidence to unmet needs and opportunity scores,
+              helping marketing teams develop product, campaign and sales hypotheses
+              for Indian healthy snacks. This is the local research workspace.
             </p>
           </div>
 
@@ -170,6 +176,10 @@ export default function Home() {
             {repeatedTexts} excess repeated texts.
             Repeated texts must not be treated as independent
             customer evidence.
+          </p>
+          <p className="mt-2 text-sm text-amber-900">
+            Validation coverage is not AI accuracy. The human accuracy benchmark
+            must be completed separately.
           </p>
         </section>
 

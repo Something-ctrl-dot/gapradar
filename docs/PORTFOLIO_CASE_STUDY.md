@@ -9,7 +9,7 @@
 
 GapRadar is a marketing intelligence application designed to convert fragmented multilingual customer reviews into transparent opportunity hypotheses. It combines review cleaning, historical AI classification, competitive comparisons, deterministic gap scoring, source retrieval, and an AI strategy workflow with critique and approval safeguards. A credential-free public version demonstrates genuine recorded AI results alongside interactive browser-based tools.
 
-At the verified development checkpoint, the application contained ten public modules, 275 passing automated tests, 33 passing local production HTTP checks and 33 passing cloud HTTP checks. The project was deployed on Vercel Hobby. These are engineering results, not business performance or user adoption metrics.
+The application contains ten public modules. At the later local verification checkpoint (13 December 2026, commit `b9a9cdf`), 306 automated tests passed, four initial HTML routes exposed meaningful recorded summaries without JavaScript, and fourteen protected API operations returned HTTP 403. The earlier Day 12/13 checkpoint recorded 33 passing local production HTTP checks and 33 passing cloud HTTP checks on Vercel Hobby. The later deployment has not been independently reverified. These are engineering results, not business performance or user adoption metrics.
 
 ## 1. Business problem
 
@@ -31,11 +31,21 @@ The accepted data includes 93 complaint or wish records. Counts reflect syntheti
 
 ### Weighted gap framework
 
-Default scoring weights: frequency 30%, frustration 25%, competitor weakness 25%, brand fit 20%. Frequency represents prevalence of theme-related unmet needs; frustration is severity; competitor weakness compares unmet versus positive evidence; and brand fit depends on explicit user-assessed criteria. The factors are normalised to 0–100 and combined as a weighted sum. Eligibility thresholds can prevent ranking when the underlying evidence is insufficient. Brand fit is a scenario assumption rather than a measured capability.
+Default scoring weights: frequency 30%, frustration 25%, competitor weakness 25%, brand fit 20%. Frequency represents prevalence of theme-related unmet needs; frustration is severity; competitor weakness compares unmet versus positive evidence; and brand fit depends on explicit user-assessed criteria. The factors are normalised to 0–100 and combined as a weighted sum. Eligibility thresholds can prevent ranking when the underlying evidence is insufficient. Brand fit is a scenario assumption rather than a measured capability. The evidence-only score excludes fit and renormalises the three remaining weights. The current default is at least five relevant records per competitor, adjustable from three to sixty. Sample sizes and a descriptive sample-support label are shown, not statistical confidence.
+
+### Current public evidence-only baseline
+
+| Theme | Evidence-only score / 100 | Unmet-need records | Relevant competitor records (B / C) |
+| --- | ---: | ---: | ---: |
+| Availability | 54.81 | 26 | 6 / 12 |
+| Packaging | 53.31 | 23 | 13 / 8 |
+| Quantity | 44.10 | 16 | 5 / 8 |
+
+Sample Brand A, all languages, default weights and minimum of five. Three of eight unmet themes are eligible; all three have limited sample support. This summary is available in the initial production HTML, alongside interactive controls after JavaScript loads.
 
 ### Example: freshness retention
 
-The public sample contains freshness-related complaints for Sample Brand B and positive freshness feedback for other brands. A hypothetical Sample Brand A scenario, with all four brand-fit criteria marked yes and a stated rationale, produced a score of 49.91 using the default weights. This is a low-priority score under the implemented thresholds. It is a recorded reproducible scenario, not a finding that a real brand should launch a product. A reasonable marketing hypothesis would be to investigate packaging and crunch retention before promising improved freshness.
+The public sample contains freshness-related complaints for Sample Brand B and positive freshness feedback for other brands. A historical hypothetical Sample Brand A scenario, with all four brand-fit criteria marked yes and a stated rationale, produced a score of 49.91 using the original default weights and legacy minimum of three relevant records per competitor. This was low priority. Under the current default minimum of five, freshness is unranked because Sample Brand C has only three relevant records. A local integration test confirmed that agent validation rejects freshness when the stricter threshold is saved. Neither scenario establishes that a real brand should launch a product. A reasonable marketing hypothesis would be to investigate packaging and crunch retention before promising improved freshness.
 
 ## 4. AI and retrieval architecture
 
@@ -62,7 +72,9 @@ The lesson: source-linked AI can still generate unsupported business claims. Str
 | Recorded semantic searches | 5 | Selected illustrative examples |
 | Recorded retrieval positions | 25 | 18 distinct IDs, not independent observations |
 | Public modules | 10 | Implemented modules; full UI regression pending |
-| Automated tests | 275/275 | 29 test files passed |
+| Automated tests (Day 12/13) | 275/275 | 29 test files passed |
+| Automated tests (13 December 2026) | 306/306 | 30 test files passed; lint, TypeScript and build passed |
+| Later local production HTTP checks | 18/18 | 4 raw HTML summaries and 14 protected API operations |
 | Local production HTTP checks | 33/33 | 19 page requests, 14 protected API operations |
 | Cloud HTTP checks | 33/33 | Same checks against deployed domain |
 | Protected operations | 14/14 | HTTP 403 in each tested production environment |
@@ -78,7 +90,7 @@ The ROI tool models how different order volumes, unit economics and marketing co
 
 ## 8. Limitations and roadmap
 
-Formal beta testing is planned for 10–15 participants; no participant count, usability rating or task-completion result is claimed yet. The independent 100-review accuracy scorecard is designed but its human labelling and accuracy measurement remain incomplete. Prior exposure to predictions and translated review similarities may limit independence. Browser-level interaction verification and live adversarial model testing are also incomplete. HTTP success is not proof that every interaction works or that the system is secure against all threats.
+Formal beta testing is planned for 10–15 participants; no participant count, usability rating or task-completion result is claimed yet. The 100-review accuracy scorecard infrastructure is implemented, including per-field, language and recorded model attribution metrics. The last observed human-label progress was 3/100; accuracy measurement remains incomplete. Prior exposure to predictions and translated review similarities may limit independence. Browser-level interaction verification and live adversarial model testing are also incomplete. HTTP success is not proof that every interaction works or that the system is secure against all threats.
 
 The next validation steps are to collect genuine user feedback, complete a documented human benchmark, secure authorised representative customer feedback, and test prospective marketing hypotheses with a real business pilot.
 
@@ -89,10 +101,12 @@ As the solo project owner, I defined the marketing problem, narrowed scope, desi
 ## Evidence register
 
 - Public demo: https://gapradar-neon.vercel.app
-- Code checkpoint: https://github.com/Something-ctrl-dot/gapradar/commit/3d34e5111806c58ad91028713c4fadaf6dd2c889
+- Day 12 code checkpoint: https://github.com/Something-ctrl-dot/gapradar/commit/3d34e5111806c58ad91028713c4fadaf6dd2c889
+- Later local verification checkpoint: https://github.com/Something-ctrl-dot/gapradar/commit/b9a9cdf
 - Historical classifications: `src/data/demo-snapshot.json`
 - Recorded agent outputs: `src/data/demo-agent.json`
 - Recorded retrievals: `src/data/demo-rag.json`
 - Calculation engine: `src/lib/gaps/scoring.ts`
 - Tests: `src/lib/__tests__/`
-- Test counts, credential scan and cloud results: observed local terminal logs from the Day 12 and Day 13 verification sessions.
+- Historical test counts, credential scan and cloud results: observed terminal logs from the Day 12 and Day 13 verification sessions.
+- Later test counts, scoring integration and initial HTML results: observed terminal logs from the Step 1–3 verification sessions on 13 December 2026.

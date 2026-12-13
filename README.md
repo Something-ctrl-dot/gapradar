@@ -1,6 +1,6 @@
 # GapRadar — Marketing Intelligence
 
-**Find what customers are missing.**
+**Discover what customers want but brands are not delivering.**
 
 GapRadar is an AI-assisted marketing intelligence application for identifying unmet customer needs, comparing fictional competitors and developing evidence-linked marketing, sales and promotional hypotheses in the Indian healthy-snacks category.
 
@@ -88,7 +88,13 @@ Default weights are configurable and must sum to 100. The deterministic scoring 
 | Competitor weakness | 25% | Mean unmet-needs share among relevant unmet/praise records for the two competing brands. |
 | Brand fit | 20% | Four explicit user-assessed fit criteria; rationale and assumptions are required in the public calculator. |
 
-The score is the weighted sum of the four 0–100 components. Insufficient evidence or incomplete fit inputs can leave a theme unranked. Minimum evidence thresholds protect against unstable comparisons. Scores are prioritisation hypotheses rather than validated forecasts of market demand or profitability.
+The full score is the weighted sum of the four 0–100 components. The evidence-only score excludes brand fit and divides the weighted evidence components by their combined weight. It can be calculated before the four subjective fit decisions are completed. Scores are withheld if minimum evidence requirements fail; evidence-only scores are also withheld if all evidence weights are zero. The default minimum is now five relevant records per competitor (configurable from 3 to 60); the legacy minimum of three remains available for comparison. Each factor exposes its supporting sample size. The confidence label describes sample support, not statistical confidence. Scores are prioritisation hypotheses rather than validated forecasts of market demand or profitability.
+
+In the public baseline for Sample Brand A across all languages, three of eight unmet themes meet the default evidence requirements: availability (54.81), packaging (53.31) and quantity (44.10). All have limited sample support. These are evidence-only scores, not full commercial rankings. The server-rendered Dashboard and Gap Finder summaries expose these recorded results without JavaScript and remain fixed when interactive settings change.
+
+### Human accuracy benchmark
+
+A 100-record cohort of distinct normalised review texts is prepared for manual labelling, with language and brand coverage. The scorecard supports per-field, language and recorded model attribution metrics, with strict source-excerpt evaluation. At the last observed checkpoint, 3/100 human labels were saved; no completed accuracy score is claimed. The cohort is synthetic, with potentially related translations and prior exposure to predictions.
 
 ### Retrieval and strategy safeguards
 
@@ -150,6 +156,19 @@ Local configuration uses `.env.local` (ignored by Git), with variables such as `
 | Protected API operations | All 14 tested operations returned HTTP 403 in both production environments |
 | Credential pattern scan | 171 text files scanned; zero matching patterns |
 | Source checkpoint | `3d34e5111806c58ad91028713c4fadaf6dd2c889` |
+
+### Later local verification — 13 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| Automated tests | 306/306 across 30 test files |
+| ESLint, TypeScript and production build | Passed (34/34 static pages generated) |
+| Step 2 local database integration | Saved competitor minimum of five persisted; agent input validation rejected freshness; no new generative AI calls |
+| Step 3 local production raw HTML | 4/4 Dashboard and Gap Finder routes contained meaningful summaries without executing JavaScript |
+| Step 3 protected API operations | 14/14 returned HTTP 403 (local production) |
+| Source checkpoint | `b9a9cdf` |
+
+The Day 12/13 cloud checks above are historical; the later commits have not been independently reverified on the deployed domain. Screenshots confirmed initial summary rendering, not every filter interaction.
 
 These are recorded development and smoke-test results, not a security certification or comprehensive UI test. The credential scan was pattern-based, not proof of the absence of every possible secret. Independent model accuracy measurement and formal beta testing are outstanding.
 

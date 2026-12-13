@@ -23,8 +23,9 @@ and genuine recorded AI outputs.
 - 156 accepted historical AI classifications
 - 86.7% validation coverage, not AI accuracy
 - 93 unmet-need records
-- 275 passing automated tests
-- 33 successful cloud HTTP verification checks
+- 306 passing automated tests across 30 files at local checkpoint b9a9cdf (13 December 2026)
+- 18 later local production HTTP checks: four initial HTML summaries and fourteen protected API operations
+- 33 successful cloud HTTP checks at the earlier Day 12/13 checkpoint; later deployment not independently reverified
 
 ## Public modules
 
@@ -48,6 +49,12 @@ Gap scoring uses four configurable factors:
 - Competitor weakness: 25%
 - Brand fit: 20%
 
+Evidence-only scores exclude brand fit. The default minimum is
+five relevant records per competitor, configurable from 3 to 60.
+Scores may be withheld for insufficient evidence. Sample support
+is descriptive, not statistical confidence. Initial HTML summaries
+on /dashboard and /gaps are calculated from the recorded snapshot.
+
 The AI workflow contains Analyst, Strategist and Critic roles,
 with revision and human approval safeguards.
 
@@ -69,4 +76,5 @@ https://github.com/Something-ctrl-dot/gapradar/blob/main/docs/PORTFOLIO_CASE_STU
 Live AI execution and database operations are local only.
 Public semantic retrieval and AI agent outputs are recorded.
 Independent AI accuracy evaluation and formal beta testing
-remain outstanding. No measured commercial impact is claimed.
+remain outstanding. Last observed human labels: 3/100.
+No measured commercial impact is claimed.

@@ -32,12 +32,12 @@ export const groups: {
       {
         label: "Gap Finder",
         href: "/gaps",
-        description: "Rank opportunities using transparent weighted scoring."
+        description: "Compare evidence-only opportunity scores and assess business feasibility before ranking."
       },
       {
         label: "Evidence Explorer",
         href: "/rag",
-        description: "Inspect recorded semantic retrieval and perform keyword searches."
+        description: "Inspect source-linked recorded searches and perform new keyword searches."
       }
     ]
   },
@@ -47,7 +47,7 @@ export const groups: {
       {
         label: "AI Agents",
         href: "/agents",
-        description: "Inspect historical AI proposals, critique, revision and approval safeguards."
+        description: "Review recorded marketing proposals, AI strategy reviews and human approval safeguards."
       },
       {
         label: "Customer Personas",

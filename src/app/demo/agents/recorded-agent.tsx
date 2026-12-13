@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import {
   getRecordedAgent,
+  explainAgentLimitations,
   retrospectiveReview
 } from "@/lib/demo/agent";
 
@@ -173,6 +174,24 @@ export default function RecordedAgent() {
         were blocked and must not be treated as approved strategies.
       </section>
 
+      <section className={panel} aria-labelledby="workflow-explanation">
+        <h2 id="workflow-explanation" className="text-xl font-semibold">How the AI strategy review works</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+          {[
+            ["Analyst", "Summarises the customer problem and supporting review evidence."],
+            ["Strategist", "Proposes marketing, sales and promotional actions to test."],
+            ["Critic (AI strategy reviewer)", "Flags unsupported claims and requests changes. One revision is allowed."],
+            ["Human review", "A person can approve or reject an eligible proposal. Blocked proposals cannot proceed."]
+          ].map(([name, description]) => (
+            <div key={name} className="rounded-lg border p-3">
+              <h3 className="font-semibold">{name}</h3>
+              <p className="mt-1 text-slate-600">{description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-slate-600">The public page shows a recorded example; it does not execute the workflow.</p>
+      </section>
+
       <section className={panel}>
         <div className="flex flex-wrap justify-between gap-2">
           <h2 className="text-xl font-semibold">Workflow outcome</h2>
@@ -210,6 +229,11 @@ export default function RecordedAgent() {
           <strong>Recorded competitor assessment:</strong>{" "}
           {run.analyst.competitor_comparison}
         </p>
+        <div className="rounded-lg border bg-slate-50 p-3 text-sm">
+          <p className="font-semibold">Evidence limitations reported by the Analyst</p>
+          <p className="mt-1">{explainAgentLimitations(run.analyst.data_limitations)}</p>
+          <p className="mt-2 text-xs text-slate-600">Records supplied to the model, records retrieved by search and the {run.evidence.length} referenced source records shown below are different counts. The original AI statement is preserved in the structured output.</p>
+        </div>
         <RawOutput value={run.analyst}/>
       </section>
 

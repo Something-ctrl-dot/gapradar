@@ -85,6 +85,13 @@ export function getRecordedAgent() {
   };
 }
 
+// Presentation only: preserve the original historical AI output for inspection.
+export function explainAgentLimitations(value: string) {
+  return value
+    .replace(/\bcoverage\.supplied is (\d+) records?\b/g, "$1 review records were supplied to the AI")
+    .replace(/\bcoverage\.supplied\b/g, "number of review records supplied to the AI");
+}
+
 export const retrospectiveReview = [
   {
     title: "Unsupported product-performance claim",

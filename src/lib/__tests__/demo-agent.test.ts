@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   getRecordedAgent,
+  explainAgentLimitations,
   retrospectiveReview
 } from "../demo/agent";
 
@@ -33,6 +34,23 @@ describe("Recorded agent demonstration", () => {
     expect(run.evidence.every(
       r => r.validationStatus === "validated"
     )).toBe(true);
+  });
+
+  it("explains historical evidence-count terminology without changing the count", () => {
+    expect(explainAgentLimitations("Data is synthetic; coverage.supplied is 13 records; only 10 were retrieved."))
+      .toBe("Data is synthetic; 13 review records were supplied to the AI; only 10 were retrieved.");
+  });
+
+  it("explains the field name in other contexts and preserves ordinary text", () => {
+    expect(explainAgentLimitations("Check coverage.supplied before ranking."))
+      .toBe("Check number of review records supplied to the AI before ranking.");
+    expect(explainAgentLimitations("No evidence provided.")).toBe("No evidence provided.");
+  });
+
+  it("leaves the recorded Analyst output unchanged", () => {
+    const original = run.analyst.data_limitations;
+    explainAgentLimitations(original);
+    expect(getRecordedAgent().analyst.data_limitations).toBe(original);
   });
 
   it("keeps retrospective findings separate", () => {

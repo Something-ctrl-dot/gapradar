@@ -36,14 +36,14 @@ export default function PublicHome({
       detail: `${new Set(data.map(r=>r.brand)).size} fictional brands`
     },
     {
-      label: "Accepted AI labels",
+      label: "Accepted AI classifications",
       value: quality.accepted,
       detail: `${quality.invalidSchema + quality.invalidEvidence} excluded`
     },
     {
       label: "Validation coverage",
-      value: `${metrics.coverage?.toFixed(1) ?? "N/A"}%`,
-      detail: "Not an accuracy score"
+      value: metrics.coverage === null ? "N/A" : `${metrics.coverage.toFixed(1)}%`,
+      detail: "Share passing validation checks"
     },
     {
       label: "Unmet-need records",
@@ -55,8 +55,8 @@ export default function PublicHome({
   const steps = [
     ["01", "Understand the customer", "/dashboard"],
     ["02", "Prioritise opportunities", "/gaps"],
-    ["03", "Inspect AI strategy", "/agents"],
-    ["04", "Verify source evidence", "/rag"]
+    ["03", "Inspect source evidence", "/rag"],
+    ["04", "Review proposed AI strategy", "/agents"]
   ];
 
   return (
@@ -68,14 +68,15 @@ export default function PublicHome({
         </p>
 
         <h1 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-          Find what customers are missing.
+          Discover what customers want but brands are not delivering.
         </h1>
 
-        <p className="mt-5 max-w-2xl leading-relaxed text-slate-300">
-          GapRadar connects multilingual customer feedback,
-          competitive intelligence and evidence-linked marketing
-          strategy for the Indian healthy-snacks category.
-        </p>
+        <div className="mt-5 max-w-3xl space-y-3 leading-relaxed text-slate-300">
+          <p><strong className="text-white">The problem:</strong> Customer feedback is scattered across reviews, languages and competing brands.</p>
+          <p><strong className="text-white">The solution:</strong> GapRadar turns multilingual feedback into evidence-linked unmet needs and comparable opportunity scores.</p>
+          <p><strong className="text-white">The business application:</strong> Marketing teams can investigate product improvements, campaign messages, offers and sales hypotheses before testing them in the market.</p>
+          <p className="text-sm text-teal-200">Portfolio demonstration for Indian healthy snacks using synthetic feedback and previously generated AI analysis.</p>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -89,7 +90,7 @@ export default function PublicHome({
             href={moduleHref("/gaps", mode)}
             className="rounded-xl border border-slate-500 px-5 py-3 text-sm font-semibold"
           >
-            Find market opportunities
+            Explore candidate opportunities
           </Link>
         </div>
       </section>
@@ -107,13 +108,19 @@ export default function PublicHome({
         ))}
       </section>
 
-      <section className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 space-y-2">
-        <h2 className="font-semibold">What this demonstration represents</h2>
+      <section id="validation-not-accuracy" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 space-y-2">
+        <h2 className="font-semibold">Validation coverage is not AI accuracy.</h2>
         <p>
-          Genuine historical AI classifications and retrieval
-          outputs from synthetic reviews. Live AI generation,
-          database writes and human approvals are restricted
-          to the local workspace.
+          Coverage counts review records that pass automated structure
+          and source-excerpt checks. It does not show how often the AI
+          interpreted a review correctly. The 100-record human accuracy
+          benchmark is incomplete.
+        </p>
+        <p>
+          This demonstration uses previously generated AI analysis of
+          synthetic customer feedback and recorded evidence searches.
+          Live AI generation, database writes and human approvals are
+          restricted to the local workspace.
         </p>
         <p>
           {text.uniqueTexts} unique normalised review texts;
@@ -121,15 +128,25 @@ export default function PublicHome({
           Translations may also be related. These are not
           independent real customer observations.
         </p>
-        <p>
-          Schema and evidence validation do not establish
-          semantic accuracy. No measured business ROI or
-          market-demand claim is made.
-        </p>
+        <p>No measured business ROI or market-demand claim is made.</p>
         <p>
           Historical source run date:{" "}
           {runs[0].created_at.slice(0,10)}.
         </p>
+      </section>
+
+      <section id="product-walkthrough" aria-labelledby="walkthrough-heading" className="grid items-center gap-5 rounded-xl border bg-white p-5 md:grid-cols-2">
+        <div className="space-y-3">
+          <h2 id="walkthrough-heading" className="text-xl font-semibold">Two-minute product walkthrough</h2>
+          <p className="text-sm text-slate-600">Planned walkthrough: start with the customer dashboard, compare evidence-only opportunities, inspect source reviews and see why an AI strategy was blocked.</p>
+          <p className="text-sm font-medium text-slate-700">Video not recorded yet. The interactive demonstration is available now.</p>
+          <Link href={moduleHref("/dashboard", mode)} className="inline-block text-sm font-semibold text-teal-700 underline">Explore the dashboard instead</Link>
+        </div>
+        <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl bg-slate-900 p-6 text-center text-white">
+          <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">Reserved video space</p>
+          <p className="text-lg font-semibold">Video placeholder</p>
+          <p className="text-sm text-slate-300">A recording by the project owner will be added here.</p>
+        </div>
       </section>
 
       <section className="space-y-4">
