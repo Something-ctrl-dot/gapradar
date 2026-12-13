@@ -24,6 +24,7 @@ import {
 import {
   THEMES,
   calculateGapScores,
+  savedCompetitorMinimum,
   getValidData
 } from "../gaps/scoring";
 
@@ -75,7 +76,7 @@ export async function buildTrustedAgentInput(
 
   const gap = calculateGapScores(
     theme, joined, report.target_brand,
-    brands, weights, brandFit
+    brands, weights, brandFit, savedCompetitorMinimum(report.results)
   );
 
   if (!gap.suff.valid || gap.finalScore === null) {

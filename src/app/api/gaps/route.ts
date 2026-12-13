@@ -11,13 +11,14 @@ import {
 
 import {
   THEMES,
-  calculateGapScores
+  calculateGapAssessment, LEGACY_COMPETITOR_MINIMUM, MAX_COMPETITOR_MINIMUM
 } from "@/lib/gaps/scoring";
 
 const reportSchema = z.object({
   run_id: z.string().uuid(),
   target_brand: z.string().min(1),
   weights: weightsSchema,
+  competitor_minimum: z.number().int().min(LEGACY_COMPETITOR_MINIMUM).max(MAX_COMPETITOR_MINIMUM).default(LEGACY_COMPETITOR_MINIMUM),
   brand_fit: z.record(z.string(), brandFitSchema),
 });
 
@@ -62,10 +63,10 @@ export async function POST(req: Request) {
     };
 
     const results = THEMES.map(theme =>
-      calculateGapScores(
+      calculateGapAssessment(
         theme, joined, parsed.target_brand,
         brands, parsed.weights,
-        parsed.brand_fit[theme] || emptyFit
+        parsed.brand_fit[theme] || emptyFit, parsed.competitor_minimum
       )
     );
 

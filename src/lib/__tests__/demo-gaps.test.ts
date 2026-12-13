@@ -94,3 +94,12 @@ describe("Recorded demonstration gap scoring", () => {
     )).toBe(true);
   });
 });
+
+
+it("withholds historical freshness at minimum five but preserves legacy score at three", () => {
+  const strict = calculateDemoGap("freshness", data, brands[0], brands, weights, fit, 5);
+  expect(strict.finalScore).toBeNull();
+  expect(strict.evidenceScore).toBeNull();
+  expect(strict.sampleSizes.competitors).toEqual([{brand:brands[1],n:9},{brand:brands[2],n:3}]);
+  expect(score("freshness").finalScore).toBeCloseTo(49.9126984,5);
+});

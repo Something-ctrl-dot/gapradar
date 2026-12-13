@@ -1,5 +1,5 @@
 import {
-  calculateGapScores
+  calculateGapAssessment, LEGACY_COMPETITOR_MINIMUM
 } from "../gaps/scoring";
 
 import type {
@@ -17,20 +17,23 @@ export function calculateDemoGap(
   targetBrand: string,
   brands: string[],
   weights: Weights,
-  fit: BrandFit
+  fit: BrandFit,
+  competitorMinimum = LEGACY_COMPETITOR_MINIMUM
 ) {
   const assessedFit = fit.rationale.trim()
     ? fit
     : { ...fit, commercial: null };
 
-  return calculateGapScores(
+  const gap = calculateGapAssessment(
     theme,
     rows,
     targetBrand,
     brands,
     weights,
-    assessedFit
+    assessedFit,
+    competitorMinimum
   );
+  return {...gap, sampleSizes: {...gap.sampleSizes, brandFitAnswered: [fit.needs, fit.positioning, fit.operations, fit.commercial].filter(v => v !== null).length}};
 }
 
 export function demoEvidence(

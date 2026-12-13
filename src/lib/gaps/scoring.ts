@@ -2,6 +2,26 @@ import { JoinedReview } from "../dashboard/types";
 import { Weights, BrandFit, ThemeGap } from "./types";
 import { CLASSIFICATION_SCHEMA } from "../ai/schema";
 
+export const LEGACY_COMPETITOR_MINIMUM = 3;
+export const DEFAULT_COMPETITOR_MINIMUM = 5;
+export const MAX_COMPETITOR_MINIMUM = 60;
+
+export function validCompetitorMinimum(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) &&
+    value >= LEGACY_COMPETITOR_MINIMUM && value <= MAX_COMPETITOR_MINIMUM;
+}
+
+export function savedCompetitorMinimum(results: unknown): number {
+  if (!Array.isArray(results)) throw new Error("Invalid saved gap results");
+  const values = results.map(r => r?.competitorMinimum);
+  if (values.every(v => v === undefined)) return LEGACY_COMPETITOR_MINIMUM;
+  const minimum = values[0];
+  if (!validCompetitorMinimum(minimum) || values.some(v => v !== minimum)) {
+    throw new Error("Invalid or inconsistent saved competitor minimum");
+  }
+  return minimum;
+}
+
 export const THEMES = ["taste", "price", "quantity", "packaging", "freshness", "nutrition", "ingredients", "availability", "texture", "convenience", "other"];
 
 function isValid(c: unknown): boolean {
@@ -44,7 +64,8 @@ export function calculateFrustration(theme: string, reviews: JoinedReview[]) {
   return { score: sum / validCount, details: { counts, validCount } };
 }
 
-export function calculateCompetitorWeakness(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[]) {
+export function calculateCompetitorWeakness(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[], competitorMinimum = LEGACY_COMPETITOR_MINIMUM) {
+  if (!validCompetitorMinimum(competitorMinimum)) throw new Error("Invalid competitor minimum");
   const valid = getValidData(reviews);
   const comps = brands.filter(b => b !== targetBrand);
   const details = comps.map(c => {
@@ -52,7 +73,7 @@ export function calculateCompetitorWeakness(theme: string, reviews: JoinedReview
     const u = compReviews.filter(r => r.classification?.type === 'complaint' || r.classification?.type === 'wish').length;
     const p = compReviews.filter(r => r.classification?.type === 'praise').length;
     const total = u + p;
-    if (total < 3) return { brand: c, u, p, weakness: null, reason: "Insufficient evidence" };
+    if (total < competitorMinimum) return { brand: c, u, p, weakness: null, reason: "Insufficient evidence" };
     return { brand: c, u, p, weakness: (u / total) * 100 };
   });
   if (details.some(d => d.weakness === null)) return { score: null, details };
@@ -69,7 +90,8 @@ export function calculateBrandFitScore(fit: BrandFit): number | null {
   return score;
 }
 
-export function checkSufficiency(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[]): { valid: boolean; reasons: string[] } {
+export function checkSufficiency(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[], competitorMinimum = LEGACY_COMPETITOR_MINIMUM): { valid: boolean; reasons: string[] } {
+  if (!validCompetitorMinimum(competitorMinimum)) throw new Error("Invalid competitor minimum");
   const valid = getValidData(reviews);
   const reasons: string[] = [];
   for (const b of brands) {
@@ -83,7 +105,7 @@ export function checkSufficiency(theme: string, reviews: JoinedReview[], targetB
   const comps = brands.filter(b => b !== targetBrand);
   for (const c of comps) {
     const compRelevant = valid.filter(r => r.brand === c && r.classification?.theme === theme && ['complaint', 'wish', 'praise'].includes(r.classification?.type || '')).length;
-    if (compRelevant < 3) reasons.push(`${c} has only ${compRelevant} relevant reviews (needs >=3)`);
+    if (compRelevant < competitorMinimum) reasons.push(`${c} has only ${compRelevant} relevant reviews (needs >=${competitorMinimum})`);
   }
   return { valid: reasons.length === 0, reasons };
 }
@@ -95,16 +117,49 @@ export function getPriority(score: number | null) {
   return "Low";
 }
 
-export function calculateGapScores(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[], weights: Weights, fit: BrandFit): ThemeGap {
+export function calculateGapScores(theme: string, reviews: JoinedReview[], targetBrand: string, brands: string[], weights: Weights, fit: BrandFit, competitorMinimum = LEGACY_COMPETITOR_MINIMUM): ThemeGap {
   const freq = calculateFrequency(theme, reviews, brands);
   const frust = calculateFrustration(theme, reviews);
-  const comp = calculateCompetitorWeakness(theme, reviews, targetBrand, brands);
+  const comp = calculateCompetitorWeakness(theme, reviews, targetBrand, brands, competitorMinimum);
   const fitScore = calculateBrandFitScore(fit);
-  const suff = checkSufficiency(theme, reviews, targetBrand, brands);
+  const suff = checkSufficiency(theme, reviews, targetBrand, brands, competitorMinimum);
   const weightSum = weights.frequency + weights.frustration + weights.competitor + weights.brandFit;
   let finalScore = null;
   if (suff.valid && freq.score !== null && frust.score !== null && comp.score !== null && fitScore !== null && weightSum === 100 && Object.values(weights).every(w => Number.isInteger(w) && w >= 0 && w <= 100)) {
     finalScore = (freq.score * weights.frequency + frust.score * weights.frustration + comp.score * weights.competitor + fitScore * weights.brandFit) / 100;
   }
   return { theme, freq, frust, comp, fitScore, suff, finalScore, priority: getPriority(finalScore) };
+}
+
+// Keep the legacy result shape intact for saved agent fingerprints.
+export function calculateGapAssessment(
+  theme: string, reviews: JoinedReview[], targetBrand: string,
+  brands: string[], weights: Weights, fit: BrandFit,
+  competitorMinimum = DEFAULT_COMPETITOR_MINIMUM
+) {
+  const gap = calculateGapScores(theme, reviews, targetBrand, brands, weights, fit, competitorMinimum);
+  const evidenceWeight = weights.frequency + weights.frustration + weights.competitor;
+  const weightsValid = evidenceWeight + weights.brandFit === 100 &&
+    Object.values(weights).every(w => Number.isInteger(w) && w >= 0 && w <= 100);
+  const {freq, frust, comp} = gap;
+  const evidenceScore = gap.suff.valid && weightsValid && evidenceWeight > 0 &&
+    freq.score !== null && frust.score !== null && comp.score !== null
+    ? (freq.score * weights.frequency + frust.score * weights.frustration + comp.score * weights.competitor) / evidenceWeight
+    : null;
+  const sampleSizes = {
+    frequency: freq.details.reduce((sum, d) => sum + d.classified, 0),
+    frustration: frust.details.validCount,
+    competitors: comp.details.map(d => ({brand: d.brand, n: d.u + d.p})),
+    brandFitAnswered: [fit.needs, fit.positioning, fit.operations, fit.commercial].filter(v => v !== null).length,
+  };
+  // Descriptive evidence sufficiency only; not a statistical confidence estimate.
+  // A higher threshold (10 per competitor, 10 unmet, 20 classified per brand)
+  // distinguishes stronger support within this synthetic sample.
+  const confidence = !gap.suff.valid ? "Insufficient evidence" :
+    !weightsValid || evidenceWeight === 0 ? "Evidence score unavailable" :
+    sampleSizes.frustration >= 10 &&
+    sampleSizes.competitors.every(d => d.n >= Math.max(10, competitorMinimum)) &&
+    freq.details.every(d => d.classified >= 20)
+      ? "Stronger sample support" : "Limited sample support";
+  return {...gap, competitorMinimum, evidenceScore, sampleSizes, confidence};
 }
