@@ -11,15 +11,16 @@ const links = (
 ) => navigationGroups(mode).flatMap(g=>g.modules);
 
 describe("Public and local workspace navigation", () => {
-  it("preserves all thirteen local modules", () => {
-    expect(links("local")).toHaveLength(13);
+  it("preserves all fourteen local modules", () => {
+    expect(links("local")).toHaveLength(14);
   });
 
   it("excludes private tools from public navigation", () => {
     const modules = links("public");
 
-    expect(modules).toHaveLength(10);
+    expect(modules).toHaveLength(11);
     expect(modules.every(m=>!m.localOnly)).toBe(true);
+    expect(modules.map(m=>m.href)).toContain("/research");
 
     expect(modules.map(m=>m.href)).not.toContain("/analysis");
     expect(modules.map(m=>m.href)).not.toContain("/accuracy");

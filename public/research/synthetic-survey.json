@@ -1,0 +1,747 @@
+{
+  "dataset_type": "SYNTHETIC_TEST_DATA",
+  "question_layout": "priority_then_severity_then_other_problems",
+  "quality": {
+    "submissions": 60,
+    "declined_consent": 3,
+    "consented_but_ineligible": 2,
+    "unresolved_consent_or_eligibility": 0,
+    "eligible": 55,
+    "held_for_review": 2,
+    "shared_withdrawal_code_groups": 1,
+    "hold_reasons_may_overlap": {
+      "shared_withdrawal_code": 2
+    },
+    "usable_after_structured_validation": 53
+  },
+  "metrics": {
+    "problem_count": 36,
+    "no_problem_count": 17,
+    "problem_rate_percent": 67.92,
+    "mean_satisfaction_1_to_5": 3.26,
+    "switching_likely_or_very_likely_count": 18,
+    "switching_applicable_denominator": 38,
+    "switching_likely_or_very_likely_percent": 47.37,
+    "experience_texts_pending_manual_labelling": 36,
+    "improvement_texts_pending_manual_labelling": 27
+  },
+  "distributions": {
+    "purchase_frequency": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Daily",
+          "count": 6,
+          "percent": 11.32
+        },
+        {
+          "category": "Several times a week",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "Once a week",
+          "count": 12,
+          "percent": 22.64
+        },
+        {
+          "category": "Several times a month",
+          "count": 20,
+          "percent": 37.74
+        },
+        {
+          "category": "Less frequently",
+          "count": 5,
+          "percent": 9.43
+        }
+      ]
+    },
+    "most_recent_brand": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Sample Brand A",
+          "count": 17,
+          "percent": 32.08
+        },
+        {
+          "category": "Sample Brand B",
+          "count": 16,
+          "percent": 30.19
+        },
+        {
+          "category": "Sample Brand C",
+          "count": 15,
+          "percent": 28.3
+        },
+        {
+          "category": "Sample Brand D",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "Unbranded or local product",
+          "count": 1,
+          "percent": 1.89
+        },
+        {
+          "category": "Don't remember",
+          "count": 1,
+          "percent": 1.89
+        },
+        {
+          "category": "Other",
+          "count": 0,
+          "percent": 0.0
+        }
+      ]
+    },
+    "most_recent_product": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Protein bar",
+          "count": 14,
+          "percent": 26.42
+        },
+        {
+          "category": "Millet-based snack",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Roasted snack",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Makhana",
+          "count": 6,
+          "percent": 11.32
+        },
+        {
+          "category": "Baked snack",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "Nuts or seeds",
+          "count": 11,
+          "percent": 20.75
+        },
+        {
+          "category": "Granola or energy bar",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Other",
+          "count": 5,
+          "percent": 9.43
+        }
+      ]
+    },
+    "purchase_driver": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Taste",
+          "count": 16,
+          "percent": 30.19
+        },
+        {
+          "category": "Price",
+          "count": 13,
+          "percent": 24.53
+        },
+        {
+          "category": "Nutritional value",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Ingredients",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Convenience",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Quantity",
+          "count": 2,
+          "percent": 3.77
+        },
+        {
+          "category": "Brand trust",
+          "count": 1,
+          "percent": 1.89
+        },
+        {
+          "category": "Packaging",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Other",
+          "count": 2,
+          "percent": 3.77
+        }
+      ]
+    },
+    "price_band": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Below ₹50",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "₹50–99",
+          "count": 19,
+          "percent": 35.85
+        },
+        {
+          "category": "₹100–199",
+          "count": 15,
+          "percent": 28.3
+        },
+        {
+          "category": "₹200–299",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "₹300 or above",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "It varies considerably",
+          "count": 3,
+          "percent": 5.66
+        }
+      ]
+    },
+    "satisfaction": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "1",
+          "count": 2,
+          "percent": 3.77
+        },
+        {
+          "category": "2",
+          "count": 12,
+          "percent": 22.64
+        },
+        {
+          "category": "3",
+          "count": 19,
+          "percent": 35.85
+        },
+        {
+          "category": "4",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "5",
+          "count": 10,
+          "percent": 18.87
+        }
+      ]
+    },
+    "switching_intention": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "1 — Very unlikely",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "category": "2 — Unlikely",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "3 — Neither likely nor unlikely",
+          "count": 15,
+          "percent": 28.3
+        },
+        {
+          "category": "4 — Likely",
+          "count": 15,
+          "percent": 28.3
+        },
+        {
+          "category": "5 — Very likely",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "Not applicable — no current problem",
+          "count": 15,
+          "percent": 28.3
+        }
+      ]
+    },
+    "promotion": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Free product sample",
+          "count": 17,
+          "percent": 32.08
+        },
+        {
+          "category": "First-purchase discount",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "Affordable trial pack",
+          "count": 12,
+          "percent": 22.64
+        },
+        {
+          "category": "Combo or bundle offer",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "Buy one, get one free",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "No promotional offer needed",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "Other",
+          "count": 2,
+          "percent": 3.77
+        }
+      ]
+    },
+    "language": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "English",
+          "count": 19,
+          "percent": 35.85
+        },
+        {
+          "category": "Hindi",
+          "count": 6,
+          "percent": 11.32
+        },
+        {
+          "category": "Hinglish",
+          "count": 15,
+          "percent": 28.3
+        },
+        {
+          "category": "Other or multiple languages",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "No written feedback provided",
+          "count": 10,
+          "percent": 18.87
+        }
+      ]
+    },
+    "age_band": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "18–24",
+          "count": 11,
+          "percent": 20.75
+        },
+        {
+          "category": "25–34",
+          "count": 16,
+          "percent": 30.19
+        },
+        {
+          "category": "35–44",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "45–54",
+          "count": 2,
+          "percent": 3.77
+        },
+        {
+          "category": "55–64",
+          "count": 3,
+          "percent": 5.66
+        },
+        {
+          "category": "65 or above",
+          "count": 1,
+          "percent": 1.89
+        },
+        {
+          "category": "Prefer not to say",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Not answered",
+          "count": 11,
+          "percent": 20.75
+        }
+      ]
+    },
+    "city_tier": {
+      "denominator": 53,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Tier 1 — Major metropolitan city",
+          "count": 14,
+          "percent": 26.42
+        },
+        {
+          "category": "Tier 2 — Mid-sized city",
+          "count": 14,
+          "percent": 26.42
+        },
+        {
+          "category": "Tier 3 — Smaller city or town",
+          "count": 9,
+          "percent": 16.98
+        },
+        {
+          "category": "Rural area or village",
+          "count": 2,
+          "percent": 3.77
+        },
+        {
+          "category": "Not sure",
+          "count": 2,
+          "percent": 3.77
+        },
+        {
+          "category": "Prefer not to say",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Not answered",
+          "count": 8,
+          "percent": 15.09
+        }
+      ]
+    },
+    "usual_product_types": {
+      "denominator": 53,
+      "multiple_responses_allowed": true,
+      "categories": [
+        {
+          "category": "Protein bars",
+          "count": 28,
+          "percent": 52.83
+        },
+        {
+          "category": "Millet-based snacks",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "Roasted snacks",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "Makhana",
+          "count": 12,
+          "percent": 22.64
+        },
+        {
+          "category": "Baked snacks",
+          "count": 12,
+          "percent": 22.64
+        },
+        {
+          "category": "Nuts and seeds",
+          "count": 16,
+          "percent": 30.19
+        },
+        {
+          "category": "Granola or energy bars",
+          "count": 13,
+          "percent": 24.53
+        },
+        {
+          "category": "Other",
+          "count": 5,
+          "percent": 9.43
+        }
+      ]
+    },
+    "purchase_channels": {
+      "denominator": 53,
+      "multiple_responses_allowed": true,
+      "categories": [
+        {
+          "category": "Supermarkets",
+          "count": 26,
+          "percent": 49.06
+        },
+        {
+          "category": "Local retail stores",
+          "count": 31,
+          "percent": 58.49
+        },
+        {
+          "category": "Quick-commerce platforms",
+          "count": 14,
+          "percent": 26.42
+        },
+        {
+          "category": "E-commerce marketplaces",
+          "count": 18,
+          "percent": 33.96
+        },
+        {
+          "category": "Brand websites",
+          "count": 19,
+          "percent": 35.85
+        },
+        {
+          "category": "Other",
+          "count": 0,
+          "percent": 0.0
+        }
+      ]
+    },
+    "discovery_channels": {
+      "denominator": 53,
+      "multiple_responses_allowed": true,
+      "categories": [
+        {
+          "category": "Instagram",
+          "count": 29,
+          "percent": 54.72
+        },
+        {
+          "category": "YouTube",
+          "count": 21,
+          "percent": 39.62
+        },
+        {
+          "category": "Influencer recommendations",
+          "count": 11,
+          "percent": 20.75
+        },
+        {
+          "category": "Friends and family",
+          "count": 26,
+          "percent": 49.06
+        },
+        {
+          "category": "Retail stores",
+          "count": 9,
+          "percent": 16.98
+        },
+        {
+          "category": "Quick-commerce platforms",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Online advertisements",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Google search",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Other",
+          "count": 0,
+          "percent": 0.0
+        }
+      ]
+    },
+    "all_reported_problems": {
+      "denominator": 53,
+      "multiple_responses_allowed": true,
+      "categories": [
+        {
+          "category": "High price",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "Unsatisfactory taste",
+          "count": 4,
+          "percent": 7.55
+        },
+        {
+          "category": "Insufficient quantity",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "Poor packaging",
+          "count": 5,
+          "percent": 9.43
+        },
+        {
+          "category": "Loss of freshness",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "Limited availability",
+          "count": 10,
+          "percent": 18.87
+        },
+        {
+          "category": "Unclear nutritional information",
+          "count": 7,
+          "percent": 13.21
+        },
+        {
+          "category": "Unsatisfactory ingredients",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "category": "Unpleasant texture",
+          "count": 8,
+          "percent": 15.09
+        },
+        {
+          "category": "Inconvenient pack size",
+          "count": 8,
+          "percent": 15.09
+        },
+        {
+          "category": "Other",
+          "count": 0,
+          "percent": 0.0
+        }
+      ]
+    },
+    "most_bothersome_problem": {
+      "denominator": 36,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "High price",
+          "count": 4,
+          "percent": 11.11
+        },
+        {
+          "category": "Unsatisfactory taste",
+          "count": 2,
+          "percent": 5.56
+        },
+        {
+          "category": "Insufficient quantity",
+          "count": 4,
+          "percent": 11.11
+        },
+        {
+          "category": "Poor packaging",
+          "count": 3,
+          "percent": 8.33
+        },
+        {
+          "category": "Loss of freshness",
+          "count": 6,
+          "percent": 16.67
+        },
+        {
+          "category": "Limited availability",
+          "count": 6,
+          "percent": 16.67
+        },
+        {
+          "category": "Unclear nutritional information",
+          "count": 4,
+          "percent": 11.11
+        },
+        {
+          "category": "Unsatisfactory ingredients",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "category": "Unpleasant texture",
+          "count": 4,
+          "percent": 11.11
+        },
+        {
+          "category": "Inconvenient pack size",
+          "count": 3,
+          "percent": 8.33
+        },
+        {
+          "category": "Other",
+          "count": 0,
+          "percent": 0.0
+        }
+      ]
+    },
+    "frustration": {
+      "denominator": 36,
+      "multiple_responses_allowed": false,
+      "categories": [
+        {
+          "category": "Mildly frustrating",
+          "count": 10,
+          "percent": 27.78
+        },
+        {
+          "category": "Moderately frustrating",
+          "count": 20,
+          "percent": 55.56
+        },
+        {
+          "category": "Severely frustrating",
+          "count": 6,
+          "percent": 16.67
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic test responses, not observed consumer behaviour.",
+    "Shared withdrawal codes are held, not automatically declared duplicate people.",
+    "Multiple-selection percentages can sum above 100%.",
+    "Problem prevalence uses all usable respondents; severity and top problem use only those reporting a problem.",
+    "Switching intention is self-report within the simulated survey, not actual behaviour.",
+    "No free-text labels were inferred; no AI or network calls.",
+    "Other-answer formats outside the known synthetic options require manual review.",
+    "This version deliberately refuses real primary research; do not relabel genuine or synthetic rows to bypass provenance checks."
+  ]
+}

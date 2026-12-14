@@ -78,3 +78,5 @@ Public semantic retrieval and AI agent outputs are recorded.
 Independent AI accuracy evaluation and formal beta testing
 remain outstanding. Last observed human labels: 3/100.
 No measured commercial impact is claimed.
+
+Survey Research: /research — aggregate-only demonstration from explicitly synthetic survey records (60 submissions, 53 usable). No real primary research, raw individual responses or inferred free-text labels. Separate from the 180 synthetic review records.

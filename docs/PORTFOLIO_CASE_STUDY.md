@@ -9,7 +9,11 @@
 
 GapRadar is a marketing intelligence application designed to convert fragmented multilingual customer reviews into transparent opportunity hypotheses. It combines review cleaning, historical AI classification, competitive comparisons, deterministic gap scoring, source retrieval, and an AI strategy workflow with critique and approval safeguards. A credential-free public version demonstrates genuine recorded AI results alongside interactive browser-based tools.
 
-The application contains ten public modules. At the later local verification checkpoint (13 December 2026, commit `b9a9cdf`), 306 automated tests passed, four initial HTML routes exposed meaningful recorded summaries without JavaScript, and fourteen protected API operations returned HTTP 403. The earlier Day 12/13 checkpoint recorded 33 passing local production HTTP checks and 33 passing cloud HTTP checks on Vercel Hobby. The later deployment has not been independently reverified. These are engineering results, not business performance or user adoption metrics.
+The application previously contained ten public modules; the separate synthetic survey dashboard adds an eleventh. At the later local verification checkpoint (13 December 2026, commit `b9a9cdf`), 306 automated tests passed, four initial HTML routes exposed meaningful recorded summaries without JavaScript, and fourteen protected API operations returned HTTP 403. The earlier Day 12/13 checkpoint recorded 33 passing local production HTTP checks and 33 passing cloud HTTP checks on Vercel Hobby. The later deployment has not been independently reverified. These are engineering results, not business performance or user adoption metrics.
+
+### Survey analytics demonstration
+
+A separate explicitly synthetic survey dataset exercises consent/eligibility screening, shared-code review and offline structured analysis. The fixture contains 60 submissions, 55 eligible, 2 held and 53 usable. The public dashboard displays aggregate counts and denominators only. This is not a completed primary research study or market validation. Free-text labelling and a genuine local-only primary research workflow remain outstanding.
 
 ## 1. Business problem
 

@@ -30,6 +30,11 @@ export const groups: {
         description: "Compare brands, sentiment, customer needs and supporting evidence."
       },
       {
+        label: "Survey Research",
+        href: "/research",
+        description: "Explore offline-calculated synthetic survey analytics and transparent response counts."
+      },
+      {
         label: "Gap Finder",
         href: "/gaps",
         description: "Compare evidence-only opportunity scores and assess business feasibility before ranking."

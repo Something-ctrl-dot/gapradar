@@ -18,6 +18,7 @@ Customer feedback is often fragmented across languages, product attributes and b
 | --- | --- |
 | [Upload Reviews](https://gapradar-neon.vercel.app/upload) | Clean CSV inputs, validate fields, flag duplicates, redact common PII patterns and export cleaned data in the browser. |
 | [Dashboard](https://gapradar-neon.vercel.app/dashboard) | Explore historical AI labels, sentiment, complaint rates, themes and brand comparisons with interactive filters. |
+| [Survey Research](https://gapradar-neon.vercel.app/research) | Explore an offline-calculated synthetic survey aggregate, with response counts and denominators. |
 | [Gap Finder](https://gapradar-neon.vercel.app/gaps) | Recalculate opportunity scores using configurable weights, evidence filters and explicit brand-fit assumptions. |
 | [Evidence Explorer](https://gapradar-neon.vercel.app/rag) | Inspect five recorded multilingual semantic searches and run new literal keyword searches over accepted records. |
 | [AI Agents](https://gapradar-neon.vercel.app/agents) | Inspect recorded Analyst, Strategist, Critic and revision outputs, including an actual blocked recommendation workflow. |
@@ -28,6 +29,10 @@ Customer feedback is often fragmented across languages, product attributes and b
 | [Alternative Data](https://gapradar-neon.vercel.app/scout) | Maintain a browser-based register of external evidence and research hypotheses. |
 
 The local research workspace additionally supports live AI classification, manual labelling, an accuracy scorecard, live vector retrieval and the agent workflow with approval controls. These privileged capabilities are restricted to local execution; the public version does not simulate live AI responses.
+
+### Separate survey demonstration
+
+The survey fixture is explicitly synthetic: 60 submissions, 55 eligible, 2 held for manual review, and 53 usable. The offline Python script `scripts/research-analytics.py` accepts only the labelled synthetic questionnaire schema and emits aggregate JSON. The public `/research` route reads that recorded aggregate, not individual survey rows. No real responses are bundled, no free-text labels have been inferred, and no new AI calls are made. Genuine primary research requires a separately validated local-only workflow and disclosure review. The survey data does not enter the review classification, Gap Finder or agent workflows.
 
 ## Architecture
 
