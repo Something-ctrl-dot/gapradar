@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import { displayValue, entityLabel, evidenceId, fieldLabel, getCompetitorDashboard, money, stockLabel } from "@/lib/competitors/dashboard";
+import { baselineStrategicReport } from "@/lib/competitors/strategic-report";
 import Download from "./download";
 import styles from "./watch.module.css";
 
@@ -11,6 +12,7 @@ const date = (iso: string) => new Intl.DateTimeFormat("en-IN", { day: "numeric",
 export default function CompetitorsPage() {
   const data = getCompetitorDashboard();
   const { runs, changes, products, sources } = data;
+  const strategy = baselineStrategicReport(changes);
   const max = Math.max(1, ...runs.flatMap(r => r.prices.map(p => p.sellingPricePaise)));
   return (
     <main className={`${styles.page} ${heading.variable}`}>
@@ -19,7 +21,7 @@ export default function CompetitorsPage() {
           <p className={styles.eyebrow}>Category intelligence / Pricing and product changes</p>
           <h1>Competitor Watch</h1>
           <p>Compare prices, promotions and product information over time. Check the evidence before deciding how to respond.</p>
-          <p className={styles.notice}><strong>Sample data. Not real customers or live competitor prices.</strong> Built-in synthetic snapshots only. No live collection, AI reporting or scheduled delivery.</p>
+          <p className={styles.notice}><strong>Sample data. Not real customers or live competitor prices.</strong> Built-in synthetic snapshots only. No live collection or scheduled delivery. The public strategy preview is calculated without AI.</p>
           <p>Coverage is not accuracy. The number of observations does not establish market coverage or business impact.</p>
           <Download json={JSON.stringify(data, null, 2)} />
         </header>
@@ -40,6 +42,16 @@ export default function CompetitorsPage() {
             </article>
           ))}
           <p>Unknown stock is not a stockout. A different document fingerprint does not identify what changed in the document.</p>
+        </section>
+        <section className={styles.section} aria-labelledby="strategy-heading">
+          <h2 id="strategy-heading">What to investigate next</h2>
+          <p>Rule-based strategy preview from {strategy.comparisons} synthetic comparison(s). Not an AI-generated report. Human review required before action.</p>
+          {strategy.actions.length === 0 && <p>No evidence-backed actions available.</p>}
+          {strategy.actions.map(a => <article key={a.id} className={styles.product}>
+            <h3>{a.priority}. {a.title} — {entityLabel(a.entityId)}</h3>
+            <p>{a.experiment}</p><p><strong>Measure:</strong> {a.kpi}</p><p><strong>Risk:</strong> {a.risk}</p>
+            <p className={styles.refs}>{changes.events.filter(e => a.eventIds.includes(e.id)).map(e => <a key={e.id} href={`#${evidenceId(e.currentEvidence ? e.currentRunId : e.previousRunId, e.entityType, e.entityId)}`}>{fieldLabel[e.field]} evidence</a>)}</p>
+          </article>)}
         </section>
         <section className={styles.section} aria-labelledby="prices-heading">
           <h2 id="prices-heading">Historical pricing</h2>
