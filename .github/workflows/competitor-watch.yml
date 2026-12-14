@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - feature/competitor-watch
+      - main
     paths:
       - '.github/workflows/competitor-watch.yml'
 
@@ -59,7 +60,7 @@ jobs:
   cloud-check:
     name: Restricted database verification
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/competitor-watch'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: competitor-cloud
