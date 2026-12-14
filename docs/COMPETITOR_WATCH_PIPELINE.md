@@ -1,0 +1,12 @@
+# Day 7B: durable synthetic orchestration
+
+Requires the Day 7A migration and reconciliation of the prior Slack and Notion deliveries. The pipeline compares exactly the two original stored synthetic snapshot payloads and their hashes to the canonical fixtures, then uses the existing deterministic change detector and report validator. It does not collect live prices, insert new snapshots, or accept arbitrary sources or customer inputs.
+
+- `node --env-file=.env.local --experimental-strip-types scripts/competitor-run.mjs check`: database SELECT only; no AI, claims or external notifications. Requires hosted Supabase URL and service credential. Existing pending/failed/uncertain states return nonzero.
+- `node --env-file=.env.local --experimental-strip-types scripts/competitor-run.mjs run`: explicitly enable `ENABLE_COMPETITOR_AUTOMATION=true` and `ENABLE_COMPETITOR_DELIVERY=true`; missing channels use the deterministic baseline. Both delivered means no report is generated for sending and no external notification calls.
+- `run-ai` additionally requires live AI enablement and Groq credentials; only missing channels trigger the existing validated AI reporter. Concurrent runners may both generate a report before one wins the atomic delivery claim; the ledger prevents duplicate notification attempts, not duplicate AI computation. Scheduled workflow concurrency is still needed.
+- Database claim is authoritative. A fresh private temporary local journal reuses the Day 6 transport; a crash or database finalisation failure leaves a blocking pending claim. No automatic retry, even after a failed outcome. Stop the batch on an unresolved outcome. No guarantees of exactly-once external delivery.
+- Legacy CLI `send` is disabled to avoid bypassing the database claim. Legacy `status` reads historical local files only; use `competitor-run.mjs check` for shared status.
+- This stage uses a broad existing service-role key locally. A dedicated isolated automation database/credential should be considered before cloud deployment; do not copy customer database credentials into CI without reviewing the risk.
+
+Run `node --experimental-strip-types --test scripts/test-competitor-pipeline.mjs` for offline mocked-store tests. These do not establish real database concurrency, provider delivery, or scheduling. The two reconciled channels should return delivered, with zero AI and delivery calls in the read-only integration check.

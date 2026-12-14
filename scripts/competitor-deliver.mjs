@@ -1,6 +1,6 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { readReport, slackPayload, notionPayload, deliveryStatus, sendReport } from './competitor-delivery.mjs';
+import { readReport, slackPayload, notionPayload, deliveryStatus } from './competitor-delivery.mjs';
 
 try {
   const [command, channel, ...rest] = process.argv.slice(2);
@@ -13,9 +13,9 @@ try {
     console.log(JSON.stringify({ mode: 'preview_only', channel, reportId: report.reportId, networkCalls: 0, payload }, null, 2));
   } else if (command === 'status') console.log(JSON.stringify(await deliveryStatus(dir, channel, report), null, 2));
   else {
-    const result = await sendReport({ dir, channel, raw: report, env: process.env });
-    console.log(JSON.stringify(result, null, 2));
-    if (result.state !== 'delivered') process.exitCode = 1;
+    // Legacy local sends would bypass the shared database claim.
+    console.error('Local delivery disabled. Use competitor-run.mjs check or the authorised database-backed pipeline.');
+    process.exitCode = 1;
   }
 } catch {
   // Do not log credential values, response bodies, URLs or arbitrary input text.
