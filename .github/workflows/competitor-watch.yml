@@ -29,12 +29,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
           package-manager-cache: false
@@ -55,3 +55,51 @@ jobs:
           echo "Data: Synthetic test data only" >> "$GITHUB_STEP_SUMMARY"
           echo "External notifications: Disabled" >> "$GITHUB_STEP_SUMMARY"
           echo "Database credentials: Not used" >> "$GITHUB_STEP_SUMMARY"
+
+  cloud-check:
+    name: Restricted database verification
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/competitor-watch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: competitor-cloud
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare PostgreSQL client
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+          psql --version
+
+      - name: Verify restricted database connection
+        env:
+          COMPETITOR_CLOUD_PROJECT_REF: ${{ secrets.COMPETITOR_CLOUD_PROJECT_REF }}
+          COMPETITOR_CLOUD_DB_PASSWORD: ${{ secrets.COMPETITOR_CLOUD_DB_PASSWORD }}
+          COMPETITOR_CLOUD_SSL_CERT_PEM: ${{ secrets.COMPETITOR_CLOUD_SSL_CERT_PEM }}
+          ENABLE_COMPETITOR_DELIVERY: 'false'
+          ENABLE_COMPETITOR_AUTOMATION: 'false'
+          ENABLE_LIVE_AI: 'false'
+        run: |
+          umask 077
+          cert="$(mktemp)"
+          trap 'rm -f "$cert"' EXIT
+          printf '%s\\n' "$COMPETITOR_CLOUD_SSL_CERT_PEM" > "$cert"
+          unset COMPETITOR_CLOUD_SSL_CERT_PEM
+          export COMPETITOR_CLOUD_SSL_CERT="$cert"
+          node --experimental-strip-types scripts/competitor-cloud-check.mjs
