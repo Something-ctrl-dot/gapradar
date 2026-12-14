@@ -1,0 +1,9 @@
+# Day 7A — Durable delivery ledger
+
+Synthetic snapshots only. The existing local CLI and its tests are unchanged. No scheduler or external delivery is enabled by this migration.
+
+The primary key is channel plus two ordered stored snapshot IDs, not report ID. The claim RPC atomically inserts pending or returns replay_blocked. Only the caller that receives claimed may make one transport call; any database error/timeout blocks the transport. A separate finish RPC requires the original report ID and claim UUID and transitions pending once to delivered, failed or uncertain. Pending rows never expire or auto-retry. A lost response or process termination requires manual reconciliation. This is fail-closed at-most-one claim per channel/pair, not exactly-once external delivery. A service-role caller is trusted to canonicalise the report and classify transport results; SQL does not validate external API receipts.
+
+RLS is enabled, anon/authenticated have no access, service_role has SELECT and narrowly scoped RPC execution, not direct writes. Service-role credentials themselves remain privileged; do not add them to a cloud runner with customer data without isolation and approval.
+
+Apply the migration once as database owner, then run the rollback-only SQL checks before reconciliation. Run no other delivery process during migration/reconciliation. Import previously confirmed successful local deliveries as an explicit owner action before any cloud execution; retain the original local journals and archived failure. Reconciliation timestamps are database recording times, not inferred delivery times. The old local CLI must not send after the durable ledger becomes authoritative; later orchestration must use the database claim and finish path for every send, including manual sends. No new competitor permissions or live data are implied. A single SQL session does not prove multi-runner concurrency; test that separately before deployment.
