@@ -35,6 +35,11 @@ export const groups: {
         description: "Explore offline-calculated synthetic survey analytics and transparent response counts."
       },
       {
+        label: "Competitor Watch",
+        href: "/competitors",
+        description: "Compare synthetic historical prices, offers and product information."
+      },
+      {
         label: "Gap Finder",
         href: "/gaps",
         description: "Compare evidence-only opportunity scores and assess business feasibility before ranking."
