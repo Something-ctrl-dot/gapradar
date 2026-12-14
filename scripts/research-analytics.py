@@ -89,7 +89,7 @@ def distribution(counts, denominator, options, multi=False):
             'categories':[{'category':o,'count':counts[o], 'percent':percentage(counts[o],denominator)} for o in options]}
 
 
-def analyze(path):
+def validated_survey(path):
     rows, layout, priority, severity, all_problems = read_survey(path)
     eligible = [r for r in rows if r[1]=='Yes, I consent' and r[2]=='Yes']
     declined = sum(r[1]=='No' for r in rows)
@@ -116,6 +116,11 @@ def analyze(path):
             reasons.add('unexpected_problem_detail')
         if reasons: holds.update(reasons)
         else: usable.append(r)
+    return rows, layout, priority, severity, all_problems, eligible, declined, ineligible, codes, holds, usable
+
+
+def analyze(path):
+    rows, layout, priority, severity, all_problems, eligible, declined, ineligible, codes, holds, usable = validated_survey(path)
     n=len(usable)
     affected=[r for r in usable if r[11]=='Yes']
     m=len(affected)
