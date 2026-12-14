@@ -103,3 +103,5 @@ jobs:
           unset COMPETITOR_CLOUD_SSL_CERT_PEM
           export COMPETITOR_CLOUD_SSL_CERT="$cert"
           node --experimental-strip-types scripts/competitor-cloud-check.mjs
+
+# Safe connection diagnostics enabled
