@@ -99,7 +99,7 @@ jobs:
           umask 077
           cert="$(mktemp)"
           trap 'rm -f "$cert"' EXIT
-          printf '%s\\n' "$COMPETITOR_CLOUD_SSL_CERT_PEM" > "$cert"
+          printenv COMPETITOR_CLOUD_SSL_CERT_PEM > "$cert"
           unset COMPETITOR_CLOUD_SSL_CERT_PEM
           export COMPETITOR_CLOUD_SSL_CERT="$cert"
           node --experimental-strip-types scripts/competitor-cloud-check.mjs
